@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-02",
+  "scope": "Host checks only; no ESP32 compilation, board measurement or flight acceptance.",
+  "reference_after_dt_guard_changes": {
+    "chunk_id": "2158f8",
+    "wall_time_seconds": 0.2089089,
+    "exit_code": 0,
+    "original_token_count": 202,
+    "output": "PASS SO3, specific force, ARM frame, correction sign\r\nPASS mixer inverse, 1000 allocations, final slew/AW, feedforward\r\nPASS alpha-beta actual dt, duplicates, gaps, paired streams\r\nPASS CG/bottom geometry and rotational velocity derivative\r\nPASS raw flow, sensor height, rotation, lever arm, odometry gap\r\nPASS 50/250Hz residual ownership and authority loss\r\nPASS 3s healthy ground flow, LAND idempotence, full queue KILL, touchdown\r\n7 scenario groups PASS; host algebra only, NOT firmware/flight PASS\r\nILLUSTRATION ONLY: host kernels, no board/plant simulation\r\nheight geometry: {'h_sensor': 1.016119, 'z_measured': 1.046004, 'h_bottom': 0.896575, 'v_rotation': 0.005229, 'vz_bottom': 0.005229}\r\nobserver z/v: 1.002739 0.010931\r\nfinal motor us: (1485, 1455, 1425, 1435) inverse: (1450.0, 10.0, -20.0, 5.0)\r\n"
+  },
+  "log_selfcheck": {
+    "chunk_id": "fb9382",
+    "wall_time_seconds": 1.0212919,
+    "exit_code": 0,
+    "original_token_count": 126,
+    "output": "{\r\n  \"checks\": [\r\n    \"known height/XY RMS and p95, gap and synthetic label\",\r\n    \"synthetic input rejected for measured-only analysis\",\r\n    \"reject units=mm_ms_deg_pwm\",\r\n    \"reject h_ref_m=NaN\",\r\n    \"reject ref_independent=0\",\r\n    \"reject ref_source=estimator\",\r\n    \"reject t_s=0\",\r\n    \"reject reversed assessment window\",\r\n    \"no negative above-target overshoot when always below target\"\r\n  ],\r\n  \"result\": \"PASS\",\r\n  \"scope\": \"synthetic host fixtures; no hardware or flight acceptance\"\r\n}\r\n"
+  }
+}

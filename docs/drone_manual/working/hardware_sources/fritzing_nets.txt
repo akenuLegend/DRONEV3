@@ -1,0 +1,181 @@
+Source: main/drone.fzz / drone.fz. Only explicit wire connections; no inferred part buses.
+
+breadboardView
+NET 1
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector0=3V3
+  Part1[1985] MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9 :: connector0=VCC
+  OLED I2C1[2135] OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2 :: connector7=VDD
+NET 2
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector10=D21
+  OLED I2C1[2135] OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2 :: connector4=SDA
+  Part2[6805] adafruit_e46fa2bb51416a405197401bf7cbaf0a_1 :: connector19=SDI/SDA
+NET 3
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector13=D22
+  OLED I2C1[2135] OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2 :: connector5=SCK
+  Part2[6805] adafruit_e46fa2bb51416a405197401bf7cbaf0a_1 :: connector20=SCK/SCL
+NET 4
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector14=D23
+  MOD1[7426] MTF01_768065c35f6643c34ef354afb6f4d9b8_1 :: connector2=RX
+NET 5
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector20=D32
+  Part1[1985] MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9 :: connector3=SDA
+NET 6
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector21=D33
+  Part1[1985] MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9 :: connector2=SCL
+NET 7
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector23=D26
+  M1[2008] Littlebee-20A-ESC_1 :: connector2=Pin 3
+NET 8
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector24=D27
+  M4[2005] Littlebee-20A-ESC_1 :: connector2=Pin 3
+NET 9
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector25=D14
+  M3[2012] Littlebee-20A-ESC_1 :: connector2=Pin 3
+NET 10
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector27=D13
+  M2[2010] Littlebee-20A-ESC_1 :: connector2=Pin 3
+NET 11
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector28=GND
+  Part1[1985] MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9 :: connector1=GND
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector1=Pin 2
+  U1[2000] Mini-360_850109602f1429a6e614bc76b93b083e_1 :: connector1=IN+
+  OLED I2C1[2135] OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2 :: connector8=GND
+  VCC1[2409] 1000AFDF10011leg :: connector0=connector0
+NET 12
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector29=VIN
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector0=Pin 1
+  U1[2000] Mini-360_850109602f1429a6e614bc76b93b083e_1 :: connector0=IN-
+  VCC1[2409] 1000AFDF10011leg :: connector1=connector1
+NET 13
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector4=D4
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector4=Pin 5
+NET 14
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector5=RX2
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector2=Pin 3
+NET 15
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector6=TX2
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector3=Pin 4
+NET 16
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector9=D19
+  MOD1[7426] MTF01_768065c35f6643c34ef354afb6f4d9b8_1 :: connector3=TX
+NET 17
+  U1[2000] Mini-360_850109602f1429a6e614bc76b93b083e_1 :: connector2=OUT+
+  C1[2552] SmallElectrolyticCapacitorModuleID :: connector1=connector1
+  Part2[6805] adafruit_e46fa2bb51416a405197401bf7cbaf0a_1 :: connector18=VCC
+NET 18
+  U1[2000] Mini-360_850109602f1429a6e614bc76b93b083e_1 :: connector3=OUT-
+  C1[2552] SmallElectrolyticCapacitorModuleID :: connector0=connector0
+NET 19
+  Part2[6805] adafruit_e46fa2bb51416a405197401bf7cbaf0a_1 :: connector17=GND
+NET 20
+  MOD1[7426] MTF01_768065c35f6643c34ef354afb6f4d9b8_1 :: connector0=GND
+NET 21
+  MOD1[7426] MTF01_768065c35f6643c34ef354afb6f4d9b8_1 :: connector1=VCC
+
+INSTANCE PROPERTIES
+1967 PCB1 TwoLayerRectanglePCBModuleID: [('layers', '2'), ('width', '84.6666666666667'), ('height', '56.4444444444444')]
+1977 M1 esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1: [('part number', 'ESP32S-PIN30')]
+1985 Part1 MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9: []
+1990 A1 NE0-6M-GPS_Breakout-with-ant_1: []
+2000 U1 Mini-360_850109602f1429a6e614bc76b93b083e_1: []
+2005 M4 Littlebee-20A-ESC_1: []
+2008 M1 Littlebee-20A-ESC_1: [('part number', '4')]
+2010 M2 Littlebee-20A-ESC_1: []
+2012 M3 Littlebee-20A-ESC_1: []
+2135 OLED I2C1 OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2: []
+2409 VCC1 1000AFDF10011leg: []
+2552 C1 SmallElectrolyticCapacitorModuleID: [('capacitance', '1µF')]
+6152 C2 100milTantalumCapacitorModuleID: [('capacitance', '1μF')]
+6155 R1 ResistorModuleID: [('tolerance', '±5%'), ('resistance', '220'), ('pin spacing', '400 mil')]
+6805 Part2 adafruit_e46fa2bb51416a405197401bf7cbaf0a_1: [('part number', 'Adafruit #3966')]
+7426 MOD1 MTF01_768065c35f6643c34ef354afb6f4d9b8_1: []
+
+schematicView
+NET 1
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector0=3V3
+  Part1[1985] MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9 :: connector0=VCC
+  OLED I2C1[2135] OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2 :: connector7=VDD
+NET 2
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector10=D21
+  OLED I2C1[2135] OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2 :: connector4=SDA
+  Part2[6805] adafruit_e46fa2bb51416a405197401bf7cbaf0a_1 :: connector19=SDI/SDA
+NET 3
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector13=D22
+  OLED I2C1[2135] OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2 :: connector5=SCK
+  Part2[6805] adafruit_e46fa2bb51416a405197401bf7cbaf0a_1 :: connector20=SCK/SCL
+NET 4
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector14=D23
+  MOD1[7426] MTF01_768065c35f6643c34ef354afb6f4d9b8_1 :: connector2=RX
+NET 5
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector20=D32
+  Part1[1985] MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9 :: connector3=SDA
+NET 6
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector21=D33
+  Part1[1985] MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9 :: connector2=SCL
+NET 7
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector23=D26
+  M1[2008] Littlebee-20A-ESC_1 :: connector2=Pin 3
+NET 8
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector24=D27
+  M4[2005] Littlebee-20A-ESC_1 :: connector2=Pin 3
+NET 9
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector25=D14
+  M3[2012] Littlebee-20A-ESC_1 :: connector2=Pin 3
+NET 10
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector27=D13
+  M2[2010] Littlebee-20A-ESC_1 :: connector2=Pin 3
+NET 11
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector28=GND
+  Part1[1985] MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9 :: connector1=GND
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector1=Pin 2
+  U1[2000] Mini-360_850109602f1429a6e614bc76b93b083e_1 :: connector1=IN+
+  OLED I2C1[2135] OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2 :: connector8=GND
+  VCC1[2409] 1000AFDF10011leg :: connector0=connector0
+NET 12
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector29=VIN
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector0=Pin 1
+  U1[2000] Mini-360_850109602f1429a6e614bc76b93b083e_1 :: connector0=IN-
+  VCC1[2409] 1000AFDF10011leg :: connector1=connector1
+NET 13
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector4=D4
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector4=Pin 5
+NET 14
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector5=RX2
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector2=Pin 3
+NET 15
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector6=TX2
+  A1[1990] NE0-6M-GPS_Breakout-with-ant_1 :: connector3=Pin 4
+NET 16
+  M1[1977] esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1 :: connector9=D19
+  MOD1[7426] MTF01_768065c35f6643c34ef354afb6f4d9b8_1 :: connector3=TX
+NET 17
+  U1[2000] Mini-360_850109602f1429a6e614bc76b93b083e_1 :: connector2=OUT+
+  C1[2552] SmallElectrolyticCapacitorModuleID :: connector1=connector1
+  Part2[6805] adafruit_e46fa2bb51416a405197401bf7cbaf0a_1 :: connector18=VCC
+NET 18
+  U1[2000] Mini-360_850109602f1429a6e614bc76b93b083e_1 :: connector3=OUT-
+  C1[2552] SmallElectrolyticCapacitorModuleID :: connector0=connector0
+NET 19
+  Part2[6805] adafruit_e46fa2bb51416a405197401bf7cbaf0a_1 :: connector17=GND
+NET 20
+  MOD1[7426] MTF01_768065c35f6643c34ef354afb6f4d9b8_1 :: connector0=GND
+NET 21
+  MOD1[7426] MTF01_768065c35f6643c34ef354afb6f4d9b8_1 :: connector1=VCC
+
+INSTANCE PROPERTIES
+1967 PCB1 TwoLayerRectanglePCBModuleID: [('layers', '2'), ('width', '84.6666666666667'), ('height', '56.4444444444444')]
+1977 M1 esp32_p30_w11_9de09df6ee672a047957b8e804927eb5_1: [('part number', 'ESP32S-PIN30')]
+1985 Part1 MPU6050_GY521_782354e339f672575bb20992ece4ab1b_9: []
+1990 A1 NE0-6M-GPS_Breakout-with-ant_1: []
+2000 U1 Mini-360_850109602f1429a6e614bc76b93b083e_1: []
+2005 M4 Littlebee-20A-ESC_1: []
+2008 M1 Littlebee-20A-ESC_1: [('part number', '4')]
+2010 M2 Littlebee-20A-ESC_1: []
+2012 M3 Littlebee-20A-ESC_1: []
+2135 OLED I2C1 OLED 128x64 I2C Monochrome Display_bb571c5409e7e6421c7206ca6943925f_2: []
+2409 VCC1 1000AFDF10011leg: []
+2552 C1 SmallElectrolyticCapacitorModuleID: [('capacitance', '1µF')]
+6152 C2 100milTantalumCapacitorModuleID: [('capacitance', '1μF')]
+6155 R1 ResistorModuleID: [('tolerance', '±5%'), ('resistance', '220'), ('pin spacing', '400 mil')]
+6805 Part2 adafruit_e46fa2bb51416a405197401bf7cbaf0a_1: [('part number', 'Adafruit #3966')]
+7426 MOD1 MTF01_768065c35f6643c34ef354afb6f4d9b8_1: []

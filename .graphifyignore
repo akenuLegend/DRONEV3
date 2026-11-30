@@ -1,0 +1,42 @@
+# local tooling, browser profiles, build outputs
+.manual_tooling/
+**/chrome-profile/
+docs/drone_manual/build/
+docs/drone_manual/releases/
+docs/drone_manual/tuning_lab/artifacts/
+docs/drone_manual/tuning_lab/.openai/
+docs/drone_manual/DRONE_BUILD_MANUAL.md
+docs/drone_manual/DRONE_BUILD_MANUAL.html
+docs/drone_manual/working/hardware_sources/*.fzp
+**/__pycache__/
+# firmware_lab site assets and Chinese duplicates (English versions kept)
+firmware_lab/docs/public/
+firmware_lab/docs/.vitepress/
+firmware_lab/docs/guide/0?-*[!n].md
+firmware_lab/docs/index.md
+firmware_lab/docs/project/*.zh-CN.md
+firmware_lab/docs/reference/*.zh-CN.md
+# binaries, media, backups
+*.pdf
+*.png
+*.jpg
+*.webp
+*.mp4
+*.zip
+*.bak
+*.fzz
+*.fz
+*.odt
+*.csv
+*.pyc
+*.html
+graphify-out/
+.claude/
+*.svg
+/CLAUDE.md
+# old firmware/doc snapshots
+**/backup/
+
+**/logs/
+*.log
+build/

@@ -1,0 +1,104 @@
+{
+  "result": "PASS",
+  "scope": "Synthetic host fixtures; no hardware or flight acceptance",
+  "checks": [
+    {
+      "name": "height: independent sensor/CG/bottom datum",
+      "result": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "duplicate time",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "gap requires reacquire",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "nonfinite measurement",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "invalid geometry cosine",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "duplicate_header.csv",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "short_row.csv",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "wide_row.csv",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "input cannot be output",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "CSV and SVG cannot collide",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "one-point SVG rejected before trace write",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "thrust: total force in N, hover and acceleration slope",
+      "result": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "no hover extrapolation",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "invalid pulse rejected",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "XY: map/rotation/lever/height with held-out data",
+      "result": "PASS",
+      "exit_code": 0
+    },
+    {
+      "name": "measured tolerances must be explicit",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "moving bias segment rejected",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "optical pivot cannot be confused with CG pivot",
+      "result": "PASS",
+      "exit_code": 2
+    },
+    {
+      "name": "unobservable calibration axes rejected",
+      "result": "PASS",
+      "exit_code": 2
+    }
+  ],
+  "count": 19,
+  "workbench_sha256": "8f267f12a8ba9cdeaa9709238264650613d7106d50f966ffb6ed7b09e9f46156",
+  "fixtures": "build/workbench_checks/3e91c6e1fabd"
+}

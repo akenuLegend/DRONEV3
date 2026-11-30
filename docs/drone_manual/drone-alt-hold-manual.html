@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sổ tay drone giữ độ cao 1 m</title>
+    <style>
+      :root {
+        --paper: #f7f7f5;
+        --paper-edge: #efefea;
+        --ink: #1a1a1a;
+        --ink-soft: #4a4a4a;
+        --ink-faint: #7a7a7a;
+        --rule: #d8d8d2;
+        --rule-soft: #e8e8e2;
+        --accent: #6f9bb8;
+        --accent-soft: #d9e6f0;
+        --accent-faint: #eef4f8;
+        --warn: #b88a4a;
+        --warn-soft: #f5ecdc;
+        --danger: #a05050;
+        --code-bg: #ececea;
+        --core1: #6f9bb8;
+        --core0: #b88a4a;
+        --shared: #6b7560;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { font-size: 16px; }
+      body {
+        /* Cambria va Times New Roman co du chu tieng Viet dung san tren Windows;
+           Georgia thieu nen dau bi tach roi. */
+        font-family: ui-serif, "Charter", "Iowan Old Style", "Source Serif Pro", Cambria, "Times New Roman", "Noto Serif", serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding: 64px 24px 96px;
+      }
+      .doc { max-width: 860px; margin: 0 auto; }
+      .doc-header { border-bottom: 1px solid var(--rule); padding-bottom: 28px; margin-bottom: 48px; }
+      .doc-eyebrow, .doc-meta, .tldr-label, h2 .num, code, pre, th, figcaption,
+      .callout-label, .card-icon, td.num, .toc, footer h4 {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+      .doc-eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px; }
+      .doc-title { font-size: 34px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+      .doc-subtitle { font-size: 16px; color: var(--ink-soft); margin-top: 10px; font-style: italic; }
+      .doc-meta { font-size: 11px; color: var(--ink-faint); margin-top: 18px; display: flex; gap: 24px; flex-wrap: wrap; }
+      .tldr { background: var(--accent-faint); border-left: 2px solid var(--accent); padding: 20px 24px; margin-bottom: 56px; font-size: 15px; }
+      .tldr-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+      .tldr p:last-child { margin-bottom: 0; }
+      section { margin-bottom: 56px; }
+      h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.005em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); scroll-margin-top: 24px; }
+      h2 .num { font-size: 12px; color: var(--ink-faint); font-weight: 500; margin-right: 14px; letter-spacing: 0.05em; }
+      h3 { font-size: 16px; font-weight: 600; margin: 28px 0 10px; }
+      p { margin-bottom: 14px; }
+      a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+      a:hover { border-bottom-color: var(--accent); }
+      code { font-size: 13px; background: var(--code-bg); padding: 1px 5px; border-radius: 2px; }
+      pre { font-size: 12.5px; line-height: 1.55; background: var(--code-bg); padding: 14px 18px; margin: 14px 0 18px; overflow-x: auto; border-left: 2px solid var(--rule); }
+      pre code { background: transparent; padding: 0; }
+      ul, ol { margin: 8px 0 16px 22px; }
+      li { margin-bottom: 6px; }
+      strong { font-weight: 600; }
+      table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+      th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+      th { font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); border-bottom: 1px solid var(--rule); }
+      tbody tr:hover { background: rgba(0,0,0,0.015); }
+      td.num { font-size: 13px; white-space: nowrap; }
+      td.ok { color: var(--shared); font-weight: 600; }
+      td.new { color: var(--accent); font-weight: 600; }
+      td.todo { color: var(--warn); font-weight: 600; }
+      .table-wrap { overflow-x: auto; }
+      .callout { border: 1px solid var(--rule); background: #fff; padding: 16px 18px; margin: 16px 0 20px; }
+      .callout.warn { border-color: #e6d4a8; background: var(--warn-soft); }
+      .callout-label { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; font-weight: 600; }
+      .callout.warn .callout-label { color: var(--warn); }
+      .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+      figure { margin: 28px 0 32px; border: 1px solid var(--rule); background: #fff; }
+      figure svg { display: block; width: 100%; height: auto; }
+      figcaption { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); padding: 10px 16px; border-top: 1px solid var(--rule-soft); background: var(--paper-edge); }
+      figcaption .fig-num { color: var(--accent); margin-right: 10px; font-weight: 600; }
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 18px; }
+      .cards.cols-4 { grid-template-columns: repeat(4, 1fr); }
+      .card { border: 1px solid var(--rule); background: #fff; padding: 14px 14px 12px; }
+      .card-icon { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; font-weight: 600; color: var(--accent); }
+      .card.tone-b .card-icon { color: var(--core0); }
+      .card.tone-c .card-icon { color: var(--shared); }
+      .card-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+      .card-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+      .toc { position: fixed; top: 64px; left: 24px; width: 210px; font-size: 11px; line-height: 1.8; }
+      .toc a { display: block; color: var(--ink-faint); border: none; }
+      .toc a.active { color: var(--accent); font-weight: 600; }
+      footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-faint); }
+      footer h4 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin: 18px 0 10px; color: var(--ink-soft); }
+      footer ul { list-style: none; margin-left: 0; }
+      footer li { margin-bottom: 4px; }
+      .mascot { display: inline-block; width: 8px; height: 8px; background: var(--accent); margin-right: 8px; vertical-align: middle; }
+      @media (max-width: 1240px) { .toc { display: none; } }
+      @media (max-width: 720px) {
+        body { padding: 32px 16px 64px; }
+        .doc-title { font-size: 26px; }
+        .cards, .cards.cols-4 { grid-template-columns: 1fr; }
+      }
+      @media print {
+        .toc { display: none; }
+        body { padding: 0; background: #fff; }
+        section, figure, table { break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="toc" id="toc"></nav>
+    <article class="doc">
+
+      <header class="doc-header">
+        <div class="doc-eyebrow"><span class="mascot"></span>drovev3 · drone_alt_hold_1m · sổ tay rút gọn</div>
+        <h1 class="doc-title">Sổ tay drone giữ độ cao 1 m</h1>
+        <p class="doc-subtitle">Quadcopter ESP32 tự cất cánh, giữ 1,00 m và giữ vị trí ngang bằng optical flow</p>
+        <div class="doc-meta">
+          <span>CẤU HÌNH · 0xA41F1206</span>
+          <span>TELEMETRY · v5, 248 byte</span>
+          <span>NGÀY · 2026-11-30</span>
+          <span>TRẠNG THÁI · đã biên dịch, chưa bay thử</span>
+        </div>
+      </header>
+
+      <div class="tldr">
+        <div class="tldr-label">Tóm tắt</div>
+        <p>Firmware chạy trên ESP32 classic. Core 1 chỉ đọc MPU6050 ở 1 kHz và chạy vòng điều khiển 250 Hz. Core 0 lo MTF01P (range và flow, 100 Hz), BMP388 (50 Hz), ESP-NOW, telemetry, OLED, OTA và watchdog. Độ cao chính lấy từ ToF của MTF01P, BMP388 bù khi mất ToF ngắn hạn. Vị trí ngang là tích phân vận tốc optical flow quanh mốc lấy lúc cất cánh.</p>
+        <p>Sổ tay này thay cho bản 13 chương <code>DRONE_BUILD_MANUAL</code>, vốn viết cho một thế hệ firmware trước (mục tiêu 80 đến 100 cm, tên file cũ). Nguồn chuẩn của mọi con số là <code>drone_alt_hold_1m/docs/PARAMETERS.md</code>. Số ghi ở đây là của cấu hình <code>0xA41F1206</code>.</p>
+      </div>
+
+      <section>
+        <h2><span class="num">01</span>Hệ thống và mục tiêu</h2>
+        <p>Mục tiêu điều khiển là khoảng cách từ đáy drone tới mặt đất bằng <code>ALT_TARGET_M</code> = 1,00 m, trần an toàn <code>ALT_MAX_M</code> = 1,60 m. Drone giữ vị trí ngang tại mốc lấy sau khi rời đất. Drone không tự ARM. Mọi lệnh đến từ trạm sender qua ESP-NOW có mã hóa và CRC.</p>
+        <div class="cards cols-4">
+          <div class="card">
+            <div class="card-icon">MCU</div>
+            <div class="card-name">ESP32 classic</div>
+            <div class="card-desc">Hai core 240 MHz. Core 1 bay, core 0 làm I/O và liên lạc.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon">Tư thế</div>
+            <div class="card-name">MPU6050</div>
+            <div class="card-desc">Gyro ±500 °/s, accel ±4 g, DLPF 44 Hz, đọc 1 kHz qua I2C-0 riêng.</div>
+          </div>
+          <div class="card tone-b">
+            <div class="card-icon">Độ cao + flow</div>
+            <div class="card-name">MTF01P</div>
+            <div class="card-desc">ToF và optical flow trong một frame Micolink 0x51, 100 Hz qua UART1.</div>
+          </div>
+          <div class="card tone-b">
+            <div class="card-icon">Dự phòng</div>
+            <div class="card-name">BMP388 / BMP390</div>
+            <div class="card-desc">Áp suất, chế độ NORMAL 50 Hz, I2C-1 chung với OLED.</div>
+          </div>
+        </div>
+        <p>Bốn ESC nhận PWM 200 Hz, 1000 đến 2000 µs. OLED SSD1306 hiện trạng thái và lý do lỗi. Sender là một ESP32 thứ hai, nhận lệnh gõ từ laptop và in telemetry để <code>tools/serial_log.py</code> lưu thành file log.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">02</span>Phần cứng, đấu nối và nhiễu</h2>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Thiết bị</th><th>Chân ESP32</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+            <tr><td>ESC M1, trước trái, CW</td><td class="num">GPIO26</td><td>LEDC kênh 0</td></tr>
+            <tr><td>ESC M2, trước phải, CCW</td><td class="num">GPIO13</td><td>LEDC kênh 1</td></tr>
+            <tr><td>ESC M3, sau phải, CW</td><td class="num">GPIO14</td><td>LEDC kênh 2</td></tr>
+            <tr><td>ESC M4, sau trái, CCW</td><td class="num">GPIO27</td><td>LEDC kênh 3</td></tr>
+            <tr><td>MPU6050 SDA / SCL</td><td class="num">GPIO32 / 33</td><td>I2C-0, 400 kHz, chỉ core 1 dùng</td></tr>
+            <tr><td>BMP388 và OLED SDA / SCL</td><td class="num">GPIO21 / 22</td><td>I2C-1, 400 kHz, mutex <code>auxI2cMutex</code></td></tr>
+            <tr><td>MTF01P TX vào ESP32</td><td class="num">GPIO19</td><td>UART1 RX, 115200, Micolink</td></tr>
+            <tr><td>MTF01P RX từ ESP32</td><td class="num">GPIO23</td><td>UART1 TX. MTF01P cấp 5 V</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <figure>
+          <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">
+            <rect width="760" height="300" fill="#fff"/>
+            <defs>
+              <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6f9bb8"/>
+              </marker>
+            </defs>
+            <g stroke="#7a7a7a" stroke-width="5" stroke-linecap="round">
+              <line x1="190" y1="70" x2="350" y2="230"/>
+              <line x1="350" y1="70" x2="190" y2="230"/>
+            </g>
+            <rect x="240" y="120" width="60" height="60" fill="#ecede5" stroke="#6b7560"/>
+            <text x="270" y="146" fill="#6b7560" text-anchor="middle" font-size="10">ESP32</text>
+            <text x="270" y="160" fill="#6b7560" text-anchor="middle" font-size="10">MPU</text>
+            <path d="M 270 112 L 270 22" stroke="#6f9bb8" stroke-width="1.6" fill="none" marker-end="url(#a2)"/>
+            <text x="262" y="26" fill="#6f9bb8" font-weight="600" text-anchor="end">MŨI · +forward</text>
+            <g fill="#eef4f8" stroke="#6f9bb8" stroke-width="1.4">
+              <circle cx="190" cy="70" r="36"/>
+              <circle cx="350" cy="70" r="36" fill="#f5ecdc" stroke="#b88a4a"/>
+              <circle cx="350" cy="230" r="36"/>
+              <circle cx="190" cy="230" r="36" fill="#f5ecdc" stroke="#b88a4a"/>
+            </g>
+            <g text-anchor="middle" font-weight="600">
+              <text x="190" y="66" fill="#1a1a1a">M1 · CW</text>
+              <text x="190" y="82" fill="#7a7a7a" font-weight="400" font-size="10">GPIO26</text>
+              <text x="350" y="66" fill="#1a1a1a">M2 · CCW</text>
+              <text x="350" y="82" fill="#7a7a7a" font-weight="400" font-size="10">GPIO13</text>
+              <text x="350" y="226" fill="#1a1a1a">M3 · CW</text>
+              <text x="350" y="242" fill="#7a7a7a" font-weight="400" font-size="10">GPIO14</text>
+              <text x="190" y="226" fill="#1a1a1a">M4 · CCW</text>
+              <text x="190" y="242" fill="#7a7a7a" font-weight="400" font-size="10">GPIO27</text>
+            </g>
+            <text x="34" y="150" fill="#7a7a7a" font-size="10">trái</text>
+            <text x="478" y="150" fill="#7a7a7a" font-size="10" text-anchor="end">phải</text>
+            <g fill="#4a4a4a" font-size="11.5">
+              <text x="500" y="70" fill="#6f9bb8" font-weight="600" font-size="11">MIXER X</text>
+              <text x="500" y="94">M1 = T + P + R + Y</text>
+              <text x="500" y="114">M2 = T + P - R - Y</text>
+              <text x="500" y="134">M3 = T - P - R + Y</text>
+              <text x="500" y="154">M4 = T - P + R - Y</text>
+              <text x="500" y="190" fill="#7a7a7a" font-size="10.5">pitch dương = ngóc mũi</text>
+              <text x="500" y="208" fill="#7a7a7a" font-size="10.5">roll dương = nghiêng phải</text>
+              <text x="500" y="226" fill="#7a7a7a" font-size="10.5">chiều motor đã kiểm trên drone thật</text>
+            </g>
+          </svg>
+          <figcaption><span class="fig-num">FIG 1</span>Khung X nhìn từ trên · vị trí, chiều quay, chân ESC và phương trình mixer</figcaption>
+        </figure>
+
+        <p>Hiệu chuẩn ESC trước bằng <code>main/cali/cali.ino</code>. Sketch đó khai báo chân theo thứ tự 13, 26, 27, 14, nên đừng suy vị trí motor từ tên biến trong sketch đó. Khoảng cách từ mặt đo MTF01P tới điểm thấp nhất của drone là <code>MTF_SENSOR_TO_DRONE_BOTTOM_M</code> (0,12 m). Firmware chỉ dùng giá trị này trước khi calibration độ cao xong. Sau đó mặt đất lúc khởi động là mốc 0.</p>
+
+        <h3>Giảm nhiễu từ phần cứng</h3>
+        <ul>
+          <li><strong>Bus riêng cho IMU.</strong> MPU6050 nằm một mình trên I2C-0. OLED và BMP388 chung I2C-1 nên chỉ ảnh hưởng nhau, không làm trễ vòng điều khiển.</li>
+          <li><strong>Điện trở kéo lên.</strong> Ở 400 kHz cần điện trở kéo lên ngoài 2,2 đến 4,7 kΩ trên mỗi bus. Điện trở trong của ESP32 khoảng 45 kΩ, quá yếu cho 400 kHz.</li>
+          <li><strong>Gắn IMU.</strong> Đặt MPU6050 gần trọng tâm, trên đệm giảm rung, dây ngắn. Pre-arm từ chối ARM khi rung vượt <code>ARM_VIB_MAX</code> hoặc có mẫu accel bão hòa.</li>
+          <li><strong>Nguồn.</strong> Dây pin tới ESC ngắn và xoắn, tụ gần ESC, mass chung một điểm. Giữ dây UART của MTF01P xa dây pin và dây pha motor.</li>
+          <li><strong>Mặt ToF.</strong> Bóc màng bảo vệ của MTF01P. Sàn tối hoặc bóng làm strength giảm. Các lần bay cũ đo strength chỉ 11 đến 18 ở 1 m, sát ngưỡng loại 10.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">03</span>Kiến trúc firmware: core, task và tần số</h2>
+        <p>Cách chia giống các flight controller dùng ESP32 và giống ý tưởng của ArduPilot: vòng nhanh (gyro, điều khiển, ghi motor) chạy riêng, mọi I/O chậm hoặc có thể chặn nằm ở chỗ khác. Vòng điều khiển không chờ khóa, queue hay bus nào ngoài bus của chính MPU6050.</p>
+
+        <figure>
+          <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">
+            <rect width="760" height="430" fill="#fff"/>
+            <defs>
+              <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7560"/>
+              </marker>
+            </defs>
+            <rect x="12" y="12" width="246" height="406" fill="#fff" stroke="#a5c0d8" stroke-dasharray="4 3"/>
+            <text x="24" y="32" fill="#6f9bb8" font-weight="600" letter-spacing="0.1em">CORE 1 · CHỈ BAY</text>
+            <rect x="502" y="12" width="246" height="406" fill="#fff" stroke="#ecdfb8" stroke-dasharray="4 3"/>
+            <text x="514" y="32" fill="#b88a4a" font-weight="600" letter-spacing="0.1em">CORE 0 · I/O</text>
+            <text x="380" y="32" fill="#6b7560" font-weight="600" letter-spacing="0.1em" text-anchor="middle">DỮ LIỆU CHIA SẺ</text>
+
+            <g>
+              <rect x="24" y="46" width="222" height="62" fill="#eef4f8" stroke="#6f9bb8"/>
+              <text x="34" y="64" fill="#6f9bb8" font-weight="600">loop() · 1 kHz</text>
+              <text x="34" y="82" fill="#4a4a4a" font-size="10.5">đọc MPU6050 14 byte, I2C-0</text>
+              <text x="34" y="98" fill="#4a4a4a" font-size="10.5">cộng dồn 4 mẫu</text>
+            </g>
+            <g>
+              <rect x="24" y="120" width="222" height="150" fill="#eef4f8" stroke="#6f9bb8"/>
+              <text x="34" y="138" fill="#6f9bb8" font-weight="600">controlTick() · 250 Hz</text>
+              <text x="34" y="158" fill="#4a4a4a" font-size="10.5">1 đọc snapshot độ cao</text>
+              <text x="34" y="176" fill="#4a4a4a" font-size="10.5">2 link và lệnh</text>
+              <text x="34" y="194" fill="#4a4a4a" font-size="10.5">3 tư thế (Madgwick)</text>
+              <text x="34" y="212" fill="#4a4a4a" font-size="10.5">4 odometry, failsafe</text>
+              <text x="34" y="230" fill="#4a4a4a" font-size="10.5">5 mode, mixer, ghi ESC</text>
+              <text x="34" y="248" fill="#4a4a4a" font-size="10.5">6 telemetry, OLED, Serial</text>
+              <text x="34" y="264" fill="#4a4a4a" font-size="10.5">7 báo watchdog</text>
+            </g>
+            <g>
+              <rect x="24" y="282" width="222" height="54" fill="#fff" stroke="#6f9bb8"/>
+              <text x="34" y="300" fill="#6f9bb8" font-weight="600">LEDC · PWM 200 Hz</text>
+              <text x="34" y="318" fill="#4a4a4a" font-size="10.5">4 ESC, 1000 đến 2000 us</text>
+            </g>
+            <text x="24" y="362" fill="#7a7a7a" font-size="10">loopTask ưu tiên 1, không có</text>
+            <text x="24" y="378" fill="#7a7a7a" font-size="10">task nào khác ghim vào core 1</text>
+
+            <g font-size="10.5">
+              <rect x="514" y="46" width="222" height="48" fill="#f5ecdc" stroke="#b88a4a"/>
+              <text x="524" y="64" fill="#7a6420" font-weight="600">espnowTask · ưu tiên 24</text>
+              <text x="524" y="82" fill="#4a4a4a">kiểm CRC, ghi mailbox lệnh</text>
+              <rect x="514" y="102" width="222" height="62" fill="#f5ecdc" stroke="#b88a4a"/>
+              <text x="524" y="120" fill="#7a6420" font-weight="600">altitudeTask · 1 kHz</text>
+              <text x="524" y="138" fill="#4a4a4a">MTF01P UART1, 100 Hz</text>
+              <text x="524" y="154" fill="#4a4a4a">BMP388 I2C-1, 50 Hz</text>
+              <rect x="514" y="172" width="222" height="48" fill="#fff" stroke="#b88a4a"/>
+              <text x="524" y="190" fill="#7a6420" font-weight="600">telemTask · 10 Hz</text>
+              <text x="524" y="208" fill="#4a4a4a">gói v5 248 byte về sender</text>
+              <rect x="514" y="228" width="222" height="48" fill="#fff" stroke="#b88a4a"/>
+              <text x="524" y="246" fill="#7a6420" font-weight="600">oledTask · 4 Hz</text>
+              <text x="524" y="264" fill="#4a4a4a">I2C-1, qua mutex AUX</text>
+              <rect x="514" y="284" width="222" height="48" fill="#fff" stroke="#b88a4a"/>
+              <text x="524" y="302" fill="#7a6420" font-weight="600">ctrl_wdt · esp_timer 10 ms</text>
+              <text x="524" y="320" fill="#4a4a4a">tick treo quá 100 ms: cắt ESC</text>
+              <rect x="514" y="340" width="222" height="48" fill="#fff" stroke="#b88a4a" stroke-dasharray="3 3"/>
+              <text x="524" y="358" fill="#7a6420" font-weight="600">otaTask · khi có CMD_OTA</text>
+              <text x="524" y="376" fill="#4a4a4a">WiFi DroneOTA, ArduinoOTA</text>
+            </g>
+
+            <g fill="#ecede5" stroke="#6b7560">
+              <rect x="270" y="56" width="220" height="50"/>
+              <rect x="270" y="118" width="220" height="50"/>
+              <rect x="270" y="180" width="220" height="50"/>
+              <rect x="270" y="242" width="220" height="50"/>
+              <rect x="270" y="304" width="220" height="50"/>
+            </g>
+            <g fill="#1a1a1a" font-size="10.5" text-anchor="middle">
+              <text x="380" y="74">lệnh từ sender</text>
+              <text x="380" y="136">độ cao, flow</text>
+              <text x="380" y="198">rate, cos², cờ đứng yên</text>
+              <text x="380" y="260">telemetry, OLED</text>
+              <text x="380" y="322">feed watchdog</text>
+            </g>
+            <g fill="#7a7a7a" font-size="9" text-anchor="middle">
+              <text x="380" y="100">mailbox nguyên tử</text>
+              <text x="380" y="162">seqlock</text>
+              <text x="380" y="224">biến 32 bit</text>
+              <text x="380" y="286">seqlock</text>
+              <text x="380" y="348">biến 32 bit</text>
+            </g>
+            <g stroke="#6b7560" stroke-width="1.3" fill="none">
+              <path d="M 476 86 L 286 86" marker-end="url(#a3)"/>
+              <path d="M 476 148 L 286 148" marker-end="url(#a3)"/>
+              <path d="M 286 210 L 476 210" marker-end="url(#a3)"/>
+              <path d="M 286 272 L 476 272" marker-end="url(#a3)"/>
+              <path d="M 286 334 L 476 334" marker-end="url(#a3)"/>
+            </g>
+            <text x="380" y="380" fill="#7a7a7a" font-size="9.5" text-anchor="middle">mũi tên trái: core 0 ghi, core 1 đọc</text>
+            <text x="380" y="396" fill="#7a7a7a" font-size="9.5" text-anchor="middle">mũi tên phải: core 1 ghi, core 0 đọc</text>
+          </svg>
+          <figcaption><span class="fig-num">FIG 2</span>Phân bổ core và task · mũi tên là hướng dữ liệu giữa hai core</figcaption>
+        </figure>
+
+        <h3>Tần số thiết kế và số đo thực</h3>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nhịp</th><th>Thiết kế</th><th>Log 2026-11-29</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+            <tr><td>Đọc MPU6050</td><td class="num">1 kHz</td><td class="num">không đo riêng</td><td>Hỏi vòng theo <code>micros()</code>, không dùng chân DRDY</td></tr>
+            <tr><td>Vòng điều khiển</td><td class="num">250 Hz</td><td class="num">4000 đến 4012 µs</td><td>Một lần trễ 15,7 ms lúc TAKEOFF do Serial. Đã sửa ở <code>0xA41F1204</code> bằng bộ đệm TX</td></tr>
+            <tr><td>Xung ESC</td><td class="num">200 Hz</td><td class="num">không đo</td><td>Chậm hơn vòng điều khiển, xem mục 04</td></tr>
+            <tr><td>Frame MTF01P</td><td class="num">100 Hz</td><td class="num">99,5 đến 101 Hz</td><td>Không lỗi CRC. Backlog UART đạt 216 trên 256 byte</td></tr>
+            <tr><td>BMP388</td><td class="num">50 Hz</td><td class="num">41 đến 46 Hz</td><td>Số đo cũ là chế độ FORCED. Bản mới chạy NORMAL 50 Hz</td></tr>
+            <tr><td>Telemetry</td><td class="num">10 Hz</td><td class="num">10 Hz</td><td>Sender in 2 dòng mỗi 0,5 s</td></tr>
+            <tr><td>OLED</td><td class="num">4 Hz</td><td class="num">không đo</td><td>Mỗi lần vẽ giữ bus I2C-1 khoảng 25 ms</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3>Quy tắc chia sẻ dữ liệu</h3>
+        <ul>
+          <li><strong>Snapshot độ cao.</strong> Chỉ <code>altitudeTask</code> ghi, core 1 đọc bằng seqlock. Snapshot cũ hơn <code>ALTITUDE_SNAPSHOT_STALE_MS</code> bị coi là mất nguồn đo.</li>
+          <li><strong>Mailbox lệnh.</strong> Lệnh thường không ghi đè lệnh đang chờ. <code>KILL</code> luôn ghi đè. Vòng điều khiển lấy và xóa lệnh trong một thao tác nguyên tử.</li>
+          <li><strong>Biến 32 bit.</strong> Core 1 ghi rate pitch/roll, cos nghiêng, cờ "DISARMED và IMU đứng yên". Core 0 đọc để bù nghiêng range, bù quay flow và học lại zero flow.</li>
+          <li><strong>Bus AUX.</strong> BMP388 chờ mutex tối đa <code>AUX_MUTEX_WAIT_MS</code>. Lỡ một lần thì 10 ms sau đọc lại, và mẫu mới nhất vẫn nằm trong thanh ghi của cảm biến.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">04</span>Cảm biến và chuỗi lọc</h2>
+
+        <h3>MPU6050 và độ trễ của vòng tư thế</h3>
+        <p>Chuỗi gyro: DLPF phần cứng 44 Hz, trung bình 4 mẫu xuống 250 Hz, rồi PT2 <code>GYRO_LPF_HZ</code> (30 Hz). Khâu D lấy đạo hàm của rate đã lọc rồi qua thêm PT1 <code>DTERM_LPF_HZ</code> (25 Hz). Accel cho Madgwick qua PT1 <code>ACC_LPF_HZ</code>, và trọng số accel giảm về 0 khi độ lớn accel lệch khỏi 1 g quá <code>ACC_DEV_ZERO</code>.</p>
+
+        <figure>
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">
+            <rect width="760" height="250" fill="#fff"/>
+            <g font-size="10.5" fill="#4a4a4a" text-anchor="end">
+              <text x="186" y="58">rate gyro tới PID</text>
+              <text x="186" y="112">khâu D</text>
+              <text x="186" y="166">lệnh tới ESC</text>
+            </g>
+            <g stroke="#fff" stroke-width="1">
+              <rect x="196" y="40" width="86" height="26" fill="#a5c0d8"/>
+              <rect x="282" y="40" width="27" height="26" fill="#d9e6f0"/>
+              <rect x="309" y="40" width="191" height="26" fill="#6f9bb8"/>
+              <rect x="196" y="94" width="86" height="26" fill="#a5c0d8"/>
+              <rect x="282" y="94" width="27" height="26" fill="#d9e6f0"/>
+              <rect x="309" y="94" width="191" height="26" fill="#6f9bb8"/>
+              <rect x="500" y="94" width="115" height="26" fill="#b88a4a"/>
+              <rect x="196" y="148" width="45" height="26" fill="#b88a4a"/>
+              <rect x="241" y="148" width="27" height="26" fill="#ecdfb8"/>
+            </g>
+            <g font-size="9.5" fill="#1a1a1a" text-anchor="middle">
+              <text x="239" y="57">DLPF 4,8</text>
+              <text x="404" y="57" fill="#fff">PT2 30 Hz 10,6</text>
+              <text x="557" y="111" fill="#fff">PT1 25 Hz 6,4</text>
+            </g>
+            <g font-size="10.5" fill="#1a1a1a">
+              <text x="510" y="58">≈ 17 ms</text>
+              <text x="625" y="112">≈ 23 ms</text>
+              <text x="278" y="166">≈ 4 ms trung bình</text>
+            </g>
+            <text x="196" y="196" fill="#7a7a7a" font-size="9.5">chờ chu kỳ PWM 200 Hz trung bình 2,5 · độ rộng xung ở hover 1,5</text>
+            <line x1="196" y1="214" x2="736" y2="214" stroke="#7a7a7a"/>
+            <g fill="#7a7a7a" font-size="10" text-anchor="middle">
+              <text x="196" y="232">0</text>
+              <text x="376" y="232">10 ms</text>
+              <text x="556" y="232">20 ms</text>
+              <text x="736" y="232">30 ms</text>
+            </g>
+          </svg>
+          <figcaption><span class="fig-num">FIG 3</span>Ước tính trễ nhóm ở tần số thấp · ô nhạt giữa DLPF và PT2 là trung bình 4 mẫu (1,5 ms) · chưa đo trên phần cứng</figcaption>
+        </figure>
+
+        <p>Chuỗi lọc này đủ chặn rung motor, vì DLPF 44 Hz đã cắt phần lớn rung ở 100 đến 200 Hz trước khi lấy mẫu. Đổi lại, phản hồi rate trễ khoảng 17 ms. Betaflight thường giữ trễ gyro dưới 2 ms nhờ lấy mẫu 8 kHz và lọc nhẹ. ArduPilot trên khung cỡ vừa dùng <code>INS_GYRO_FILTER</code> 20 đến 80 Hz. Gain tư thế hiện tại đã được chỉnh quanh mức trễ này, nên không đổi bộ lọc nếu chưa đo rung (Stage D2).</p>
+
+        <h3>MTF01P: range và flow</h3>
+        <ul>
+          <li><strong>Frame.</strong> Parser Micolink chỉ nhận tin 0x51 dài 20 byte, checksum đúng, timestamp cảm biến tăng dần. UART1 có bộ đệm RX <code>MTF_RX_BUFFER</code> (1024 byte, khoảng 370 ms frame). UART im lặng quá <code>MTF_UART_RECOVERY_MS</code> thì cổng được mở lại.</li>
+          <li><strong>Range.</strong> Nhận khi status 0x01, strength từ 10 trở lên, 30 đến 12 000 mm. Bước nhảy lớn bị loại cho tới khi lặp 3 mẫu. Range nhân cos nghiêng, qua median 5 mẫu, rồi EMA <code>RANGE_FILTER_TAU_S</code>. Vz lấy từ hồi quy tuyến tính trên <code>RANGE_VELOCITY_SAMPLES</code> mẫu.</li>
+          <li><strong>Flow.</strong> Raw là cm/s ở 1 m. Firmware trừ zero, nhân với độ cao, đổi trục bằng <code>FLOW_SWAP_XY</code>, <code>FLOW_X_SIGN</code>, <code>FLOW_Y_SIGN</code>, bù quay theo gyro trễ <code>FLOW_GYRO_DELAY_MS</code>, rồi median, EMA và deadband tự thích nghi.</li>
+        </ul>
+        <pre><code>v_forward = (flow_forward - FLOW_GYRO_GAIN_FWD   * rate_pitch * h) / cos²(pitch)
+v_right   = (flow_right   - FLOW_GYRO_GAIN_RIGHT * rate_roll  * h) / cos²(roll)
+gain lý thuyết: FWD = +1, RIGHT = -1   (rate tính bằng rad/s, h bằng m)</code></pre>
+        <p>Camera nhìn xuống ở độ cao h và nghiêng góc θ thì điểm nó thấy lệch ngang h·tan θ. Khi drone chỉ xoay với tốc độ ω, điểm đó chạy với tốc độ h·ω/cos²θ, và flow báo con số đó như một vận tốc. Bài FLOWCAL (TEST_PLAN B4) đo lại dấu và độ lớn của hai gain.</p>
+
+        <h3>Zero flow (sửa A11)</h3>
+        <p>Zero flow lấy lần đầu trong cửa sổ 1 đến 4 s sau khi khởi động. Nếu có người chạm vào drone lúc đó, zero bị sai. Log thử tay ngày 2026-11-29 cho thấy trôi giả 0,19 m/s khi drone nằm yên. Từ <code>0xA41F1206</code>, khi drone DISARMED, IMU đứng yên và range lệch khỏi mặt đất calibration không quá <code>FLOW_BIAS_TRACK_MAX_ALT_M</code>, zero flow tiếp tục học với hằng số thời gian <code>FLOW_BIAS_TRACK_TAU_S</code>. Drone nằm trên đất thì không thể tịnh tiến, nên flow lúc đó chính là zero của cảm biến. Từ lúc ARM, zero đóng băng và dòng <code>[FLOW] Zero luc ARM</code> in giá trị đang dùng.</p>
+
+        <h3>BMP388 / BMP390: driver chế độ NORMAL</h3>
+        <p>Thư viện Adafruit cũ chạy chế độ FORCED. Mỗi lần đọc, nó ghi lại toàn bộ cấu hình (khoảng 8 giao dịch I2C), có thể chờ bận 5 ms, và trả về kết quả của lần đo trước. Log cũ cho thấy thời gian đọc lớn nhất bão hòa ở 65 535 µs. Driver mới làm giống <code>AP_Baro_BMP388</code> của ArduPilot:</p>
+        <ol>
+          <li><strong>Khởi động.</strong> Kiểm chip ID (0x50 là BMP388, 0x60 là BMP390), soft reset, đọc 21 byte hệ số, đặt áp suất x8, nhiệt độ x1, IIR 7, ODR 50 Hz, bật NORMAL, đọc lại thanh ghi lỗi và thanh ghi chế độ. Thời gian một lần đo là 18,9 ms, nhỏ hơn chu kỳ 20 ms.</li>
+          <li><strong>Khi chạy.</strong> Mỗi <code>BMP_POLL_MS</code> đọc một lượt 7 byte STATUS và DATA, khoảng 0,3 ms. Chỉ nhận mẫu khi cờ <code>drdy_press</code> bật.</li>
+          <li><strong>Bù trừ.</strong> Công thức số thực của Bosch, tính bằng <code>double</code>. Đã so với <code>bmp3.c</code> của Bosch trên 200 000 bộ số ngẫu nhiên: trùng khớp.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span class="num">05</span>Ước lượng trạng thái</h2>
+        <h3>Tư thế</h3>
+        <ul>
+          <li><strong>Calibration lúc khởi động.</strong> Lấy mẫu theo lô <code>CAL_BATCH</code>. Hai lô liên tiếp phải khớp trong <code>CAL_CONVERGE_DPS</code> và <code>CAL_ACC_MOVE_G</code>. Kết quả là bias gyro, offset nằm ngang và độ lớn trọng lực tham chiếu.</li>
+          <li><strong>Madgwick.</strong> <code>MADGWICK_BETA</code> nhân trọng số tin cậy accel. Bias gyro online chỉ học khi DISARMED, đứng yên và accel tin cậy, kẹp trong <code>GYRO_ONLINE_BIAS_MAX_DPS</code>. Cùng một gyro đã trừ bias dùng cho Madgwick, rate PID và tích phân yaw.</li>
+          <li><strong>Yaw không có la bàn.</strong> Khi DISARMED và đứng yên, firmware đo tốc độ trôi còn dư của gyro z rồi trừ đi từ lúc ARM (<code>YAW_DRIFT_COMP_ENABLE</code>).</li>
+        </ul>
+
+        <h3>Độ cao</h3>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nguồn</th><th>Khi nào</th><th>Đo lường dùng</th></tr></thead>
+          <tbody>
+            <tr><td class="num">FUSED</td><td>MTF và BMP cùng fresh, lệch không quá <code>BARO_INNOVATION_GATE_M</code></td><td>Trộn theo <code>FUSION_BARO_HEIGHT_WEIGHT</code></td></tr>
+            <tr><td class="num">MTF</td><td>Chỉ MTF fresh, hoặc BMP lệch quá cổng</td><td>Range</td></tr>
+            <tr><td class="num">BARO</td><td>Chỉ BMP fresh</td><td>BMP đã căn offset theo MTF</td></tr>
+            <tr><td class="num">COAST</td><td>Mất cả hai, mẫu cuối chưa cũ quá <code>ALT_COAST_MS</code></td><td>Ngoại suy theo Vz, Vz tắt dần. Khâu I độ cao dừng</td></tr>
+            <tr><td class="num">NONE</td><td>Còn lại</td><td>Không có độ cao</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Bộ quan sát dự báo bằng Vz rồi kéo về số đo với hằng số <code>FUSION_HEIGHT_TAU_MTF_S</code> hoặc <code>FUSION_HEIGHT_TAU_BARO_S</code>, nên đổi nguồn không tạo bước nhảy. Vz chỉ suy ra từ range và baro, không dùng gia tốc kế. Ước tính bậc nhất cho thấy Vz trễ khoảng 0,2 đến 0,3 s (median, EMA range, hồi quy, EMA vận tốc, observer). Đây là giới hạn chính của độ cứng vòng độ cao. Mục 12 nêu cách cải thiện.</p>
+
+        <h3>Vị trí ngang</h3>
+        <p>Vận tốc flow được xoay theo độ lệch yaw so với hướng tham chiếu rồi tích phân mỗi tick. Bán kính bị kẹp ở <code>POS_HOLD_ESTIMATE_LIMIT_M</code>. Mốc (0, 0) được đặt ba lần: khi calibration độ cao xong, khi xác nhận rời đất, và khi position hold khóa lần đầu sau khi rời đất. Vì vậy drone giữ vị trí ngang tại lúc hold khóa lần đầu, khi đã cao hơn <code>POS_HOLD_MIN_ALT_M</code>.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">06</span>Các vòng điều khiển</h2>
+        <figure>
+          <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5">
+            <rect width="760" height="300" fill="#fff"/>
+            <defs>
+              <marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6f9bb8"/>
+              </marker>
+            </defs>
+            <g font-size="10" font-weight="600" letter-spacing="0.08em">
+              <text x="14" y="22" fill="#b88a4a">ĐỘ CAO</text>
+              <text x="14" y="112" fill="#6b7560">VỊ TRÍ NGANG</text>
+              <text x="14" y="202" fill="#6f9bb8">TƯ THẾ</text>
+            </g>
+            <g fill="#f5ecdc" stroke="#b88a4a">
+              <rect x="14" y="32" width="112" height="44"/><rect x="146" y="32" width="112" height="44"/>
+              <rect x="278" y="32" width="112" height="44"/><rect x="410" y="32" width="112" height="44"/>
+              <rect x="542" y="32" width="112" height="44"/>
+            </g>
+            <g fill="#ecede5" stroke="#6b7560">
+              <rect x="14" y="122" width="112" height="44"/><rect x="146" y="122" width="112" height="44"/>
+              <rect x="278" y="122" width="112" height="44"/><rect x="410" y="122" width="112" height="44"/>
+            </g>
+            <g fill="#eef4f8" stroke="#6f9bb8">
+              <rect x="14" y="212" width="112" height="44"/><rect x="146" y="212" width="112" height="44"/>
+              <rect x="278" y="212" width="112" height="44"/><rect x="410" y="212" width="112" height="44"/>
+              <rect x="542" y="212" width="112" height="44"/>
+            </g>
+            <rect x="680" y="32" width="66" height="224" fill="#fff" stroke="#1a1a1a"/>
+            <g text-anchor="middle" fill="#1a1a1a">
+              <text x="713" y="132" font-weight="600">MIXER</text>
+              <text x="713" y="148">X</text>
+              <text x="713" y="170" font-size="9.5" fill="#7a7a7a">4 ESC</text>
+            </g>
+            <g text-anchor="middle" fill="#1a1a1a">
+              <text x="70" y="51">setpoint z</text><text x="70" y="66" fill="#7a7a7a" font-size="9.5">slew theo pha</text>
+              <text x="202" y="51">× ALT_POS_KP</text><text x="202" y="66" fill="#7a7a7a" font-size="9.5">ra Vz mong muốn</text>
+              <text x="334" y="51">kẹp, slew Vz</text><text x="334" y="66" fill="#7a7a7a" font-size="9.5">lên/xuống riêng</text>
+              <text x="466" y="51">PI vận tốc</text><text x="466" y="66" fill="#7a7a7a" font-size="9.5">I dừng khi bão hòa</text>
+              <text x="598" y="51">HOVER + hiệu chỉnh</text><text x="598" y="66" fill="#7a7a7a" font-size="9.5">slew ga</text>
+              <text x="70" y="141">mốc (0, 0)</text><text x="70" y="156" fill="#7a7a7a" font-size="9.5">odometry flow</text>
+              <text x="202" y="141">× POS_HOLD_KP</text><text x="202" y="156" fill="#7a7a7a" font-size="9.5">v mong muốn, kẹp</text>
+              <text x="334" y="141">PI vận tốc</text><text x="334" y="156" fill="#7a7a7a" font-size="9.5">× tin cậy quality</text>
+              <text x="466" y="141">góc nghiêng</text><text x="466" y="156" fill="#7a7a7a" font-size="9.5">kẹp, slew góc</text>
+              <text x="70" y="231">setpoint góc</text><text x="70" y="246" fill="#7a7a7a" font-size="9.5">LPF, deadband</text>
+              <text x="202" y="231">sqrt_controller</text><text x="202" y="246" fill="#7a7a7a" font-size="9.5">ra rate mong muốn</text>
+              <text x="334" y="231">rate PID</text><text x="334" y="246" fill="#7a7a7a" font-size="9.5">D trên giá trị đo</text>
+              <text x="466" y="231">chống bão hòa</text><text x="466" y="246" fill="#7a7a7a" font-size="9.5">cờ mixer, I-relax</text>
+              <text x="598" y="231">+ bù trọng tâm</text><text x="598" y="246" fill="#7a7a7a" font-size="9.5">CG_*_COMP</text>
+            </g>
+            <g stroke="#6f9bb8" stroke-width="1.3" fill="none">
+              <path d="M 126 54 L 144 54" marker-end="url(#a6)"/><path d="M 258 54 L 276 54" marker-end="url(#a6)"/>
+              <path d="M 390 54 L 408 54" marker-end="url(#a6)"/><path d="M 522 54 L 540 54" marker-end="url(#a6)"/>
+              <path d="M 654 54 L 678 54" marker-end="url(#a6)"/>
+              <path d="M 126 144 L 144 144" marker-end="url(#a6)"/><path d="M 258 144 L 276 144" marker-end="url(#a6)"/>
+              <path d="M 390 144 L 408 144" marker-end="url(#a6)"/>
+              <path d="M 466 166 L 466 188 L 70 188 L 70 210" marker-end="url(#a6)"/>
+              <path d="M 126 234 L 144 234" marker-end="url(#a6)"/><path d="M 258 234 L 276 234" marker-end="url(#a6)"/>
+              <path d="M 390 234 L 408 234" marker-end="url(#a6)"/><path d="M 522 234 L 540 234" marker-end="url(#a6)"/>
+              <path d="M 654 234 L 678 234" marker-end="url(#a6)"/>
+            </g>
+            <text x="14" y="276" fill="#7a7a7a" font-size="9.5">Yaw giữ hướng bằng YAW_ANGLE_KP rồi rate PID YAW_RATE_*, vào mixer cùng pitch và roll.</text>
+            <text x="14" y="291" fill="#7a7a7a" font-size="9.5">Mixer báo cờ bão hòa ngược về các khâu I ở tick sau.</text>
+          </svg>
+          <figcaption><span class="fig-num">FIG 4</span>Ba vòng điều khiển · vị trí ngang ra góc nghiêng, góc vào vòng tư thế, độ cao ra ga chung</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Tư thế.</strong> Cascade góc ra rate. <code>sqrt_controller</code> tuyến tính khi sai số nhỏ, chuyển sang căn bậc hai khi sai số lớn để gia tốc góc không vượt <code>ANGLE_ACCEL_MAX</code>. Khâu I dừng khi PID tự bão hòa, khi mixer báo cắt trục đó, và giảm khi rate mong muốn lớn (<code>ITERM_RELAX_DEG</code>).</li>
+          <li><strong>Mixer.</strong> Ưu tiên pitch/roll, rồi yaw với sàn thẩm quyền <code>YAW_HEADROOM_PCT</code>, sau cùng là ga chung. Motor chạm biên thì ga chung dịch để giữ tư thế, giống <code>AP_MotorsMatrix</code> của ArduPilot. Angle boost chia ga cho cos nghiêng.</li>
+          <li><strong>Bù trọng tâm.</strong> <code>CG_PITCH_COMP_US_AT_HOVER</code> tăng tuyến tính từ 0 ở <code>MOTOR_MIN_US</code> tới giá trị đặt ở hover. Setpoint góc khi bay vẫn là 0 độ, nên bù trọng tâm không tạo gia tốc ngang.</li>
+          <li><strong>Độ cao.</strong> PI vận tốc <code>ALT_VEL_KP_US_PER_MPS</code>, <code>ALT_VEL_KI_US_PER_M</code> quanh feed-forward <code>HOVER_THROTTLE</code>. Khâu I dừng khi ga bão hòa, khi slew ga đang giới hạn, hoặc khi nguồn độ cao là COAST.</li>
+          <li><strong>Vị trí.</strong> Sai số vị trí nhân <code>POS_HOLD_KP_PER_S</code> ra vận tốc, kẹp ở <code>POS_HOLD_MAX_VEL_MPS</code>. PI vận tốc ra góc, kẹp ở <code>POS_HOLD_MAX_TILT_DEG</code>, đổi không nhanh hơn <code>POS_HOLD_TILT_SLEW_DEG_PER_S</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">07</span>Trạng thái bay, pre-arm và failsafe</h2>
+        <figure>
+          <svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">
+            <rect width="760" height="290" fill="#fff"/>
+            <defs>
+              <marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a4a4a"/>
+              </marker>
+            </defs>
+            <g stroke-width="1.4">
+              <rect x="14" y="30" width="140" height="46" fill="#fff" stroke="#1a1a1a"/>
+              <rect x="204" y="30" width="140" height="46" fill="#eef4f8" stroke="#6f9bb8"/>
+              <rect x="394" y="30" width="140" height="46" fill="#eef4f8" stroke="#6f9bb8"/>
+              <rect x="604" y="30" width="140" height="46" fill="#eef4f8" stroke="#6f9bb8"/>
+              <rect x="394" y="150" width="190" height="60" fill="#f5ecdc" stroke="#b88a4a"/>
+              <rect x="14" y="230" width="140" height="46" fill="#f3e4e4" stroke="#a05050"/>
+            </g>
+            <g text-anchor="middle" font-weight="600" fill="#1a1a1a">
+              <text x="84" y="58">DISARMED</text>
+              <text x="274" y="58">ARMED_IDLE</text>
+              <text x="464" y="58">TAKEOFF</text>
+              <text x="674" y="58">ALT_HOLD</text>
+              <text x="489" y="172">LANDING / FAILSAFE</text>
+              <text x="84" y="258" fill="#a05050">TRIPPED</text>
+            </g>
+            <g fill="#7a7a7a" font-size="9.5" text-anchor="middle">
+              <text x="179" y="22">ARM + pre-arm 2 s</text>
+              <text x="369" y="22">TAKEOFF</text>
+              <text x="569" y="22">gần 1,00 m, Vz nhỏ 0,6 s</text>
+              <text x="464" y="96">SPOOL_UP, GROUND_TRANSITION,</text>
+              <text x="464" y="108">CONTROLLED_ASCENT, ALTITUDE_CAPTURE</text>
+              <text x="489" y="188">DESCENT, APPROACH,</text>
+              <text x="489" y="202">TOUCHDOWN, RAMP_DOWN</text>
+              <text x="250" y="196">chạm đất, motor về 1000 us</text>
+            </g>
+            <g stroke="#4a4a4a" stroke-width="1.3" fill="none">
+              <path d="M 154 53 L 202 53" marker-end="url(#a7)"/>
+              <path d="M 344 53 L 392 53" marker-end="url(#a7)"/>
+              <path d="M 534 53 L 602 53" marker-end="url(#a7)"/>
+              <path d="M 464 112 L 464 148" marker-end="url(#a7)"/>
+              <path d="M 674 76 L 674 172 L 586 172" marker-end="url(#a7)"/>
+              <path d="M 394 182 L 84 182 L 84 78" marker-end="url(#a7)"/>
+            </g>
+            <g fill="#4a4a4a" font-size="9.5">
+              <text x="172" y="246">từ mọi mode: KILL, sai số góc kéo dài, tư thế NaN,</text>
+              <text x="172" y="260">mất MPU6050, hạ cánh quá LAND_TIMEOUT_S.</text>
+              <text x="172" y="274">Motor về 1000 us trong TRIP_RAMP_S. Chỉ reset board mới mở khóa.</text>
+            </g>
+          </svg>
+          <figcaption><span class="fig-num">FIG 5</span>State machine · mode chính và pha con của cất cánh, hạ cánh</figcaption>
+        </figure>
+
+        <h3>Pre-arm</h3>
+        <p>Lệnh ARM hết hạn sau 10 s. Mọi điều kiện sau phải đúng liên tục <code>ARM_CONFIRM_S</code>: có link sender, không ở chế độ OTA, watchdog vòng điều khiển đã tạo được, IMU và độ cao đã calibration, MTF, BMP và flow cùng fresh, mốc vị trí đã có, độ cao gần 0, offset nằm ngang không quá <code>LEVEL_OFFSET_MAX</code>, góc không quá <code>ARM_MAX_ANGLE</code>, rate không quá <code>ARM_MAX_RATE</code>, rung không quá <code>ARM_VIB_MAX</code>, không có mẫu accel bão hòa.</p>
+
+        <h3>Failsafe</h3>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sự kiện</th><th>Điều kiện</th><th>Hành động</th></tr></thead>
+          <tbody>
+            <tr><td>Mất link</td><td>Không có gói hợp lệ trong <code>LINK_TIMEOUT_MS</code></td><td>ARMED_IDLE thì DISARM. Đang bay thì FAILSAFE hạ cánh</td></tr>
+            <tr><td>Mất range MTF</td><td>Tuổi mẫu quá <code>RANGE_FAILSAFE_MS</code></td><td>FAILSAFE hạ cánh bằng BMP</td></tr>
+            <tr><td>Mất cả hai nguồn độ cao</td><td>Nguồn NONE khi đang hạ</td><td>Giảm ga hở vòng, TRIPPED sau <code>BLIND_LAND_MS</code></td></tr>
+            <tr><td>Quá cao, bay quá lâu</td><td><code>ALT_MAX_M</code>, <code>MAX_FLIGHT_S</code></td><td>FAILSAFE hạ cánh</td></tr>
+            <tr><td>Vị trí không an toàn</td><td>Trôi quá <code>POS_HOLD_ABORT_RADIUS_M</code> hoặc nhanh quá <code>POS_HOLD_ABORT_SPEED_MPS</code></td><td>FAILSAFE hạ cánh</td></tr>
+            <tr><td>Mất flow</td><td>Hold được phép mà flow không fresh quá 1,5 s</td><td>FAILSAFE hạ cánh</td></tr>
+            <tr><td>Mất tư thế</td><td>Sai số góc quá <code>SAFE_ANGLE_ERR</code>, NaN, hoặc <code>SENSOR_FAIL_LIMIT</code> lần đọc MPU lỗi</td><td>TRIPPED</td></tr>
+            <tr><td>Vòng điều khiển treo</td><td>Khác DISARMED và <code>controlTick()</code> không xong trong <code>CONTROL_WDT_TIMEOUT_MS</code></td><td><code>esp_timer</code> dừng xung bốn ESC rồi khởi động lại board. Lần sau in <code>[WDT] Lan chay truoc bi reset</code></td></tr>
+            <tr><td>KILL</td><td>Lệnh <code>9</code> hoặc <code>KILL YES</code></td><td>TRIPPED, motor về 1000 µs ngay</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="callout warn">
+          <div class="callout-label">An toàn</div>
+          <p>KILL và watchdog đều là phần mềm. Luôn có công tắc ngắt pin độc lập trong tầm tay. Watchdog chỉ bắt trường hợp vòng điều khiển treo. Nó không bắt được lỗi logic, sai dấu hay cảm biến báo sai.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="num">08</span>Build, nạp firmware và ghi log</h2>
+        <p>Board <code>ESP32 Dev Module</code>, core Arduino-ESP32 3.3.11. Thư viện cần có: Adafruit GFX và Adafruit SSD1306 (kèm Adafruit BusIO). Từ <code>0xA41F1206</code> không cần Adafruit BMP3XX.</p>
+        <pre><code>arduino-cli compile --fqbn esp32:esp32:esp32 drone_alt_hold_1m
+arduino-cli compile --fqbn esp32:esp32:esp32 drone_alt_hold_1m/sender_1m
+python drone_alt_hold_1m/tools/gen_params.py          # sinh lại PARAMETERS.md
+python drone_alt_hold_1m/tools/gen_params.py --check  # tên hằng trong tài liệu phải có trong code</code></pre>
+        <ol>
+          <li><strong>Lần đầu.</strong> Nạp cả drone và sender qua USB. Kiểm <code>peerMac</code> hai bên, <code>WIFI_CHANNEL</code> và hai khóa <code>espnowPmk</code>, <code>espnowLmk</code>.</li>
+          <li><strong>Những lần sau.</strong> Khi drone DISARMED, gõ <code>8 OTA YES</code> trên sender, nối laptop vào WiFi <code>DroneOTA</code>, chọn cổng mạng <code>drone-1m</code> rồi Upload. Hết <code>OTA_WINDOW_MS</code> mà chưa nạp thì drone khởi động lại với firmware cũ.</li>
+          <li><strong>Log.</strong> Đóng Serial Monitor, chạy <code>python drone_alt_hold_1m/tools/serial_log.py COM5</code> từ <code>d:\drovev3</code>. Mỗi lần chạy tạo một file <code>.txt</code> mới trong <code>logs/</code>. Drone không lưu log, nên chuyến không có log thì không dùng làm bằng chứng tuning.</li>
+        </ol>
+        <p>Sau mỗi lần đổi hằng số: đổi <code>FLIGHT_CONFIG_SIGNATURE</code>, sinh lại PARAMETERS, thêm một dòng vào HISTORY. Dòng <code>[BUILD] ... cfg=0x...</code> lúc khởi động cho biết đang chạy bản nào.</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dòng Serial</th><th>Ý nghĩa</th></tr></thead>
+          <tbody>
+            <tr><td><code>[BMP388] OK @0x.. chip=...</code></td><td>BMP đã vào NORMAL 50 Hz</td></tr>
+            <tr><td><code>[WDT] Watchdog ... OK</code></td><td>Watchdog đã tạo. Nếu báo LOI thì pre-arm chặn ARM</td></tr>
+            <tr><td><code>[ALT] CAL OK</code>, <code>[FLOW] zero</code></td><td>Calibration độ cao và zero flow lúc boot</td></tr>
+            <tr><td><code>[FLOW] Zero luc ARM</code>, <code>[YAW] Bu troi</code></td><td>Zero flow và độ trôi yaw đóng băng lúc ARM</td></tr>
+            <tr><td><code>[PHASE] ...</code>, <code>[FAILSAFE] ...</code>, <code>[SAFETY] ...</code></td><td>Đổi pha, lý do failsafe hoặc TRIPPED</td></tr>
+            <tr><td><code>[FLOWCAL] ...</code></td><td>Gain và độ trễ bù quay flow đề nghị, chỉ khi DISARMED</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Trên dòng chẩn đoán của sender, các giá trị lớn nhất (<code>dt</code>, <code>gap</code>, <code>read</code>, <code>aux</code>, <code>altGap</code>, <code>backlog</code>) là max của cửa sổ 1 s vừa xong từ <code>0xA41F1206</code>. Trước đó chúng là max từ lúc boot, nên một sự kiện lúc khởi động giữ chúng ở 65 535 mãi.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">09</span>Quy trình thử</h2>
+        <p>Mỗi stage chỉ bắt đầu khi mọi stage trước đã đạt trên cùng phần cứng và cùng cấu hình. Chi tiết và tiêu chí đầy đủ nằm trong <code>drone_alt_hold_1m/docs/TEST_PLAN.md</code>.</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:56px;">Stage</th><th>Nội dung</th><th>Đạt khi</th></tr></thead>
+          <tbody>
+            <tr><td class="num">A</td><td>Build, đổi signature, gen_params</td><td>Không cảnh báo mới, <code>--check</code> sạch</td></tr>
+            <tr><td class="num">B1</td><td>Khởi động không cánh</td><td>ESC 1000 µs ngay khi bật. Đủ các dòng boot. BMP gần 50 Hz, backlog MTF dưới 100 byte</td></tr>
+            <tr><td class="num">B2</td><td>Dấu tư thế, độ cao, flow</td><td>Không sai dấu hay lẫn trục, độ cao khớp thước</td></tr>
+            <tr><td class="num">B3</td><td>Strength ToF ở 1,00 và 1,20 m</td><td>Tuổi mẫu range luôn dưới <code>RANGE_FRESH_MS</code></td></tr>
+            <tr><td class="num">B4</td><td>FLOWCAL lắc pitch và roll</td><td>FWD gần +1, RIGHT gần -1, r² từ 0,6</td></tr>
+            <tr><td class="num">B5, C</td><td>Bảng trạng thái, giả lập lỗi không cánh</td><td>Mỗi đầu vào cho đúng mode và lý do</td></tr>
+            <tr><td class="num">D</td><td>Motor có che chắn, timing, rung</td><td>Không overrun tăng dần, rung dưới ngưỡng</td></tr>
+            <tr><td class="num">E</td><td>Thẳng đứng trong lưới, hover, vòng độ cao</td><td>Vz trung bình gần 0, khâu I nhỏ, không dao động tăng</td></tr>
+            <tr><td class="num">F</td><td>Cất cánh, giữ 1,00 m, hạ cánh</td><td>Pha đúng thứ tự, không motor tăng sau touchdown</td></tr>
+            <tr><td class="num">G, H, I</td><td>Giữ vị trí, mặt nghiêng, lỗi trên không</td><td>Vận tốc tắt dần, hủy đúng ngưỡng, failsafe đúng</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Dừng ngay khi một tiêu chí trượt, motor chạy không có lệnh, sai dấu, dao động tăng dần hoặc mất cảm biến. Không thử lại với ga cao hơn hay giới hạn rộng hơn. Mỗi build chỉ đổi một tham số.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">10</span>Đọc lỗi nhanh</h2>
+        <p>OLED dòng <code>WHY</code> (trang thường) hoặc dòng cuối (trang trực tiếp) cho biết lý do của mode hiện tại.</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mã OLED</th><th>Nguyên nhân</th><th>Kiểm tra trước</th></tr></thead>
+          <tbody>
+            <tr><td class="num">NO SENDER LINK</td><td>Không có gói hợp lệ từ sender</td><td>Nguồn sender, MAC, channel, khóa</td></tr>
+            <tr><td class="num">MTF NOT READY</td><td>Không có frame MTF mới</td><td>Dây UART 19/23, Micolink 115200, nguồn 5 V</td></tr>
+            <tr><td class="num">BMP NOT READY</td><td>BMP không fresh hoặc không khởi động được</td><td>Dây 21/22, địa chỉ, dòng <code>[BMP388]</code> lúc boot</td></tr>
+            <tr><td class="num">FLOW NOT READY</td><td>Flow không fresh hoặc quality thấp</td><td>Vân sàn, ánh sáng</td></tr>
+            <tr><td class="num">WATCHDOG FAIL</td><td>Không tạo được esp_timer watchdog</td><td>Khởi động lại. Lặp lại thì báo lỗi firmware</td></tr>
+            <tr><td class="num">POS UNSAFE</td><td>Trôi quá bán kính hoặc tốc độ cho phép</td><td>Zero flow, dấu flow, FLOWCAL, gain position hold</td></tr>
+            <tr><td class="num">NO LIFT</td><td>Chưa rời đất sau <code>TAKEOFF_NO_RISE_S</code></td><td>Pin, cánh, ga hover</td></tr>
+            <tr><td class="num">OVER ALT 1.60M</td><td>Vượt <code>ALT_MAX_M</code></td><td>Range MTF, vòng độ cao</td></tr>
+            <tr><td class="num">ATTITUDE ERROR</td><td>Sai số góc quá <code>SAFE_ANGLE_ERR</code></td><td>Chiều motor, PID, MPU</td></tr>
+            <tr><td class="num">MPU LOST</td><td>Đọc MPU6050 lỗi liên tục</td><td>Dây 32/33, nguồn</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Bảng đầy đủ nằm trong <code>drone_alt_hold_1m/README.md</code>, mục "Đọc OLED".</p>
+      </section>
+
+      <section>
+        <h2><span class="num">11</span>So với các firmware tham khảo</h2>
+        <p>Bảng dưới so cách firmware này làm với ArduPilot, Betaflight, PX4 và <code>firmware_lab</code> (bản Flix fork trong repo, phần cứng khác). Cột cuối cho biết đã có, mới thêm ở <code>0xA41F1206</code>, hay còn là đề xuất.</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kỹ thuật</th><th>Firmware tham khảo</th><th>drone_alt_hold_1m</th><th>Trạng thái</th></tr></thead>
+          <tbody>
+            <tr><td>Tách vòng nhanh khỏi I/O</td><td>ArduPilot fast loop, firmware_lab</td><td>Core 1 chỉ IMU và điều khiển</td><td class="ok">Đã có</td></tr>
+            <tr><td>Chia sẻ dữ liệu không chặn</td><td>PX4 uORB</td><td>Seqlock, mailbox nguyên tử</td><td class="ok">Đã có</td></tr>
+            <tr><td>Mixer ưu tiên tư thế, báo bão hòa cho khâu I</td><td>ArduPilot AP_MotorsMatrix, Betaflight airmode</td><td><code>motor_mix()</code>, <code>mixLimit</code></td><td class="ok">Đã có</td></tr>
+            <tr><td>Pre-arm checks</td><td>ArduPilot arming checks</td><td>Link, cảm biến, góc, rung, clip, watchdog</td><td class="ok">Đã có</td></tr>
+            <tr><td>Baro chạy NORMAL, đọc một lượt</td><td>ArduPilot AP_Baro_BMP388</td><td>Driver thanh ghi riêng</td><td class="new">Mới</td></tr>
+            <tr><td>Watchdog vòng điều khiển</td><td>ArduPilot watchdog, firmware_lab loop_watchdog</td><td><code>esp_timer</code>, cắt ESC rồi reset</td><td class="new">Mới</td></tr>
+            <tr><td>Bộ đệm UART đủ lớn</td><td>ArduPilot UART driver</td><td><code>MTF_RX_BUFFER</code> 1024 byte</td><td class="new">Mới</td></tr>
+            <tr><td>Học bias chỉ khi đứng yên</td><td>ArduPilot gyro cal, EKF bias</td><td>Gyro, yaw drift, zero flow</td><td class="new">Mới cho flow</td></tr>
+            <tr><td>Gyro đồng bộ DRDY hoặc FIFO</td><td>Betaflight EXTI, ArduPilot FIFO</td><td>Hỏi vòng 1 kHz, jitter đo 12 µs</td><td class="todo">Đề xuất, ưu tiên thấp</td></tr>
+            <tr><td>Vz dùng gia tốc kế</td><td>ArduPilot EKF3, PX4 EKF2, iNav</td><td>Vz chỉ từ range và baro</td><td class="todo">Đề xuất, cần đo rung</td></tr>
+            <tr><td>Bù điện áp pin, failsafe pin</td><td>ArduPilot MOT_BAT_VOLT, Betaflight vbat sag</td><td>Chưa có phần cứng đo</td><td class="todo">Đề xuất</td></tr>
+            <tr><td>Giao thức ESC nhanh</td><td>ArduPilot 490 Hz hoặc DShot, Betaflight DShot</td><td>PWM 200 Hz</td><td class="todo">Đề xuất, tùy ESC</td></tr>
+            <tr><td>Chia module theo file</td><td>Mọi firmware trên</td><td>Một file .ino khoảng 4600 dòng</td><td class="todo">Đề xuất</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>firmware_lab từng thử tích phân gia tốc trục đứng và bỏ vì rung cánh làm ước lượng phân kỳ. Đó là lý do mục Vz dùng gia tốc kế cần số đo rung trước.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">12</span>Việc nên làm tiếp</h2>
+        <ol>
+          <li><strong>Chạy B1 đến B4 với <code>0xA41F1206</code>.</strong> Xác nhận dòng <code>[BMP388] ... NORMAL 50Hz</code>, tần số BMP gần 50 Hz, backlog MTF nhỏ, <code>vFR</code> gần 0 khi nằm yên sau 10 s, và dấu FLOWCAL.</li>
+          <li><strong>Đo độ cao bằng thước ở 0,5, 1,0 và 1,5 m.</strong> Có báo cáo drone hiện 1,0 m khi thực tế khoảng 1,5 m. Nguyên nhân chưa xác định. Ghi cả vị trí drone lúc bật nguồn.</li>
+          <li><strong>Đo rung có motor (Stage D2).</strong> Đây là điều kiện cho mọi thay đổi bộ lọc và cho Vz dùng gia tốc kế.</li>
+          <li><strong>Thử giảm trễ gyro.</strong> Sau khi rung đạt, thử <code>GYRO_LPF_HZ</code> 50 đến 60 Hz trên giá, mỗi build một thay đổi, theo dõi nhiễu khâu D và nhiệt motor.</li>
+          <li><strong>PWM 400 Hz nếu ESC hỗ trợ.</strong> Đa số ESC BLHeli và SimonK nhận tới 490 Hz. Chu kỳ 2,5 ms giảm trễ trung bình khoảng 1,25 ms. Phải hiệu chuẩn lại ESC sau khi đổi.</li>
+          <li><strong>Đo điện áp pin.</strong> Cầu chia vào một chân ADC1 (GPIO34, 35, 36 hoặc 39, vì ADC2 không dùng được khi bật WiFi). Sau đó thêm failsafe pin và bù ga theo điện áp.</li>
+          <li><strong>Vz dùng gia tốc kế.</strong> Bộ lọc bù bậc ba kiểu AP_InertialNav: chiếu accel lên trục đứng bằng quaternion, trừ <code>accMagRef</code>, sửa bằng độ cao đo. Chạy song song và ghi log trước khi cho điều khiển dùng.</li>
+          <li><strong>Tách file.</strong> Chia .ino thành các tab theo phần cứng, ước lượng, điều khiển, an toàn, liên lạc. Cập nhật <code>gen_params.py</code> cùng lúc vì công cụ này đọc phần cấu hình của file chính.</li>
+        </ol>
+      </section>
+
+      <footer>
+        <h4>Tài liệu trong repo</h4>
+        <ul>
+          <li><code>drone_alt_hold_1m/README.md</code> · chân nối, lệnh sender, bảng OLED</li>
+          <li><code>drone_alt_hold_1m/docs/ARCHITECTURE.md</code> · thiết kế chi tiết theo cấu hình hiện hành</li>
+          <li><code>drone_alt_hold_1m/docs/PARAMETERS.md</code> · mọi hằng số, sinh từ code</li>
+          <li><code>drone_alt_hold_1m/docs/TEST_PLAN.md</code> · quy trình thử A đến I</li>
+          <li><code>drone_alt_hold_1m/docs/UPLOAD_AND_LOG.md</code> · nạp USB, OTA, ghi log</li>
+          <li><code>drone_alt_hold_1m/docs/HISTORY.md</code> · các lần bay, audit A01 đến A12, nhật ký cấu hình</li>
+          <li><code>docs/drone_manual/DRONE_BUILD_MANUAL.html</code> · sách 13 chương cũ, phần lý thuyết dài hơn, viết cho firmware thế hệ trước</li>
+        </ul>
+        <h4>Tham khảo ngoài</h4>
+        <ul>
+          <li>ArduPilot · <a href="https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Baro/AP_Baro_BMP388.cpp">AP_Baro_BMP388.cpp</a></li>
+          <li>Bosch Sensortec · <a href="https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp388/">BMP388 datasheet và sensor API</a></li>
+          <li>Betaflight · <a href="https://github.com/betaflight/betaflight">mã nguồn</a></li>
+          <li>PX4 · <a href="https://docs.px4.io/main/en/sensor/optical_flow.html">Optical flow</a></li>
+          <li>Espressif · <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/esp_timer.html">esp_timer</a></li>
+        </ul>
+      </footer>
+
+    </article>
+    <script>
+      (function () {
+        const toc = document.getElementById("toc");
+        if (!toc) return;
+        const heads = [...document.querySelectorAll("section > h2")];
+        heads.forEach((h, i) => {
+          const id = h.id || `muc-${i + 1}`;
+          h.id = id;
+          const a = document.createElement("a");
+          a.href = `#${id}`;
+          a.textContent = h.textContent.replace(/^\s*\d+\s*/, "");
+          toc.appendChild(a);
+        });
+        const links = [...toc.querySelectorAll("a")];
+        if (!("IntersectionObserver" in window)) return;
+        const obs = new IntersectionObserver(
+          entries => {
+            entries.forEach(e => {
+              if (e.isIntersecting) {
+                links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${e.target.id}`));
+              }
+            });
+          },
+          { rootMargin: "-40% 0px -50% 0px" }
+        );
+        heads.forEach(h => obs.observe(h));
+      })();
+    </script>
+  </body>
+</html>

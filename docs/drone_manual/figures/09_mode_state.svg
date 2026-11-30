@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200" viewBox="0 0 1000 1200">
+<rect width="1000" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker></defs>
+<g font-family="Arial, DejaVu Sans, sans-serif" font-size="23" fill="#172033">
+<text x="35" y="42" font-size="28" fill="#172033" font-weight="bold">Hình 9.4 — Chế độ: các chuyển chính và đường stop</text>
+<rect x="45" y="85" width="910" height="92" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="60" y="117" font-size="23" fill="#172033" font-weight="normal">BOOT → DISARMED</text>
+<text x="60" y="149" font-size="23" fill="#172033" font-weight="normal">Lệnh stop; phiên mới; không tự ARM</text>
+<line x1="500" y1="178" x2="500" y2="208" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="45" y="215" width="910" height="92" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="60" y="247" font-size="23" fill="#172033" font-weight="normal">PREARM → ARMED_IDLE</text>
+<text x="60" y="279" font-size="23" fill="#172033" font-weight="normal">Kiểm / xác nhận; lưu W và origin một lần</text>
+<line x1="500" y1="308" x2="500" y2="338" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="45" y="345" width="910" height="92" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="60" y="377" font-size="23" fill="#172033" font-weight="normal">TAKEOFF_GROUND</text>
+<text x="60" y="409" font-size="23" fill="#172033" font-weight="normal">I = 0; ramp giới hạn; flow tốt không báo mất giả</text>
+<line x1="500" y1="438" x2="500" y2="468" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="45" y="475" width="910" height="92" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="60" y="507" font-size="23" fill="#172033" font-weight="normal">TAKEOFF_TRANSFER</text>
+<text x="60" y="539" font-size="23" fill="#172033" font-weight="normal">Giữ q / z / vz; preload PI; tăng dần quyền điều khiển</text>
+<line x1="500" y1="568" x2="500" y2="598" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="45" y="605" width="910" height="92" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="60" y="637" font-size="23" fill="#172033" font-weight="normal">ALT_HOLD → LOCAL_HOLD</text>
+<text x="60" y="669" font-size="23" fill="#172033" font-weight="normal">XY eligible + bounds; origin cố định từ ARM</text>
+<line x1="500" y1="698" x2="500" y2="728" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="45" y="735" width="910" height="92" rx="12" fill="#f8f5eb" stroke="#52647c" stroke-width="2"/>
+<text x="60" y="767" font-size="23" fill="#172033" font-weight="normal">LAND</text>
+<text x="60" y="799" font-size="23" fill="#172033" font-weight="normal">Lệnh lặp giữ nguyên phase / timestamp / I</text>
+<line x1="500" y1="828" x2="500" y2="858" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="45" y="865" width="910" height="92" rx="12" fill="#f8f5eb" stroke="#52647c" stroke-width="2"/>
+<text x="60" y="897" font-size="23" fill="#172033" font-weight="normal">TOUCHDOWN → DISARMED</text>
+<text x="60" y="929" font-size="23" fill="#172033" font-weight="normal">Latch; mỗi motor chỉ giảm tới pulse_stop</text>
+<rect x="45" y="1020" width="910" height="92" rx="12" fill="#fff0f0" stroke="#52647c" stroke-width="2"/>
+<text x="60" y="1052" font-size="23" fill="#172033" font-weight="normal">KILL / fatal IMU / nonfinite → FAULT_LATCH</text>
+<text x="60" y="1084" font-size="23" fill="#172033" font-weight="normal">Callback KILL slot riêng; rate tick tiếp STOP bỏ qua slew</text>
+<text x="45" y="1155" font-size="23" fill="#172033" font-weight="normal">Link / flow / range faults → policy LAND khi còn control; WHY rõ.</text>
+</g></svg>

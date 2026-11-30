@@ -1,0 +1,45 @@
+{
+  "scope": "Frozen design and pre-existing examples preserved",
+  "checks": {
+    "DESIGN.md": {
+      "unchanged_from_v1_0": true,
+      "sha256": "04802c9eddc367b2775f6b0ad0e041ca15ab1ddae40985f97ff1c94d320e9b4a"
+    },
+    "examples/reference_core.py": {
+      "unchanged_from_v1_0": true,
+      "sha256": "cab78ca21968a61a553a4bba5ab91f0399f7c64485d55ab1d1762f4b84cc3856"
+    },
+    "examples/reference_selfcheck.py": {
+      "unchanged_from_v1_0": true,
+      "sha256": "5c5202fed611896a1c232a339f3fc13ce12c304eff7e4a5bab63978bfce20b20"
+    },
+    "examples/log_analysis.py": {
+      "unchanged_from_v1_0": true,
+      "sha256": "4ba95f58847e90d1d13d60ff2891d56e8fe67ecd562523a816383af51cad2bfe"
+    },
+    "examples/log_selfcheck.py": {
+      "unchanged_from_v1_0": true,
+      "sha256": "062f3bd24edb5f572ca49440d641a4992dca2f0db95a48ee33c5ef1a9b94d301"
+    },
+    "examples/13_analysis_selfcheck.py": {
+      "unchanged_from_v1_0": true,
+      "sha256": "668bc58173947fb47bb2d50632c16b7255304d3e096e6e06964af31509165739"
+    },
+    "examples/sample_config.json": {
+      "unchanged_from_v1_0": true,
+      "sha256": "74599d753d2d7f7778124c74fb655e45fc1ee0a12a8b5f284390527e4e6817f9"
+    },
+    "examples/measurement_forms.md": {
+      "unchanged_from_v1_0": true,
+      "sha256": "220d307e305fa4b1c0717a0e78c170e4c639c36d33ce82d3e2b82e3ead222e1b"
+    },
+    "examples/measurement_forms.csv": {
+      "unchanged_from_v1_0": true,
+      "sha256": "4fc788a80c95b74c1e484be7a7183af887a979c4390ffd0ba7faf0020f1379cd"
+    },
+    "examples/illustrative_log.csv": {
+      "unchanged_from_v1_0": true,
+      "sha256": "7e29c029d8d5bde7158066d35385a459aab34255a7e1d0eaae8d445d114aaf93"
+    }
+  }
+}

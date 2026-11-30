@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Học và xây dựng drone giữ độ cao, vị trí ngang</title><style>
+@page { size: A4; margin: 17mm 16mm 18mm; }
+* { box-sizing: border-box; }
+html { font-family: "Segoe UI", Arial, sans-serif; color: #162b3a; }
+body { max-width: 900px; margin: 0 auto; padding: 24px; font-size: 15px; line-height: 1.6; }
+h1,h2,h3,h4 { line-height: 1.3; color: #123d59; break-after: avoid; }
+h1 { font-size: 28px; margin-top: 36px; border-bottom: 2px solid #168585; padding-bottom: 10px; }
+h2 { font-size: 22px; margin-top: 28px; }
+h3 { font-size: 18px; }
+p { margin: .7em 0; }
+a { color: #08677c; overflow-wrap: anywhere; }
+img { display: block; max-width: 100%; max-height: 680px; height: auto; margin: 20px auto 8px; }
+img + em, p:has(img) + p { color: #456071; }
+figure { margin: 18px 0; break-inside: avoid; }
+blockquote { border-left: 4px solid #168585; padding: 8px 16px; margin: 16px 0; background: #edf6f6; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+th,td { border: 1px solid #ccd6de; padding: 7px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #e8f1f5; }
+tr { break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; font-size: .88em; overflow-wrap: anywhere; }
+pre { background: #f0f4f7; border: 1px solid #dce5eb; padding: 11px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.45; }
+pre code { font-size: inherit; }
+li { margin: 4px 0; }
+.cover { text-align: center; padding: 45px 0; }
+.cover h1 { border: none; font-size: 38px; }
+.toc { font-size: 15px; }
+.toc a { text-decoration: none; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc ul ul { padding-left: 20px; }
+.print-hint { background: #edf6f6; padding: 12px; }
+@media print {
+ body { margin: 0; padding: 0; max-width: none; font-size: 10.5pt; line-height: 1.47; }
+ h1 { font-size: 22pt; break-before: page; margin-top: 0; }
+ h2 { font-size: 16pt; } h3 { font-size: 12.5pt; }
+ .cover { break-after: page; padding-top: 38mm; }
+ .cover h1 { break-before: auto; font-size: 28pt; }
+ table { font-size: 8.2pt; }
+ th,td { padding: 4px 5px; }
+ pre { font-size: 8pt; line-height: 1.4; }
+ img { max-height: 185mm; max-width: 100%; break-inside: avoid; }
+ p:has(img) { break-inside: avoid; break-after: avoid; }
+ .print-hint { display: none; }
+ a { color: #123d59; text-decoration: none; }
+ p { orphans: 3; widows: 3; }
+}
+</style></head><body><div class="cover">
+<h1 id="hoc-va-xay-dung-drone-giu-o-cao-vi-tri-ngang">Học và xây dựng drone giữ độ cao, vị trí ngang</h1>
+<p><strong>Manual tiếng Việt cho project ESP32 trong workspace <code>drovev3</code></strong></p>
+<p>Thiết kế giữ khoảng hở 0,80–1,00 m và giữ vị trí ngang tương đối trên nền có họa tiết.</p>
+<p>Phiên bản sách 1.0 · 01-10-2026</p>
+</div>
+<h2 id="cach-oc-quyen-sach">Cách đọc quyển sách</h2>
+<p>Bạn có thể lập trình nhưng chưa học điều khiển tự động: hãy đọc chương 1–3 trước, rồi đi theo các bài thực hành ở chương 4–12. Chương 13 dùng để tra lỗi và ôn lại. Mỗi phép tính có ví dụ minh họa; giá trị trong ví dụ không phải bộ tham số đã được xác nhận để bay.</p>
+<p>Ba trạng thái thông tin được dùng thống nhất: <strong>đã xác minh</strong> là điều đọc được trong code hoặc tài liệu nguồn; <strong>đề xuất</strong> là quyết định của thiết kế mới; <strong>cần đo</strong> là thông số phải xác định trên khung thật. Sách trình bày thiết kế đã phân tích và mã tham chiếu chạy trên máy tính; nghiệm thu trên phần cứng do bạn thực hiện theo hướng dẫn.</p>
+<p>Firmware gốc được giữ nguyên. Thư mục <code>examples/</code> chứa bài học và công cụ tham chiếu, không phải bản firmware có thể nạp trực tiếp. <code>AUDIT.md</code> lưu bằng chứng khảo sát; <code>DESIGN.md</code> là nguồn kỹ thuật thống nhất. Khi đổi kiến trúc, cập nhật thiết kế trước rồi sửa các chương liên quan.</p>
+<div class="print-hint">Bản HTML có thể đọc trực tiếp hoặc in A4. Bản PDF được tạo từ cùng nguồn Markdown; hình và liên kết đều dùng tài nguyên trong thư mục sách.</div>
+
+<h2 id="muc-luc">Mục lục</h2>
+<div class="toc">
+<ul>
+<li><a href="#hoc-va-xay-dung-drone-giu-o-cao-vi-tri-ngang">Học và xây dựng drone giữ độ cao, vị trí ngang</a><ul>
+<li><a href="#cach-oc-quyen-sach">Cách đọc quyển sách</a></li>
+<li><a href="#muc-luc">Mục lục</a></li>
+</ul>
+</li>
+</ul>
+</div></body></html>

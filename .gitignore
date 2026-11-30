@@ -1,0 +1,18 @@
+# Moi truong Python va thu vien dung de dung sach
+.venv/
+.manual_tooling/
+__pycache__/
+*.pyc
+
+# Ho so trinh duyet do cong cu tao ra, co the chua cookie
+**/chrome-profile/
+**/browser-profile/
+
+# Ket qua build Arduino, sinh lai bang arduino-cli
+drone_alt_hold_1m/build/
+
+# Repo git cu nam long trong tuning_lab, giu lai tren may
+docs/drone_manual/tuning_lab/.git.bak/
+
+# Cau hinh rieng tung may cua Claude Code
+.claude/settings.local.json

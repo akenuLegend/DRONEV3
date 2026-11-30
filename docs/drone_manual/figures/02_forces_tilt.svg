@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+<rect width="1000" height="480" fill="white"/>
+<defs>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#dc2626"/></marker>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#15803d"/></marker>
+</defs>
+<g font-family="Arial, DejaVu Sans, sans-serif" fill="#172033" font-size="23">
+<text x="28" y="36" font-size="28">Hình 2.1 — Nghiêng tạo lực ngang nhưng bớt lực đứng</text>
+<text x="28" y="72">Nhìn từ bên; mũi sang phải. Mô hình minh họa bỏ lực cản.</text>
+<rect x="20" y="96" width="300" height="275" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="350" y="96" width="300" height="275" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="680" y="96" width="300" height="275" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="45" y="131">1. Phẳng, đứng yên</text>
+<line x1="75" y1="237" x2="255" y2="237" stroke="#334155" stroke-width="10"/>
+<circle cx="165" cy="237" r="7" fill="#172033"/>
+<line x1="165" y1="230" x2="165" y2="157" stroke="#2563eb" stroke-width="4" marker-end="url(#blue)"/>
+<line x1="165" y1="244" x2="165" y2="317" stroke="#dc2626" stroke-width="4" marker-end="url(#red)"/>
+<text x="182" y="180" fill="#2563eb">T = mg</text>
+<text x="182" y="303" fill="#dc2626">mg</text>
+<text x="48" y="352">Không có lực ngang.</text>
+<text x="373" y="131">2. Mũi xuống θ &gt; 0</text>
+<line x1="410" y1="205" x2="574" y2="265" stroke="#334155" stroke-width="10"/>
+<circle cx="492" cy="235" r="7" fill="#172033"/>
+<line x1="492" y1="228" x2="523" y2="152" stroke="#2563eb" stroke-width="4" marker-end="url(#blue)"/>
+<line x1="492" y1="240" x2="492" y2="317" stroke="#dc2626" stroke-width="4" marker-end="url(#red)"/>
+<line x1="492" y1="235" x2="523" y2="235" stroke="#15803d" stroke-width="4" marker-end="url(#green)"/>
+<line x1="523" y1="155" x2="523" y2="235" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="540" y="180" fill="#2563eb">T</text>
+<text x="377" y="352">Cùng T: lực đứng &lt; mg.</text>
+<text x="702" y="131">3. Muốn giữ cao</text>
+<text x="708" y="183" fill="#2563eb">Lực đứng = T cos θ</text>
+<text x="708" y="232" fill="#15803d">Lực trước = T sin θ</text>
+<text x="708" y="286">Cần T = mg / cos θ</text>
+<text x="708" y="336">và còn dự trữ motor.</text>
+<text x="28" y="412">Ví dụ: m = 0,60 kg, θ = 10° → T cần 5,977 N thay vì 5,886 N.</text>
+<text x="28" y="452">Lực tăng 1,54%; PWM tăng bao nhiêu phải đo đường lực đẩy thực.</text>
+</g></svg>

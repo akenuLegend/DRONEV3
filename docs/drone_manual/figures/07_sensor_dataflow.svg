@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="970" viewBox="0 0 1000 970">
+<rect width="1000" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker></defs>
+<g font-family="Arial, DejaVu Sans, sans-serif" font-size="23" fill="#172033">
+<text x="35" y="42" font-size="28" fill="#172033" font-weight="bold">Hình 7.1 — Cảm biến tới trạng thái: thời gian và chất lượng</text>
+<rect x="35" y="95" width="285" height="124" rx="12" fill="#fff0f0" stroke="#52647c" stroke-width="2"/>
+<text x="50" y="127" font-size="23" fill="#172033" font-weight="normal">IMU: burst + timestamp</text>
+<text x="50" y="159" font-size="23" fill="#172033" font-weight="normal">a_S / gyro_S / IDs</text>
+<text x="50" y="191" font-size="23" fill="#172033" font-weight="normal">bias, scale → R_BS</text>
+<rect x="355" y="95" width="290" height="124" rx="12" fill="#edf7ed" stroke="#52647c" stroke-width="2"/>
+<text x="370" y="127" font-size="23" fill="#172033" font-weight="normal">MTF: bytes Micolink</text>
+<text x="370" y="159" font-size="23" fill="#172033" font-weight="normal">sum8, seq, sensor time</text>
+<text x="370" y="191" font-size="23" fill="#172033" font-weight="normal">range + flow cùng frame</text>
+<rect x="680" y="95" width="285" height="124" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="695" y="127" font-size="23" fill="#172033" font-weight="normal">BMP3xx: Pa / °C</text>
+<text x="695" y="159" font-size="23" fill="#172033" font-weight="normal">chipID, conversion time</text>
+<text x="695" y="191" font-size="23" fill="#172033" font-weight="normal">new sample + health</text>
+<line x1="178" y1="219" x2="178" y2="280" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="500" y1="219" x2="500" y2="280" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="820" y1="219" x2="820" y2="280" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="35" y="285" width="285" height="124" rx="12" fill="#fff0f0" stroke="#52647c" stroke-width="2"/>
+<text x="50" y="317" font-size="23" fill="#172033" font-weight="normal">omega_corrected chung</text>
+<text x="50" y="349" font-size="23" fill="#172033" font-weight="normal">q_EB ngay + history</text>
+<text x="50" y="381" font-size="23" fill="#172033" font-weight="normal">ARM: q_E → q_W</text>
+<rect x="355" y="285" width="610" height="124" rx="12" fill="#f8f5eb" stroke="#52647c" stroke-width="2"/>
+<text x="370" y="317" font-size="23" fill="#172033" font-weight="normal">Nav reorder / stream dedup / acquisition age</text>
+<text x="370" y="349" font-size="23" fill="#172033" font-weight="normal">Nội suy q/rates tại t_sample, gate mẫu mới</text>
+<text x="370" y="381" font-size="23" fill="#172033" font-weight="normal">Range good và flow good là hai cờ riêng</text>
+<line x1="178" y1="409" x2="178" y2="475" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="660" y1="409" x2="660" y2="475" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="35" y="480" width="285" height="124" rx="12" fill="#fff0f0" stroke="#52647c" stroke-width="2"/>
+<text x="50" y="512" font-size="23" fill="#172033" font-weight="normal">q_WB, omega_B</text>
+<text x="50" y="544" font-size="23" fill="#172033" font-weight="normal">SO(3), units SI</text>
+<text x="50" y="576" font-size="23" fill="#172033" font-weight="normal">IMU age / clip</text>
+<rect x="355" y="480" width="610" height="124" rx="12" fill="#edf7ed" stroke="#52647c" stroke-width="2"/>
+<text x="370" y="512" font-size="23" fill="#172033" font-weight="normal">Range → z_CG / vz_CG observer</text>
+<text x="370" y="544" font-size="23" fill="#172033" font-weight="normal">Flow: quay → h_sensor → lever arm → v_W</text>
+<text x="370" y="576" font-size="23" fill="#172033" font-weight="normal">Baro align z_CG; fallback có điều kiện</text>
+<line x1="178" y1="604" x2="178" y2="650" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="660" y1="604" x2="660" y2="650" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="178" y1="650" x2="500" y2="650" stroke="#334155" stroke-width="3"/>
+<line x1="660" y1="650" x2="500" y2="650" stroke="#334155" stroke-width="3"/>
+<line x1="500" y1="650" x2="500" y2="690" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="120" y="695" width="760" height="124" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="135" y="727" font-size="23" fill="#172033" font-weight="normal">Snapshot nhất quán: q, z_CG, vz_CG, h_bottom, p_W, v_W</text>
+<text x="135" y="759" font-size="23" fill="#172033" font-weight="normal">t_h / t_xy riêng, ages, uncertainty, source, WHY</text>
+<text x="135" y="791" font-size="23" fill="#172033" font-weight="normal">data_ok ≠ control_eligible; không cached-sample integration</text>
+<text x="35" y="874" font-size="23" fill="#172033" font-weight="normal">x trước: đỏ      y trái: xanh lá      z lên: xanh dương</text>
+<text x="35" y="919" font-size="23" fill="#172033" font-weight="normal">Parser tốt ≠ mẫu tốt ≠ trạng thái đủ tin cậy để bật controller.</text>
+</g></svg>

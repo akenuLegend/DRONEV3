@@ -1,0 +1,859 @@
+{
+  "scope": "frozen numbered sections, exercises and captions; external TDK section excluded",
+  "headings": {
+    "1.1": [
+      "01_understanding_the_task.md",
+      "Ba điều có thể bị gọi nhầm là “hover”"
+    ],
+    "1.2": [
+      "01_understanding_the_task.md",
+      "Drone này có gì trong source thật?"
+    ],
+    "1.3": [
+      "01_understanding_the_task.md",
+      "Mục tiêu 80–100 cm có mốc đo cụ thể"
+    ],
+    "1.4": [
+      "01_understanding_the_task.md",
+      "Định nghĩa thành công bằng một phép đo độc lập"
+    ],
+    "1.5": [
+      "01_understanding_the_task.md",
+      "Tự kiểm tra và đáp án"
+    ],
+    "2.1": [
+      "02_physics_frames_and_motion.md",
+      "Lực đẩy, trọng lực và trọng tâm"
+    ],
+    "2.2": [
+      "02_physics_frames_and_motion.md",
+      "Hệ FLU thuận tay phải và các dấu góc"
+    ],
+    "2.3": [
+      "02_physics_frames_and_motion.md",
+      "Ma trận quay làm gì?"
+    ],
+    "2.4": [
+      "02_physics_frames_and_motion.md",
+      "Gia tốc kế không trả thẳng gia tốc thế giới"
+    ],
+    "2.5": [
+      "02_physics_frames_and_motion.md",
+      "Ba mốc cao và lever arm"
+    ],
+    "2.6": [
+      "02_physics_frames_and_motion.md",
+      "Tích phân là cộng chuyển động, cùng lúc cũng cộng sai số"
+    ],
+    "2.7": [
+      "02_physics_frames_and_motion.md",
+      "Tự kiểm tra và đáp án"
+    ],
+    "3.1": [
+      "03_feedback_pid_and_limits.md",
+      "Sai số và phản hồi âm"
+    ],
+    "3.2": [
+      "03_feedback_pid_and_limits.md",
+      "P, I và D qua trực giác và một tick"
+    ],
+    "3.3": [
+      "03_feedback_pid_and_limits.md",
+      "dt thật và mẫu mới"
+    ],
+    "3.4": [
+      "03_feedback_pid_and_limits.md",
+      "Lọc giảm nhiễu nhưng thêm trễ"
+    ],
+    "3.5": [
+      "03_feedback_pid_and_limits.md",
+      "Vòng nối tầng chia yêu cầu khó thành yêu cầu gần motor"
+    ],
+    "3.6": [
+      "03_feedback_pid_and_limits.md",
+      "Bão hòa và chống tích phân bão hòa"
+    ],
+    "3.7": [
+      "03_feedback_pid_and_limits.md",
+      "Tự kiểm tra và đáp án"
+    ],
+    "4.1": [
+      "04_hardware_and_selection.md",
+      "Bản đồ linh kiện hiện có và vai trò"
+    ],
+    "4.2": [
+      "04_hardware_and_selection.md",
+      "MCU, logic và các giao tiếp"
+    ],
+    "4.3": [
+      "04_hardware_and_selection.md",
+      "Hai ảnh repo giúp nhận dạng, không đủ làm BOM chắc chắn"
+    ],
+    "4.4": [
+      "04_hardware_and_selection.md",
+      "Motor, ESC và cánh phải được chọn như một bộ"
+    ],
+    "4.5": [
+      "04_hardware_and_selection.md",
+      "Nguồn là một hệ thống cần đo dưới tải"
+    ],
+    "4.6": [
+      "04_hardware_and_selection.md",
+      "Lắp cơ khí để phép đo có ý nghĩa"
+    ],
+    "4.7": [
+      "04_hardware_and_selection.md",
+      "Tự kiểm tra và đáp án"
+    ],
+    "5.1": [
+      "05_assembly_wiring_and_bench_checks.md",
+      "BOM để lắp một hệ thống có thể kiểm chứng"
+    ],
+    "5.2": [
+      "05_assembly_wiring_and_bench_checks.md",
+      "Sơ đồ nguồn và cách hiểu đường hồi dòng"
+    ],
+    "5.3": [
+      "05_assembly_wiring_and_bench_checks.md",
+      "Bảng chân tín hiệu dùng số GPIO"
+    ],
+    "5.4": [
+      "05_assembly_wiring_and_bench_checks.md",
+      "Hướng lắp cơ khí, motor và cánh"
+    ],
+    "5.5": [
+      "05_assembly_wiring_and_bench_checks.md",
+      "Rà bộ lắp trước bước kế tiếp"
+    ],
+    "5.6": [
+      "05_assembly_wiring_and_bench_checks.md",
+      "Tự kiểm tra và đáp án"
+    ],
+    "6.1": [
+      "06_cong_cu_firmware.md",
+      "Toolchain: từ source tới chương trình có thể truy lại"
+    ],
+    "6.2": [
+      "06_cong_cu_firmware.md",
+      "Chia module theo hợp đồng dữ liệu"
+    ],
+    "6.3": [
+      "06_cong_cu_firmware.md",
+      "Một đồng hồ, nhiều trục thời gian"
+    ],
+    "6.4": [
+      "06_cong_cu_firmware.md",
+      "Lịch chạy và dt thật"
+    ],
+    "6.5": [
+      "06_cong_cu_firmware.md",
+      "Cấu hình: biết số nào, đo số nào"
+    ],
+    "6.6": [
+      "06_cong_cu_firmware.md",
+      "Log phải đủ nhanh và đủ nhỏ"
+    ],
+    "6.7": [
+      "06_cong_cu_firmware.md",
+      "Chạy mã tham chiếu trên host"
+    ],
+    "6.8": [
+      "06_cong_cu_firmware.md",
+      "Tự kiểm tra và đáp án"
+    ],
+    "7.1": [
+      "07_cam_bien.md",
+      "IMU: vận tốc quay và lực riêng"
+    ],
+    "7.2": [
+      "07_cam_bien.md",
+      "MTF: khoảng cách và tốc độ ảnh"
+    ],
+    "7.3": [
+      "07_cam_bien.md",
+      "BMP3xx: áp suất thành độ cao tương đối"
+    ],
+    "7.4": [
+      "07_cam_bien.md",
+      "Đọc log cảm biến thành quyết định"
+    ],
+    "7.5": [
+      "07_cam_bien.md",
+      "Tự kiểm tra và đáp án"
+    ],
+    "8.1": [
+      "08_uoc_luong_trang_thai.md",
+      "Tư thế là phép quay, không phải ba dấu độc lập"
+    ],
+    "8.2": [
+      "08_uoc_luong_trang_thai.md",
+      "Height: observer tại CG, mục tiêu tại điểm đáy"
+    ],
+    "8.3": [
+      "08_uoc_luong_trang_thai.md",
+      "Flow: từ ảnh tới vận tốc CG"
+    ],
+    "8.4": [
+      "08_uoc_luong_trang_thai.md",
+      "Odometry: cộng một lần và công khai phần chưa quan sát"
+    ],
+    "8.5": [
+      "08_uoc_luong_trang_thai.md",
+      "Theo dõi một snapshot"
+    ],
+    "8.6": [
+      "08_uoc_luong_trang_thai.md",
+      "Tự kiểm tra và đáp án"
+    ],
+    "9.1": [
+      "09_dieu_khien_motor_modes.md",
+      "Nối gia tốc, góc và tốc độ quay"
+    ],
+    "9.2": [
+      "09_dieu_khien_motor_modes.md",
+      "Rate PID và đơn vị từng phần"
+    ],
+    "9.2.1": [
+      "09_dieu_khien_motor_modes.md",
+      "Đổi P/D bằng chứng trước và sau"
+    ],
+    "9.3": [
+      "09_dieu_khien_motor_modes.md",
+      "Mixer suy từ hình học"
+    ],
+    "9.4": [
+      "09_dieu_khien_motor_modes.md",
+      "Phân bổ khi thiếu dự trữ và AW từ lệnh cuối"
+    ],
+    "9.5": [
+      "09_dieu_khien_motor_modes.md",
+      "Chế độ vận hành quyết định quyền điều khiển"
+    ],
+    "9.6": [
+      "09_dieu_khien_motor_modes.md",
+      "Emergency và failsafe"
+    ],
+    "9.7": [
+      "09_dieu_khien_motor_modes.md",
+      "Theo dõi một chu kỳ đầy đủ"
+    ],
+    "9.8": [
+      "09_dieu_khien_motor_modes.md",
+      "Tự kiểm tra và đáp án"
+    ],
+    "10.1": [
+      "10_altitude_hold.md",
+      "Nội bộ đúng 0,90 m nhưng đáy thấp 8 cm"
+    ],
+    "10.2": [
+      "10_altitude_hold.md",
+      "Từ độ cao tới vận tốc rồi gia tốc"
+    ],
+    "10.3": [
+      "10_altitude_hold.md",
+      "Đo c_hover và k_c từ giá đo lực đẩy"
+    ],
+    "10.4": [
+      "10_altitude_hold.md",
+      "Chống tích phân quá mức, chuyển chế độ và mất nguồn đo"
+    ],
+    "10.5": [
+      "10_altitude_hold.md",
+      "Tự kiểm tra"
+    ],
+    "11.1": [
+      "11_horizontal_hold_and_anchor.md",
+      "Đi 20 cm mà ước lượng chỉ đi 16 cm"
+    ],
+    "11.2": [
+      "11_horizontal_hold_and_anchor.md",
+      "Đổi sang W và lưu origin một lần"
+    ],
+    "11.3": [
+      "11_horizontal_hold_and_anchor.md",
+      "Hãm vận tốc rồi quay về điểm"
+    ],
+    "11.4": [
+      "11_horizontal_hold_and_anchor.md",
+      "Nội bộ báo giữ điểm tốt nhưng camera thấy trôi"
+    ],
+    "11.5": [
+      "11_horizontal_hold_and_anchor.md",
+      "Bổ sung mốc ngoài có điều kiện"
+    ],
+    "11.6": [
+      "11_horizontal_hold_and_anchor.md",
+      "Tự kiểm tra"
+    ],
+    "12.1": [
+      "12_build_tuning_logging_and_acceptance.md",
+      "Lộ trình từ bàn tới giữ đủ tư thế/độ cao/vị trí"
+    ],
+    "12.2": [
+      "12_build_tuning_logging_and_acceptance.md",
+      "Đổi một hệ số rồi quay lại có kiểm chứng"
+    ],
+    "12.3": [
+      "12_build_tuning_logging_and_acceptance.md",
+      "Chạy công cụ với CSV đo của bạn"
+    ],
+    "12.4": [
+      "12_build_tuning_logging_and_acceptance.md",
+      "Ghi log và tạo tham chiếu đủ để đọc lỗi"
+    ],
+    "12.5": [
+      "12_build_tuning_logging_and_acceptance.md",
+      "Nghiệm thu bằng số đo và bằng chứng dừng"
+    ],
+    "12.6": [
+      "12_build_tuning_logging_and_acceptance.md",
+      "Tự kiểm tra"
+    ],
+    "13.1": [
+      "13_troubleshooting_exercises_and_next_steps.md",
+      "Chọn phép thử có thể bác bỏ giả thuyết"
+    ],
+    "13.2": [
+      "13_troubleshooting_exercises_and_next_steps.md",
+      "Bảng triệu chứng → phép phân biệt → nơi sửa"
+    ],
+    "13.3": [
+      "13_troubleshooting_exercises_and_next_steps.md",
+      "Ba cặp dễ nhầm khi đọc log"
+    ],
+    "13.4": [
+      "13_troubleshooting_exercises_and_next_steps.md",
+      "Bài tập tổng hợp có lời giải"
+    ],
+    "13.5": [
+      "13_troubleshooting_exercises_and_next_steps.md",
+      "Tài liệu để học tiếp đúng phần đang xây"
+    ]
+  },
+  "references": [
+    {
+      "file": "01_understanding_the_task.md",
+      "line": 49,
+      "ref": "9.5",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Chế độ vận hành quyết định quyền điều khiển"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "01_understanding_the_task.md",
+      "line": 50,
+      "ref": "8.4",
+      "target": [
+        "08_uoc_luong_trang_thai.md",
+        "Odometry: cộng một lần và công khai phần chưa quan sát"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "01_understanding_the_task.md",
+      "line": 51,
+      "ref": "2.3",
+      "target": [
+        "02_physics_frames_and_motion.md",
+        "Ma trận quay làm gì?"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "01_understanding_the_task.md",
+      "line": 52,
+      "ref": "9.4",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Phân bổ khi thiếu dự trữ và AW từ lệnh cuối"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "01_understanding_the_task.md",
+      "line": 53,
+      "ref": "9.5",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Chế độ vận hành quyết định quyền điều khiển"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "01_understanding_the_task.md",
+      "line": 69,
+      "ref": "9.5",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Chế độ vận hành quyết định quyền điều khiển"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "03_feedback_pid_and_limits.md",
+      "line": 44,
+      "ref": "13.3",
+      "target": [
+        "13_troubleshooting_exercises_and_next_steps.md",
+        "Ba cặp dễ nhầm khi đọc log"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "03_feedback_pid_and_limits.md",
+      "line": 143,
+      "ref": "9.3",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Mixer suy từ hình học"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "03_feedback_pid_and_limits.md",
+      "line": 143,
+      "ref": "9.5",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Chế độ vận hành quyết định quyền điều khiển"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "04_hardware_and_selection.md",
+      "line": 35,
+      "ref": "5.2",
+      "target": [
+        "05_assembly_wiring_and_bench_checks.md",
+        "Sơ đồ nguồn và cách hiểu đường hồi dòng"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "04_hardware_and_selection.md",
+      "line": 102,
+      "ref": "5.2",
+      "target": [
+        "05_assembly_wiring_and_bench_checks.md",
+        "Sơ đồ nguồn và cách hiểu đường hồi dòng"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "06_cong_cu_firmware.md",
+      "line": 69,
+      "ref": "3.3",
+      "target": [
+        "03_feedback_pid_and_limits.md",
+        "dt thật và mẫu mới"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "07_cam_bien.md",
+      "line": 3,
+      "ref": "4.1",
+      "target": [
+        "04_hardware_and_selection.md",
+        "Bản đồ linh kiện hiện có và vai trò"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "07_cam_bien.md",
+      "line": 3,
+      "ref": "5.3",
+      "target": [
+        "05_assembly_wiring_and_bench_checks.md",
+        "Bảng chân tín hiệu dùng số GPIO"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "07_cam_bien.md",
+      "line": 11,
+      "ref": "2.4",
+      "target": [
+        "02_physics_frames_and_motion.md",
+        "Gia tốc kế không trả thẳng gia tốc thế giới"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "07_cam_bien.md",
+      "line": 13,
+      "ref": "4.17",
+      "target": null,
+      "external_datasheet": true
+    },
+    {
+      "file": "07_cam_bien.md",
+      "line": 15,
+      "ref": "2.3",
+      "target": [
+        "02_physics_frames_and_motion.md",
+        "Ma trận quay làm gì?"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "07_cam_bien.md",
+      "line": 55,
+      "ref": "9.6",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Emergency và failsafe"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "07_cam_bien.md",
+      "line": 127,
+      "ref": "9.5",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Chế độ vận hành quyết định quyền điều khiển"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "08_uoc_luong_trang_thai.md",
+      "line": 3,
+      "ref": "6.7",
+      "target": [
+        "06_cong_cu_firmware.md",
+        "Chạy mã tham chiếu trên host"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "08_uoc_luong_trang_thai.md",
+      "line": 7,
+      "ref": "2.2",
+      "target": [
+        "02_physics_frames_and_motion.md",
+        "Hệ FLU thuận tay phải và các dấu góc"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "09_dieu_khien_motor_modes.md",
+      "line": 7,
+      "ref": "3.5",
+      "target": [
+        "03_feedback_pid_and_limits.md",
+        "Vòng nối tầng chia yêu cầu khó thành yêu cầu gần motor"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "09_dieu_khien_motor_modes.md",
+      "line": 41,
+      "ref": "3.2",
+      "target": [
+        "03_feedback_pid_and_limits.md",
+        "P, I và D qua trực giác và một tick"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "09_dieu_khien_motor_modes.md",
+      "line": 100,
+      "ref": "5.4",
+      "target": [
+        "05_assembly_wiring_and_bench_checks.md",
+        "Hướng lắp cơ khí, motor và cánh"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "10_altitude_hold.md",
+      "line": 22,
+      "ref": "8.2",
+      "target": [
+        "08_uoc_luong_trang_thai.md",
+        "Height: observer tại CG, mục tiêu tại điểm đáy"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "11_horizontal_hold_and_anchor.md",
+      "line": 77,
+      "ref": "10.2",
+      "target": [
+        "10_altitude_hold.md",
+        "Từ độ cao tới vận tốc rồi gia tốc"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "12_build_tuning_logging_and_acceptance.md",
+      "line": 25,
+      "ref": "12.5",
+      "target": [
+        "12_build_tuning_logging_and_acceptance.md",
+        "Nghiệm thu bằng số đo và bằng chứng dừng"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "12_build_tuning_logging_and_acceptance.md",
+      "line": 31,
+      "ref": "10.2",
+      "target": [
+        "10_altitude_hold.md",
+        "Từ độ cao tới vận tốc rồi gia tốc"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 26,
+      "ref": "9.5",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Chế độ vận hành quyết định quyền điều khiển"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 27,
+      "ref": "8.4",
+      "target": [
+        "08_uoc_luong_trang_thai.md",
+        "Odometry: cộng một lần và công khai phần chưa quan sát"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 28,
+      "ref": "2.3",
+      "target": [
+        "02_physics_frames_and_motion.md",
+        "Ma trận quay làm gì?"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 28,
+      "ref": "5.4",
+      "target": [
+        "05_assembly_wiring_and_bench_checks.md",
+        "Hướng lắp cơ khí, motor và cánh"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 28,
+      "ref": "7.2",
+      "target": [
+        "07_cam_bien.md",
+        "MTF: khoảng cách và tốc độ ảnh"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 29,
+      "ref": "8.3",
+      "target": [
+        "08_uoc_luong_trang_thai.md",
+        "Flow: từ ảnh tới vận tốc CG"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 30,
+      "ref": "2.5",
+      "target": [
+        "02_physics_frames_and_motion.md",
+        "Ba mốc cao và lever arm"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 32,
+      "ref": "9.4",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Phân bổ khi thiếu dự trữ và AW từ lệnh cuối"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 33,
+      "ref": "9.2.1",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Đổi P/D bằng chứng trước và sau"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 35,
+      "ref": "6.3",
+      "target": [
+        "06_cong_cu_firmware.md",
+        "Một đồng hồ, nhiều trục thời gian"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 36,
+      "ref": "4.5",
+      "target": [
+        "04_hardware_and_selection.md",
+        "Nguồn là một hệ thống cần đo dưới tải"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 36,
+      "ref": "5.2",
+      "target": [
+        "05_assembly_wiring_and_bench_checks.md",
+        "Sơ đồ nguồn và cách hiểu đường hồi dòng"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 37,
+      "ref": "9.5",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Chế độ vận hành quyết định quyền điều khiển"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 38,
+      "ref": "9.6",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Emergency và failsafe"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 46,
+      "ref": "9.4",
+      "target": [
+        "09_dieu_khien_motor_modes.md",
+        "Phân bổ khi thiếu dự trữ và AW từ lệnh cuối"
+      ],
+      "external_datasheet": false
+    },
+    {
+      "file": "13_troubleshooting_exercises_and_next_steps.md",
+      "line": 48,
+      "ref": "6.6",
+      "target": [
+        "06_cong_cu_firmware.md",
+        "Log phải đủ nhanh và đủ nhỏ"
+      ],
+      "external_datasheet": false
+    }
+  ],
+  "errors": [],
+  "practices": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "8.1",
+    "8.2",
+    "8.3",
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.4",
+    "10.1",
+    "10.2",
+    "10.3",
+    "11.1",
+    "11.2",
+    "11.3",
+    "11.4",
+    "12.1",
+    "12.2",
+    "12.3",
+    "12.4",
+    "12.5",
+    "13.1",
+    "13.2"
+  ],
+  "figures": [
+    "1.1",
+    "2.1",
+    "2.2",
+    "2.3",
+    "3.1",
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1",
+    "5.2",
+    "6.1",
+    "7.1",
+    "8.1",
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.4",
+    "10.1",
+    "10.2",
+    "11.1",
+    "11.2",
+    "12.1",
+    "13.1"
+  ],
+  "chapter_space_delimited_units": {
+    "v1_0": 40999,
+    "v1_1": 33684,
+    "reduction_percent": 17.841898582892266
+  }
+}

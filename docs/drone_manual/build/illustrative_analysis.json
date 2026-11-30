@@ -1,0 +1,73 @@
+{
+  "schema_version": "drone_manual_log_v1",
+  "dataset_kind": "synthetic",
+  "notice": "MINH HỌA — dữ liệu mô phỏng; không nghiệm thu phần cứng",
+  "run_id": "ILLUSTRATION_001",
+  "config_id": "NO_FLIGHT_CONFIG",
+  "ref_source": "synthetic_truth",
+  "window_s": [
+    5.0,
+    35.0
+  ],
+  "samples": 1495,
+  "metric_definition": "sample RMS/p95 on retained synchronized rows; no interpolation over gaps",
+  "height_tracking_m": {
+    "sample_rms": 0.004811239838539177,
+    "p95_absolute": 0.012123599999999995,
+    "max_absolute": 0.02076699999999998,
+    "mean_signed": 0.0001868160535116838
+  },
+  "height_estimator_error_m": {
+    "sample_rms": 0.005662616368410096,
+    "p95_absolute": 0.007974300000000045,
+    "max_absolute": 0.008000000000000007,
+    "mean_signed": -0.0002093117056856199
+  },
+  "xy_tracking_radius_m": {
+    "sample_rms": 0.05812676997700111,
+    "p95_absolute": 0.09796768776420342,
+    "max_absolute": 0.10118097133848834,
+    "mean_signed": 0.051460212511640055
+  },
+  "xy_estimator_error_radius_m": {
+    "sample_rms": 0.023494069115331778,
+    "p95_absolute": 0.03608706640556973,
+    "max_absolute": 0.03769615364994152,
+    "mean_signed": 0.02155332427165633
+  },
+  "reference_uncertainty_max_m": {
+    "height": 0.0,
+    "xy": 0.0
+  },
+  "height_max_positive_error_m": 0.02076699999999998,
+  "height_positive_error_scope": "maximum reference-minus-setpoint above zero within selected window; not omitted takeoff/transient overshoot",
+  "record_intervals_s": {
+    "median": 0.019999999999999574,
+    "max": 0.14000000000000057
+  },
+  "record_gaps": [
+    {
+      "after_t_s": 17.0,
+      "duration_s": 0.14000000000000057
+    }
+  ],
+  "gap_limit_s": 0.05,
+  "saturation_sample_fraction": 0.08428093645484949,
+  "longest_saturation_span_lower_bound_s": 2.5,
+  "longest_flow_invalid_span_lower_bound_s": 0.17999999999999972,
+  "longest_range_invalid_span_lower_bound_s": 0.0,
+  "ages_max_s": {
+    "imu_age_s": 0.001,
+    "range_age_s": 0.008,
+    "flow_age_s": 0.22
+  },
+  "collective_residual_us": {
+    "sample_rms": 5.225612252298408,
+    "p95_absolute": 18.0,
+    "max_absolute": 18.0,
+    "mean_signed": -1.517056856187291
+  },
+  "stop_command_and_pwm_confirmed_at_s": 40.0,
+  "stop_notice": "PWM stop does not prove mechanical rotor spin-down",
+  "unobserved": "record gaps may hide peaks/faults; no causal PID diagnosis or flight PASS is inferred"
+}

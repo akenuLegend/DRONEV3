@@ -1,0 +1,11 @@
+dataset_kind,run_id,config_id,t_s,range_m,ct,sensor_z_W_m,bottom_z_W_m,h_ref_m
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.0,0.98,1.0,-0.02,-0.1,0.9
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.01,0.98,1.0,-0.02,-0.1,0.9
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.02,0.98,1.0,-0.02,-0.1,0.9
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.03,0.98,1.0,-0.02,-0.1,0.9
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.04,0.98,1.0,-0.02,-0.1,0.9
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.05,0.98,1.0,-0.02,-0.1,0.9
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.06,0.98,1.0,-0.02,-0.1,0.9
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.07,0.98,1.0,-0.02,-0.1,0.9
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.08,0.98,1.0,-0.02,-0.1,0.9
+synthetic,KNOWN_ANSWER,HOST_ONLY,0.09,0.98,1.0,-0.02,-0.1,0.9

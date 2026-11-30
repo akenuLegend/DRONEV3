@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "dt_s": 0.004,
+  "step_time_s": 0.1,
+  "step_rad_s": 0.5,
+  "plant_k_rad_s2_per_us": 0.3,
+  "plant_b_per_s": 0.5,
+  "actuator_delay_s": 0.016,
+  "D_filter_tau_s": 0.008,
+  "moment_bounds_us": [
+    -80,
+    80
+  ],
+  "Ki": 0,
+  "quiet_window_s": [
+    1.2,
+    2.0
+  ],
+  "sample_count_per_case": 500,
+  "metrics": {
+    "A: P=65, D=0": {
+      "rise_10_90_ms": 68.0,
+      "overshoot_pct": 0.0,
+      "D_rms_us": 0.0,
+      "final_ripple_rms_us": 0.318223146830675,
+      "limited_samples": 0,
+      "tracking_rms_rad_s": 0.012502552167885565
+    },
+    "B: P=125, D=0": {
+      "rise_10_90_ms": 24.00000000000002,
+      "overshoot_pct": 16.782731920727635,
+      "D_rms_us": 0.0,
+      "final_ripple_rms_us": 0.6321203701721059,
+      "limited_samples": 0,
+      "tracking_rms_rad_s": 0.006598239331926709
+    },
+    "C: P=125, D=0,5": {
+      "rise_10_90_ms": 24.00000000000002,
+      "overshoot_pct": 7.303944108790272,
+      "D_rms_us": 0.31121756907570813,
+      "final_ripple_rms_us": 0.9564072555216271,
+      "limited_samples": 0,
+      "tracking_rms_rad_s": 0.006623316568826525
+    },
+    "D: P=125, D=2": {
+      "rise_10_90_ms": 68.0,
+      "overshoot_pct": 0.7057913776613134,
+      "D_rms_us": 1.3584133751060212,
+      "final_ripple_rms_us": 2.0573729543987804,
+      "limited_samples": 0,
+      "tracking_rms_rad_s": 0.006785415245843796
+    }
+  }
+}

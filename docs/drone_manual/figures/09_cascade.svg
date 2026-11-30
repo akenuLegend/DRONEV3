@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1050" viewBox="0 0 1000 1050">
+<rect width="1000" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker></defs>
+<g font-family="Arial, DejaVu Sans, sans-serif" font-size="23" fill="#172033">
+<text x="35" y="42" font-size="28" fill="#172033" font-weight="bold">Hình 9.1 — Vòng nối tầng và phản hồi từ lệnh cuối</text>
+<rect x="150" y="95" width="800" height="92" rx="12" fill="#edf7ed" stroke="#52647c" stroke-width="2"/>
+<text x="165" y="127" font-size="23" fill="#172033" font-weight="normal">h_bottom_sp / p_W_sp</text>
+<text x="165" y="159" font-size="23" fill="#172033" font-weight="normal">Position P → velocity setpoint</text>
+<line x1="550" y1="188" x2="550" y2="228" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="150" y="235" width="800" height="92" rx="12" fill="#edf7ed" stroke="#52647c" stroke-width="2"/>
+<text x="165" y="267" font-size="23" fill="#172033" font-weight="normal">vz_CG / v_W feedback; velocity PI 50 Hz</text>
+<text x="165" y="299" font-size="23" fill="#172033" font-weight="normal">a_z / a_xy requests [m/s²]</text>
+<line x1="550" y1="328" x2="550" y2="368" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="150" y="375" width="800" height="92" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="165" y="407" font-size="23" fill="#172033" font-weight="normal">Thrust model + acceleration → angles</text>
+<text x="165" y="439" font-size="23" fill="#172033" font-weight="normal">Accepted tilt / slew → angle P → rates</text>
+<line x1="550" y1="468" x2="550" y2="508" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="150" y="515" width="800" height="92" rx="12" fill="#fff0f0" stroke="#52647c" stroke-width="2"/>
+<text x="165" y="547" font-size="23" fill="#172033" font-weight="normal">Rate PID 250 Hz, omega_B chung [rad/s]</text>
+<text x="165" y="579" font-size="23" fill="#172033" font-weight="normal">Requests c / r / p / y [µs]</text>
+<line x1="550" y1="608" x2="550" y2="648" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="150" y="655" width="800" height="92" rx="12" fill="#f8f5eb" stroke="#52647c" stroke-width="2"/>
+<text x="165" y="687" font-size="23" fill="#172033" font-weight="normal">Allocator RP → yaw → collective</text>
+<text x="165" y="719" font-size="23" fill="#172033" font-weight="normal">Round / clamp / blend / slew → 4 outputs</text>
+<line x1="550" y1="748" x2="550" y2="788" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="150" y="795" width="800" height="92" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="165" y="827" font-size="23" fill="#172033" font-weight="normal">Inverse FINAL motors → c_eff / r_eff / p_eff / y_eff</text>
+<text x="165" y="859" font-size="23" fill="#172033" font-weight="normal">z proxy + A_eff / XY proxy; residual logs</text>
+<line x1="120" y1="842" x2="120" y2="300" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="9 6"/>
+<line x1="150" y1="842" x2="120" y2="842" stroke="#334155" stroke-width="3" stroke-dasharray="9 6"/>
+<line x1="120" y1="300" x2="145" y2="300" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="9 6"/>
+<line x1="120" y1="560" x2="145" y2="560" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="9 6"/>
+<text x="35" y="958" font-size="23" fill="#172033" font-weight="normal">AW rate: dt_rate; AW velocity: residual × dt_rate tích lũy,</text>
+<text x="35" y="996" font-size="23" fill="#172033" font-weight="normal">consume một lần / dt_outer; authority loss chặn Ki error.</text>
+</g></svg>

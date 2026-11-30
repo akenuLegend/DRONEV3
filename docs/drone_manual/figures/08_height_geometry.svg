@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="710" viewBox="0 0 1000 710">
+<rect width="1000" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker></defs>
+<g font-family="Arial, DejaVu Sans, sans-serif" font-size="23" fill="#172033">
+<text x="35" y="42" font-size="28" fill="#172033" font-weight="bold">Hình 8.1 — Mốc CG, sensor và đáy trên sàn ngang</text>
+<line x1="80" y1="580" x2="920" y2="580" stroke="#334155" stroke-width="3"/>
+<text x="740" y="617" font-size="24" fill="#172033" font-weight="normal">Sàn ngang</text>
+<rect x="385" y="115" width="260" height="92" rx="12" fill="#edf3ff" stroke="#52647c" stroke-width="2"/>
+<text x="400" y="147" font-size="23" fill="#172033" font-weight="normal">Thân minh họa</text>
+<text x="400" y="179" font-size="23" fill="#172033" font-weight="normal">Origin B = CG</text>
+<circle cx="500" cy="270" r="9" fill="#172033"/><circle cx="500" cy="320" r="8" fill="#2563eb"/><circle cx="500" cy="400" r="8" fill="#15803d"/>
+<text x="525" y="275" font-size="24" fill="#172033" font-weight="normal">CG: z_CG</text>
+<text x="525" y="325" font-size="24" fill="#172033" font-weight="normal">Optical origin</text>
+<text x="525" y="407" font-size="24" fill="#172033" font-weight="normal">Điểm chuẩn đáy</text>
+<line x1="500" y1="270" x2="500" y2="320" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="100" y="307" font-size="23" fill="#172033" font-weight="normal">r_sensor_B từ CG</text>
+<line x1="480" y1="270" x2="480" y2="400" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="100" y="366" font-size="23" fill="#172033" font-weight="normal">r_bottom_B từ CG</text>
+<line x1="500" y1="330" x2="500" y2="578" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="9 6"/>
+<text x="525" y="490" font-size="23" fill="#2563eb" font-weight="normal">Beam xuống: range</text>
+<line x1="770" y1="570" x2="770" y2="405" stroke="#15803d" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="785" y="460" font-size="23" fill="#15803d" font-weight="normal">h_bottom</text>
+<line x1="850" y1="570" x2="850" y2="270" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="864" y="355" font-size="23" fill="#2563eb" font-weight="normal">z_CG</text>
+<text x="35" y="660" font-size="23" fill="#172033" font-weight="normal">Khi nghiêng: chiếu bằng R_WB; v_bottom thêm R(omega × r_bottom).</text>
+</g></svg>

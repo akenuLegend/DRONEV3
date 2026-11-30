@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-02",
+  "scope": "Host only; rerun after CSV/source-preservation guards were added.",
+  "runs": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "384ce6",
+        "wall_time_seconds": 1.411895,
+        "exit_code": 0,
+        "original_token_count": 190,
+        "output": "{\r\n  \"checks\": [\r\n    \"known height/XY RMS and p95, gap and synthetic label\",\r\n    \"synthetic input rejected for measured-only analysis\",\r\n    \"reject measured tag attached to declared synthetic truth\",\r\n    \"reject units=mm_ms_deg_pwm\",\r\n    \"reject h_ref_m=NaN\",\r\n    \"reject ref_independent=0\",\r\n    \"reject ref_source=estimator\",\r\n    \"reject t_s=0\",\r\n    \"reject reversed assessment window\",\r\n    \"no negative above-target overshoot when always below target\"\r\n  ],\r\n  \"result\": \"PASS\",\r\n  \"scope\": \"synthetic host fixtures; no hardware or flight acceptance\"\r\n}\r\nPASS: canonical height/XY metrics, positive-only height error, no gap bridging, metadata/reference/unit/time/nonfinite guards, CLI rejection and source preservation. No hardware validation.\r\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "bcd4b5",
+        "wall_time_seconds": 0.2406354,
+        "exit_code": 0,
+        "original_token_count": 634,
+        "output": "{\r\n  \"schema_version\": \"drone_manual_log_v1\",\r\n  \"dataset_kind\": \"synthetic\",\r\n  \"notice\": \"MINH HỌA — dữ liệu mô phỏng; không nghiệm thu phần cứng\",\r\n  \"run_id\": \"ILLUSTRATION_001\",\r\n  \"config_id\": \"NO_FLIGHT_CONFIG\",\r\n  \"ref_source\": \"synthetic_truth\",\r\n  \"window_s\": [\r\n    5.0,\r\n    35.0\r\n  ],\r\n  \"samples\": 1495,\r\n  \"metric_definition\": \"sample RMS/p95 on retained synchronized rows; no interpolation over gaps\",\r\n  \"height_tracking_m\": {\r\n    \"sample_rms\": 0.004811239838539177,\r\n    \"p95_absolute\": 0.012123599999999995,\r\n    \"max_absolute\": 0.02076699999999998,\r\n    \"mean_signed\": 0.0001868160535116838\r\n  },\r\n  \"height_estimator_error_m\": {\r\n    \"sample_rms\": 0.005662616368410096,\r\n    \"p95_absolute\": 0.007974300000000045,\r\n    \"max_absolute\": 0.008000000000000007,\r\n    \"mean_signed\": -0.0002093117056856199\r\n  },\r\n  \"xy_tracking_radius_m\": {\r\n    \"sample_rms\": 0.05812676997700111,\r\n    \"p95_absolute\": 0.09796768776420342,\r\n    \"max_absolute\": 0.10118097133848834,\r\n    \"mean_signed\": 0.051460212511640055\r\n  },\r\n  \"xy_estimator_error_radius_m\": {\r\n    \"sample_rms\": 0.023494069115331778,\r\n    \"p95_absolute\": 0.03608706640556973,\r\n    \"max_absolute\": 0.03769615364994152,\r\n    \"mean_signed\": 0.02155332427165633\r\n  },\r\n  \"reference_uncertainty_max_m\": {\r\n    \"height\": 0.0,\r\n    \"xy\": 0.0\r\n  },\r\n  \"height_max_positive_error_m\": 0.02076699999999998,\r\n  \"height_positive_error_scope\": \"maximum reference-minus-setpoint above zero within selected window; not omitted takeoff/transient overshoot\",\r\n  \"record_intervals_s\": {\r\n    \"median\": 0.019999999999999574,\r\n    \"max\": 0.14000000000000057\r\n  },\r\n  \"record_gaps\": [\r\n    {\r\n      \"after_t_s\": 17.0,\r\n      \"duration_s\": 0.14000000000000057\r\n    }\r\n  ],\r\n  \"gap_limit_s\": 0.05,\r\n  \"saturation_sample_fraction\": 0.08428093645484949,\r\n  \"longest_saturation_span_lower_bound_s\": 2.5,\r\n  \"longest_flow_invalid_span_lower_bound_s\": 0.17999999999999972,\r\n  \"longest_range_invalid_span_lower_bound_s\": 0.0,\r\n  \"ages_max_s\": {\r\n    \"imu_age_s\": 0.001,\r\n    \"range_age_s\": 0.008,\r\n    \"flow_age_s\": 0.22\r\n  },\r\n  \"collective_residual_us\": {\r\n    \"sample_rms\": 5.225612252298408,\r\n    \"p95_absolute\": 18.0,\r\n    \"max_absolute\": 18.0,\r\n    \"mean_signed\": -1.517056856187291\r\n  },\r\n  \"stop_command_and_pwm_confirmed_at_s\": 40.0,\r\n  \"stop_notice\": \"PWM stop does not prove mechanical rotor spin-down\",\r\n  \"unobserved\": \"record gaps may hide peaks/faults; no causal PID diagnosis or flight PASS is inferred\"\r\n}\r\n{\"original_files\": 27, \"changed_original_files\": []}\r\n"
+      }
+    }
+  ]
+}

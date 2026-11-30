@@ -1,0 +1,157 @@
+{
+  "date": "2026-10-02",
+  "scope": "Exact README commands on synthetic datasets; no flight results",
+  "result": "PASS",
+  "helper_sha256": "8f267f12a8ba9cdeaa9709238264650613d7106d50f966ffb6ed7b09e9f46156",
+  "checks": [
+    {
+      "kind": "height",
+      "command": [
+        "C:\\Users\\Akenu\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        "docs\\drone_manual\\examples\\tuning_workbench.py",
+        "height",
+        "docs\\drone_manual\\examples\\tuning_height.csv",
+        "--omega",
+        "20",
+        "--gap-max-s",
+        "0.05",
+        "--trace-out",
+        "docs\\drone_manual\\build\\height_trace.csv",
+        "--svg-out",
+        "docs\\drone_manual\\build\\height_trace.svg"
+      ],
+      "exit_code": 0,
+      "report": {
+        "dataset_kind": "synthetic",
+        "run_id": "TUNING_DEMO",
+        "config_id": "NO_FLIGHT_CONFIG",
+        "result": {
+          "sample_error_RMS_m": 0.0012627225926873304,
+          "raw_as_bottom_mean_error_m": 0.07999999999999997,
+          "corrected_raw_mean_error_m": 3.0091636901395113e-18
+        },
+        "limits": "Offline fixture math; reference/time/uncertainty verified by user; no gain selection or flight PASS."
+      }
+    },
+    {
+      "kind": "thrust",
+      "command": [
+        "C:\\Users\\Akenu\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        "docs\\drone_manual\\examples\\tuning_workbench.py",
+        "thrust",
+        "docs\\drone_manual\\examples\\tuning_thrust.csv"
+      ],
+      "exit_code": 0,
+      "report": {
+        "dataset_kind": "synthetic",
+        "run_id": "TUNING_DEMO",
+        "config_id": "NO_FLIGHT_CONFIG",
+        "result": [
+          {
+            "Vbat_V": 10.8,
+            "mass_kg": 0.6,
+            "slope_N_per_us": 0.027000000000000045,
+            "c_hover_us": 1462.0,
+            "k_c_us_per_m_s2": 22.222222222222186,
+            "force_fit_RMS_N": 1.8488908177493114e-15,
+            "c_interval_us": [
+              1452.0,
+              1472.0
+            ]
+          },
+          {
+            "Vbat_V": 11.4,
+            "mass_kg": 0.6,
+            "slope_N_per_us": 0.02999999999999998,
+            "c_hover_us": 1450.0,
+            "k_c_us_per_m_s2": 20.00000000000001,
+            "force_fit_RMS_N": 5.353685293611317e-15,
+            "c_interval_us": [
+              1440.0,
+              1460.0
+            ]
+          }
+        ],
+        "limits": "Offline fixture math; reference/time/uncertainty verified by user; no gain selection or flight PASS."
+      }
+    },
+    {
+      "kind": "xy",
+      "command": [
+        "C:\\Users\\Akenu\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+        "-X",
+        "utf8",
+        "docs\\drone_manual\\examples\\tuning_workbench.py",
+        "xy",
+        "docs\\drone_manual\\examples\\tuning_xy.csv",
+        "--still-rate-max-rad-s",
+        "1e-8",
+        "--fixture-speed-tolerance-m-s",
+        "1e-6",
+        "--plot-gap-max-s",
+        "0.05",
+        "--trace-out",
+        "docs\\drone_manual\\build\\xy_trace.csv",
+        "--svg-out",
+        "docs\\drone_manual\\build\\xy_trace.svg"
+      ],
+      "exit_code": 0,
+      "report": {
+        "dataset_kind": "synthetic",
+        "run_id": "TUNING_DEMO",
+        "config_id": "NO_FLIGHT_CONFIG",
+        "result": {
+          "flow_bias_raw": [
+            1.0,
+            -2.0
+          ],
+          "S_flow": [
+            [
+              0.0,
+              1.25
+            ],
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "K_rot": [
+            [
+              0.0,
+              0.5,
+              0.0
+            ],
+            [
+              0.3999999999999999,
+              0.0,
+              0.0
+            ]
+          ],
+          "held_out": {
+            "check_rotation": {
+              "vector_error_RMS_m_s": 1.2175094929340556e-17,
+              "mean_corrected_vf_m_s": 3.1599627325833605e-19
+            },
+            "check_static": {
+              "vector_error_RMS_m_s": 0.003000000000000001,
+              "mean_corrected_vf_m_s": 0.003000000000000001
+            },
+            "check_translation": {
+              "vector_error_RMS_m_s": 1.6404451665853356e-17,
+              "mean_corrected_vf_m_s": -3.092960431226768e-18
+            }
+          },
+          "declared_fixture_tolerances": {
+            "still_rate_max_rad_s": 1e-08,
+            "fixture_speed_tolerance_m_s": 1e-06
+          }
+        },
+        "limits": "Offline fixture math; reference/time/uncertainty verified by user; no gain selection or flight PASS."
+      }
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "chapters": [
+    "01_understanding_the_task.md",
+    "02_physics_frames_and_motion.md",
+    "03_feedback_pid_and_limits.md",
+    "04_hardware_and_selection.md",
+    "05_assembly_wiring_and_bench_checks.md",
+    "06_cong_cu_firmware.md",
+    "07_cam_bien.md",
+    "08_uoc_luong_trang_thai.md",
+    "09_dieu_khien_motor_modes.md",
+    "10_altitude_hold.md",
+    "11_horizontal_hold_and_anchor.md",
+    "12_build_tuning_logging_and_acceptance.md",
+    "13_troubleshooting_exercises_and_next_steps.md"
+  ],
+  "word_count": 35952,
+  "image_references": 23,
+  "link_errors": [],
+  "missing_internal_anchors": [],
+  "book_version": "1.1",
+  "build_input_sha256": {
+    "front_matter.md": "641f527b1de03aa6aecca22d92dc73f8201bea5e6aff70f0347a35f2a1698e9c",
+    "appendices.md": "01ccfbf33e7b51b3c7a8c2d4db5a606e2c7b75ebfea212689921a7f966d9f651",
+    "tools/build_book.py": "90905b2330da79020d27ef2793f349da588a1c1d0a7f91139a15dac5a6e93e95",
+    "tools/requirements.txt": "7088299c065aab5a38b67a1a537aa9f66c814ba785090f93d5f7ea0041f1fcd2"
+  },
+  "chapter_sources": {
+    "01_understanding_the_task.md": {
+      "sha256": "e2485b253c3b8ad6c70dd3c6dd14ae7b072f461dbc36437df295ccee377c2849",
+      "words": 2436
+    },
+    "02_physics_frames_and_motion.md": {
+      "sha256": "ea81b4b6450c2999354801c636232236490de161eca7e3600fc93c4486167dd4",
+      "words": 3512
+    },
+    "03_feedback_pid_and_limits.md": {
+      "sha256": "3b80409b9647e11ed0771c551a8145f7fe5ffee6a68ec56fcb61e460f6a30cca",
+      "words": 2189
+    },
+    "04_hardware_and_selection.md": {
+      "sha256": "81094b1a7e345542fbc6f4ed1b797eaaaa654f68abc0a063040f03682de70ab1",
+      "words": 2674
+    },
+    "05_assembly_wiring_and_bench_checks.md": {
+      "sha256": "0fa8bbc85dad26a3d3bcf055965aa67b1fa596c4478fc665a5211ee4818866ec",
+      "words": 2801
+    },
+    "06_cong_cu_firmware.md": {
+      "sha256": "1e8266d1a36335c865abda208f71aa0ae8701b6949c902c4b4406135a43ee808",
+      "words": 1769
+    },
+    "07_cam_bien.md": {
+      "sha256": "dafeebfebbc06e72739603384684539ca88f722a626dbdb47fc15aa6aade8541",
+      "words": 1784
+    },
+    "08_uoc_luong_trang_thai.md": {
+      "sha256": "2171df3bcbf1687473de3394c5c8e74faef4e91902110552928de879682238ff",
+      "words": 1869
+    },
+    "09_dieu_khien_motor_modes.md": {
+      "sha256": "a4cfe15791360e9c3940158a9bb3a61bc33e871650b5a775cc07be53e1de2234",
+      "words": 3349
+    },
+    "10_altitude_hold.md": {
+      "sha256": "d0e102d6f92c740e0dbcd748b34e78345a4b992653e100c7c8824541f30a7be9",
+      "words": 2843
+    },
+    "11_horizontal_hold_and_anchor.md": {
+      "sha256": "70a452c30d1958151eda71eaca0d847eb7000aa886bcc85caf34132febc9684f",
+      "words": 2896
+    },
+    "12_build_tuning_logging_and_acceptance.md": {
+      "sha256": "9732b67ee242b9f033d80187d7070f6182d0ef2b7cb93ad69032625cf4f85f55",
+      "words": 3346
+    },
+    "13_troubleshooting_exercises_and_next_steps.md": {
+      "sha256": "80a78f948350ffe10b7c12049bf462dff19c3b9d2b1e353e3b6dec609ca48868",
+      "words": 2216
+    }
+  },
+  "design_sha256": "04802c9eddc367b2775f6b0ad0e041ca15ab1ddae40985f97ff1c94d320e9b4a",
+  "example_sha256": {
+    "13_analysis_selfcheck.py": "668bc58173947fb47bb2d50632c16b7255304d3e096e6e06964af31509165739",
+    "illustrative_log.csv": "7e29c029d8d5bde7158066d35385a459aab34255a7e1d0eaae8d445d114aaf93",
+    "log_analysis.py": "4ba95f58847e90d1d13d60ff2891d56e8fe67ecd562523a816383af51cad2bfe",
+    "log_selfcheck.py": "062f3bd24edb5f572ca49440d641a4992dca2f0db95a48ee33c5ef1a9b94d301",
+    "measurement_forms.csv": "4fc788a80c95b74c1e484be7a7183af887a979c4390ffd0ba7faf0020f1379cd",
+    "measurement_forms.md": "220d307e305fa4b1c0717a0e78c170e4c639c36d33ce82d3e2b82e3ead222e1b",
+    "README.md": "942e3ae232773528adc0606d12ca5706d65728b1261bcfea24560b90da82b028",
+    "reference_core.py": "cab78ca21968a61a553a4bba5ab91f0399f7c64485d55ab1d1762f4b84cc3856",
+    "reference_selfcheck.py": "5c5202fed611896a1c232a339f3fc13ce12c304eff7e4a5bab63978bfce20b20",
+    "sample_config.json": "74599d753d2d7f7778124c74fb655e45fc1ee0a12a8b5f284390527e4e6817f9",
+    "tuning_height.csv": "66ca584dcbc83a234bba7369cb2b2a93f699837d5847244e5278f7af29ae9dcb",
+    "tuning_rollback.csv": "7f83fa554b0ac923d96c5de32bd5ed9cc946404321b68961df5a425a46dbb782",
+    "tuning_thrust.csv": "93a1e839a9d2a97675063f7a2fe02381c849d29cfabc61ed7b9bce1f51b94de5",
+    "tuning_workbench.py": "8f267f12a8ba9cdeaa9709238264650613d7106d50f966ffb6ed7b09e9f46156",
+    "tuning_xy.csv": "70dc0561d18ecf6f392f7e38d8cda50e0e2e3bf681db5876de61cd37c0b5ed97"
+  },
+  "svg_xml_errors": [],
+  "svg_figures": [
+    "01_system.svg",
+    "02_axes_rotors.svg",
+    "02_forces_tilt.svg",
+    "02_height_datums.svg",
+    "03_cascade_aw.svg",
+    "04_bmp_identification.svg",
+    "04_layout.svg",
+    "04_mtf_identification.svg",
+    "05_power.svg",
+    "05_signals.svg",
+    "06_timeline.svg",
+    "07_sensor_dataflow.svg",
+    "08_height_geometry.svg",
+    "09_cascade.svg",
+    "09_mixer.svg",
+    "09_mode_state.svg",
+    "09_rate_tuning.svg",
+    "10_height_loop.svg",
+    "10_lag_response.svg",
+    "10_tuning_height_thrust.svg",
+    "11_bias_drift.svg",
+    "11_tuning_xy.svg",
+    "11_xy_pipeline.svg",
+    "12_step_decisions.svg",
+    "12_tuning_rollback.svg",
+    "13_windup.svg"
+  ],
+  "figure_sha256": {
+    "01_system.svg": "7f93d43c0c64424f014a1b97a212ae27ea9d019e5c5b85616a0ac297a6a0c16c",
+    "02_axes_rotors.svg": "8e29185bfdfec0584c73dc1e955b74b384af90bcdf3e26325ca64e8b97f8455b",
+    "02_forces_tilt.svg": "5f589411f866ea6cd9f9f4713ec4354e2fa970c392e51ffa4ac0c562582242b5",
+    "02_height_datums.svg": "88c42d2607f18570afd674d19f7cd015aceb0e0cd4ed1a97876ec71014b7db0c",
+    "03_cascade_aw.svg": "b0a6321b1bee26d5fe2b43a2a7250ef14a89ed3a351e85e9d24f0c0bc8bfde10",
+    "04_bmp_identification.svg": "8413333094d0683de0e5edf2582e3a53098ffc314869aa1b4ad209af2b7b217a",
+    "04_layout.svg": "bfbb161bee851c5823dba0fcdc3597ddc5706940da94d8baab2300e6291bbad4",
+    "04_mtf_identification.svg": "d1e8b3beff3bb252e793c26f202c3f5937acc0f177befc0e541225f48688a23a",
+    "05_power.svg": "b6553495aeb049d92ff79e964ccc27fa77d5c2b73761aa01e16278e65813bc63",
+    "05_signals.svg": "ff4b0b5e2d67c98b0d36cb30e6637210cb8186b9f72e3aaf67e4dcd62af793d0",
+    "06_timeline.svg": "f05d9f41f0c043ddb5315903b3bfac3d443ad0299c47898599821a5ec22d9c01",
+    "07_sensor_dataflow.svg": "c3587c92158f4456fad6d0903c3a54db2032a199a8499345b49937f77575bd9f",
+    "08_height_geometry.svg": "161c39a384a56f51b845c30bd997ede494f621e801463a0911ae00b3d81d9002",
+    "09_cascade.svg": "408c06977e580c028357507b2ce8b94aed4f2946bb403a36a1e470915cc1edd4",
+    "09_mixer.svg": "c5fa78f215268256086f641b6b4c5c124567c9bd14b243aa9f530b1b54c8a3f1",
+    "09_mode_state.svg": "d392dd52deef64ef95eb8699bae8c937e5f3eb5175f774c77a56f96ad9e35af6",
+    "09_rate_tuning.svg": "12f6e7692411b5fb1974490b591010508588bd12c8977c7f549deeff570a5efd",
+    "10_height_loop.svg": "648ab4e0fd850d9d727bc240f633cfc9af22b5350b8caadc0b8347202a9c92de",
+    "10_lag_response.svg": "a7d02c1573e266337a4e9d268c8d4b33f4da72e60db7801420be7e2b025b556a",
+    "10_tuning_height_thrust.svg": "29efc4ed557bc1b88c86a78f85ab1310366ab4bef6513536132028c81047de8b",
+    "11_bias_drift.svg": "53ba6806515eaa82c686e293c708cb4cfbca8efb7e5148784979f8a8e864dbf9",
+    "11_tuning_xy.svg": "c37d9aabb781a2d25048c881e338494cdf6f0e31ab005e1e31ada63ccbaaee76",
+    "11_xy_pipeline.svg": "ec7b6e4298e3b9d925d3e5e3dab2437054d08c28b78eae91bfe91033942e3904",
+    "12_step_decisions.svg": "164095cda1981371a9904353347491362f6d7d8e27f9f6fd0362731e2344b9e0",
+    "12_tuning_rollback.svg": "e7bb37df9348fddba1587ddfe47abc4f2cd68bc7b2eee501e9b24aab2ec7967f",
+    "13_windup.svg": "956180b68b5d574f173fbce9f1f093b89d2c4b65d742ea29eeec33c6a9f46872"
+  },
+  "pdf": {
+    "pages": 94,
+    "bytes": 2275309,
+    "chapter_bookmarks": [
+      [
+        1,
+        "Chương 1. Hiểu đúng bài toán trước khi xây drone",
+        3
+      ],
+      [
+        1,
+        "Chương 2. Lực, hệ trục và chuyển động mà code phải biểu diễn",
+        8
+      ],
+      [
+        1,
+        "Chương 3. Phản hồi, PID và giới hạn của lệnh điều khiển",
+        16
+      ],
+      [
+        1,
+        "Chương 4. Hiểu và chọn phần cứng thật",
+        22
+      ],
+      [
+        1,
+        "Chương 5. Lắp ráp, đấu nối và kiểm tra từng bước",
+        30
+      ],
+      [
+        1,
+        "Chương 6. Công cụ, firmware và thời gian",
+        37
+      ],
+      [
+        1,
+        "Chương 7. Cảm biến: phép đo, đơn vị và độ tin cậy",
+        42
+      ],
+      [
+        1,
+        "Chương 8. Ước lượng trạng thái từ mẫu mới",
+        47
+      ],
+      [
+        1,
+        "Chương 9. Điều khiển tư thế, phân bổ motor và chế độ vận hành",
+        53
+      ],
+      [
+        1,
+        "Chương 10. Giữ khoảng hở đáy 80–100 cm",
+        65
+      ],
+      [
+        1,
+        "Chương 11. Giữ vị trí ngang và giới hạn trôi",
+        71
+      ],
+      [
+        1,
+        "Chương 12. Hoàn thiện, đọc log và xác nhận thay đổi",
+        78
+      ],
+      [
+        1,
+        "Chương 13. Tra lỗi từ dữ liệu và tự học tiếp",
+        85
+      ]
+    ],
+    "internal_link_count": 36,
+    "unresolved_internal_destinations": [],
+    "empty_pages": [],
+    "replacement_character_count": 0,
+    "rendered_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94
+    ],
+    "text_outside_page": []
+  },
+  "artifact_sha256": {
+    "DRONE_BUILD_MANUAL.md": "017fc79f70ad24a661b9f659bdf9d5738a228ab3dc5ab014d0cf33026149da15",
+    "DRONE_BUILD_MANUAL.html": "a5b096b6ef994904b0ca82fe479c7cce60596240e372c0a871dc801c1c68fecd",
+    "DRONE_BUILD_MANUAL.pdf": "7468c4164288f68cd0fe2718c0d9e6e7a731def2ce8a0c298e4ac29c7b372108"
+  }
+}

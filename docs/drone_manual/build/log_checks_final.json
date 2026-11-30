@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-02",
+  "command": "python -X utf8 docs/drone_manual/examples/log_selfcheck.py",
+  "exit_code": 0,
+  "result": {
+    "checks": [
+      "known height/XY RMS and p95, gap and synthetic label",
+      "synthetic input rejected for measured-only analysis",
+      "reject measured tag attached to declared synthetic truth",
+      "reject units=mm_ms_deg_pwm",
+      "reject h_ref_m=NaN",
+      "reject ref_independent=0",
+      "reject ref_source=estimator",
+      "reject t_s=0",
+      "reject reversed assessment window",
+      "no negative above-target overshoot when always below target"
+    ],
+    "result": "PASS",
+    "scope": "synthetic host fixtures; no hardware or flight acceptance"
+  }
+}
