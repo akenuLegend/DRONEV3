@@ -1,0 +1,10 @@
+Board Information Report
+Filename     : D:\drovev3\PCBDroneDesign\Imported DroneFC.PrjPcb\DroneFC.PcbDoc
+Date         : 12/1/2026
+Time         : 1:59:12 PM
+Time Elapsed : 00:00:00
+
+General
+    Board Size, 59.9999mmx70.5mm
+    Components on board, 14
+count : 2

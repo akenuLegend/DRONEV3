@@ -1,4 +1,4 @@
-# Bảng tham số, cấu hình `0xA41F1206`
+# Bảng tham số, cấu hình `0xA41F1208`
 
 File này do `tools/gen_params.py` sinh từ phần cấu hình của
 `drone_alt_hold_1m.ino`. Không sửa bằng tay. Sau khi đổi hằng số trong code,
@@ -18,16 +18,16 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 
 | Tên | Giá trị | Đơn vị | Ghi chú trong code |
 |---|---|---|---|
-| `ESC_PIN_M1` | `26` |  |  |
+| `ESC_PIN_M1` | `11` |  |  |
 | `ESC_PIN_M2` | `13` |  |  |
 | `ESC_PIN_M3` | `14` |  |  |
-| `ESC_PIN_M4` | `27` |  |  |
+| `ESC_PIN_M4` | `12` |  |  |
 | `ESC_CH_M1` | `0` |  |  |
 | `ESC_CH_M2` | `1` |  |  |
 | `ESC_CH_M3` | `2` |  |  |
 | `ESC_CH_M4` | `3` |  |  |
 | `ESC_PWM_HZ` | `200` | Hz |  |
-| `ESC_PWM_BITS` | `16` |  |  |
+| `ESC_PWM_BITS` | `14` |  |  |
 | `ESC_MIN_US` | `1000` | us |  |
 | `ESC_MAX_US` | `2000` | us |  |
 
@@ -35,20 +35,23 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 
 | Tên | Giá trị | Đơn vị | Ghi chú trong code |
 |---|---|---|---|
-| `MPU_SDA` | `32` |  |  |
-| `MPU_SCL` | `33` |  |  |
+| `MPU_SDA` | `40` |  |  |
+| `MPU_SCL` | `41` |  |  |
 | `MPU_FREQ` | `400000` |  |  |
 | `MPU_ADDR` | `0x68` |  |  |
+| `IMU_DRDY_ENABLE` | `1` |  |  |
+| `MPU_INT_PIN` | `39` |  |  |
+| `IMU_DRDY_TIMEOUT_MS` | `3` | ms |  |
 
 ## Cảm biến độ cao, UART và task
 
 | Tên | Giá trị | Đơn vị | Ghi chú trong code |
 |---|---|---|---|
-| `AUX_SDA` | `21` |  |  |
-| `AUX_SCL` | `22` |  |  |
+| `AUX_SDA` | `2` |  |  |
+| `AUX_SCL` | `1` |  |  |
 | `AUX_FREQ` | `400000` |  |  |
-| `MTF_RX_PIN` | `19` |  |  |
-| `MTF_TX_PIN` | `23` |  |  |
+| `MTF_RX_PIN` | `21` |  | ESP32 nhan, noi chan TX cua MTF01P |
+| `MTF_TX_PIN` | `47` |  | ESP32 phat, noi chan RX cua MTF01P |
 | `MTF_BAUD` | `115200` |  |  |
 | `MTF_RX_BUFFER` | `1024` |  |  |
 | `BMP_POLL_MS` | `10` | ms |  |
@@ -59,6 +62,7 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `OLED_SDA` | `AUX_SDA` |  |  |
 | `OLED_SCL` | `AUX_SCL` |  |  |
 | `OLED_ADDR` | `0x3C` |  |  |
+| `OLED_ROTATION` | `2` |  | 2 = 180 do, cho mach v4; 0 cho mach v2/v3 |
 | `OLED_TASK_CORE` | `0` |  |  |
 | `OLED_TASK_STACK` | `4096` |  |  |
 | `OLED_TASK_PRIO` | `1` |  |  |
@@ -86,6 +90,7 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `OTA_TASK_CORE` | `0` |  |  |
 | `OTA_TASK_PRIO` | `1` |  |  |
 | `OTA_TASK_STACK` | `6144` |  |  |
+| `DRONE_FIXED_MAC` | `1` |  |  |
 
 ## Telemetry về sender
 
@@ -99,7 +104,7 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `TELEM_MAGIC` | `0xD1` |  |  |
 | `TELEM_VER` | `5` |  |  |
 | `TELEM_SERIAL` | `0` |  |  |
-| `FLIGHT_CONFIG_SIGNATURE` | `0xA41F1206` |  |  |
+| `FLIGHT_CONFIG_SIGNATURE` | `0xA41F1208` |  |  |
 
 ## Nhịp vòng lặp
 
@@ -401,4 +406,4 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `CAL_CONVERGE_DPS` | `0.15` | deg/s | hai lo lien tiep phai khop trong nguong nay |
 | `CAL_ACC_MOVE_G` | `0.02` | g | accel doi hon muc nay -> bo lo |
 
-Tổng cộng 273 tham số.
+Tổng cộng 278 tham số.

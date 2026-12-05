@@ -1,0 +1,853 @@
+{
+  "docs/drone_manual/examples/13_analysis_selfcheck.py": {
+    "mtime": 1790897803.5162983,
+    "seen": 1795932000.679185,
+    "ast_hash": "0e6027175fd236050794f05379a80012",
+    "semantic_hash": "0e6027175fd236050794f05379a80012"
+  },
+  "docs/drone_manual/examples/log_analysis.py": {
+    "mtime": 1790897762.6355886,
+    "seen": 1795932000.679185,
+    "ast_hash": "19b1fb083d2a85e07a3966d7afabcd95",
+    "semantic_hash": "19b1fb083d2a85e07a3966d7afabcd95"
+  },
+  "docs/drone_manual/examples/log_selfcheck.py": {
+    "mtime": 1790897582.4624262,
+    "seen": 1795932000.679185,
+    "ast_hash": "0e762152aca765af01b445be402359c9",
+    "semantic_hash": "0e762152aca765af01b445be402359c9"
+  },
+  "docs/drone_manual/examples/reference_core.py": {
+    "mtime": 1790873970.444728,
+    "seen": 1795932000.679185,
+    "ast_hash": "d6de6e8f89c47cb9738ad7d0b0d203c4",
+    "semantic_hash": "d6de6e8f89c47cb9738ad7d0b0d203c4"
+  },
+  "docs/drone_manual/examples/reference_selfcheck.py": {
+    "mtime": 1790872698.916507,
+    "seen": 1795932000.679185,
+    "ast_hash": "e88699fda6a7b31440d64ffb4fe0241c",
+    "semantic_hash": "e88699fda6a7b31440d64ffb4fe0241c"
+  },
+  "docs/drone_manual/examples/sample_config.json": {
+    "mtime": 1790897636.1700783,
+    "seen": 1795932000.679185,
+    "ast_hash": "1d0939b549a244084757917656c49763",
+    "semantic_hash": "1d0939b549a244084757917656c49763"
+  },
+  "docs/drone_manual/examples/tuning_workbench.py": {
+    "mtime": 1790938353.5698307,
+    "seen": 1795932000.679185,
+    "ast_hash": "8c9ae838a3e564555ff13717873ddfe1",
+    "semantic_hash": "8c9ae838a3e564555ff13717873ddfe1"
+  },
+  "docs/drone_manual/figures/01_05_make_figures.py": {
+    "mtime": 1790873104.1312857,
+    "seen": 1795932000.679185,
+    "ast_hash": "bcdc85e4a4b724a7101c47de838ed3b2",
+    "semantic_hash": "bcdc85e4a4b724a7101c47de838ed3b2"
+  },
+  "docs/drone_manual/figures/06_generate_figures.py": {
+    "mtime": 1790919029.2364283,
+    "seen": 1795932000.679185,
+    "ast_hash": "31ade2d22858c348e28c5c94c86c0afe",
+    "semantic_hash": "31ade2d22858c348e28c5c94c86c0afe"
+  },
+  "docs/drone_manual/figures/09_rate_case.py": {
+    "mtime": 1790937804.1716237,
+    "seen": 1795932000.679185,
+    "ast_hash": "f6bc788a59c1e3fde7dd95c114c91d70",
+    "semantic_hash": "f6bc788a59c1e3fde7dd95c114c91d70"
+  },
+  "docs/drone_manual/figures/09_rate_metrics.json": {
+    "mtime": 1790937804.2593608,
+    "seen": 1795932000.679185,
+    "ast_hash": "aaa99f678766d7ab79bdb3d7f5a4d706",
+    "semantic_hash": "aaa99f678766d7ab79bdb3d7f5a4d706"
+  },
+  "docs/drone_manual/figures/10_13_make_figures.py": {
+    "mtime": 1790899057.7056513,
+    "seen": 1795932000.679185,
+    "ast_hash": "ed7a17a4ffb848c3ff4f2275558f8197",
+    "semantic_hash": "ed7a17a4ffb848c3ff4f2275558f8197"
+  },
+  "docs/drone_manual/figures/12_make_tuning_figures.py": {
+    "mtime": 1790938353.88052,
+    "seen": 1795932000.679185,
+    "ast_hash": "5f6de7a45c7a397880b50b089d9bd14c",
+    "semantic_hash": "5f6de7a45c7a397880b50b089d9bd14c"
+  },
+  "docs/drone_manual/tools/build_book.py": {
+    "mtime": 1790959191.7684095,
+    "seen": 1795932000.679185,
+    "ast_hash": "56202aa2704f3524ef3aa38a00c6c8ca",
+    "semantic_hash": "56202aa2704f3524ef3aa38a00c6c8ca"
+  },
+  "docs/drone_manual/tools/check_tuning_workbench.py": {
+    "mtime": 1790938614.0386107,
+    "seen": 1795932000.679185,
+    "ast_hash": "584c8ea7a787a503a9f8b49383e62fe6",
+    "semantic_hash": "584c8ea7a787a503a9f8b49383e62fe6"
+  },
+  "docs/drone_manual/tools/render_figures.py": {
+    "mtime": 1790872942.587124,
+    "seen": 1795932000.679185,
+    "ast_hash": "2a5d249e6fee7a831512186ef360e0ba",
+    "semantic_hash": "2a5d249e6fee7a831512186ef360e0ba"
+  },
+  "docs/drone_manual/tools/verify_sources.py": {
+    "mtime": 1790869647.7576375,
+    "seen": 1795932000.679185,
+    "ast_hash": "9ffc3cb2d7eca89928d49e2a9a1726c3",
+    "semantic_hash": "9ffc3cb2d7eca89928d49e2a9a1726c3"
+  },
+  "docs/drone_manual/tuning_lab/tools/browser_qa.cjs": {
+    "mtime": 1791006615.6867836,
+    "seen": 1795932000.679185,
+    "ast_hash": "f07ada233016e00a58ce9e87827f3a16",
+    "semantic_hash": "f07ada233016e00a58ce9e87827f3a16"
+  },
+  "docs/drone_manual/tuning_lab/tools/check_experiments.cjs": {
+    "mtime": 1791006943.3808286,
+    "seen": 1795932000.679185,
+    "ast_hash": "7673456ad68e67a4db0d77f37b2ae6cf",
+    "semantic_hash": "7673456ad68e67a4db0d77f37b2ae6cf"
+  },
+  "docs/drone_manual/tuning_lab/tools/check_preservation.py": {
+    "mtime": 1791003190.8539011,
+    "seen": 1795932000.679185,
+    "ast_hash": "dac571dc8b8763c1d7f66a835a0b9718",
+    "semantic_hash": "dac571dc8b8763c1d7f66a835a0b9718"
+  },
+  "docs/drone_manual/tuning_lab/tools/check_sim.cjs": {
+    "mtime": 1791003095.2458298,
+    "seen": 1795932000.679185,
+    "ast_hash": "f0033ac3a56171177b698ee8777f388e",
+    "semantic_hash": "f0033ac3a56171177b698ee8777f388e"
+  },
+  "docs/drone_manual/tuning_lab/tools/check_sim.py": {
+    "mtime": 1791002653.1240797,
+    "seen": 1795932000.679185,
+    "ast_hash": "738aa5499f56370cfcb76bfeedda1b32",
+    "semantic_hash": "738aa5499f56370cfcb76bfeedda1b32"
+  },
+  "docs/drone_manual/working/hardware_sources/extract_fritzing_nets.py": {
+    "mtime": 1790869433.2022529,
+    "seen": 1795932000.679185,
+    "ast_hash": "1edae013f2707d8774c54cf674a5ff3e",
+    "semantic_hash": "1edae013f2707d8774c54cf674a5ff3e"
+  },
+  "drone_alt_hold_1m/drone_alt_hold_1m.ino": {
+    "mtime": 1796493277.2352116,
+    "seen": 1796493600.3667574,
+    "ast_hash": "7f44433bb433c328df8dda4e29a670b7",
+    "semantic_hash": "",
+    "language": "language=.cpp"
+  },
+  "drone_alt_hold_1m/sender_1m/sender_1m.ino": {
+    "mtime": 1795948042.7807677,
+    "seen": 1795993419.3645127,
+    "ast_hash": "ee8768f9be9a74e480b822b5341a0a23",
+    "semantic_hash": "",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/camera.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "29ad54e0ed0ffe7552ec002b7a0bb00e",
+    "semantic_hash": "29ad54e0ed0ffe7552ec002b7a0bb00e",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/cli.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "4547efbf0d949b3e588869cfa7c64389",
+    "semantic_hash": "4547efbf0d949b3e588869cfa7c64389",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/control.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "7f1073909163e8491a097f427dfe29b8",
+    "semantic_hash": "7f1073909163e8491a097f427dfe29b8",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/control_altitude.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "ae2000a56ece62794403e34bd7209f66",
+    "semantic_hash": "ae2000a56ece62794403e34bd7209f66",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/control_auto_flight.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "4a7eef8936ca5aba76e8c3e0fb8a0b13",
+    "semantic_hash": "4a7eef8936ca5aba76e8c3e0fb8a0b13",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/control_modes.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "dc573d20b4b7c93d27bbddd8cb35c6d1",
+    "semantic_hash": "dc573d20b4b7c93d27bbddd8cb35c6d1",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/control_offboard.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "1e5de51e95b1676816103ba1d1b681fe",
+    "semantic_hash": "1e5de51e95b1676816103ba1d1b681fe",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/control_position.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "f9a8da155a97a747249e1634a957be88",
+    "semantic_hash": "f9a8da155a97a747249e1634a957be88",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/control_stabilization.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "563c351f246f9d641410633d3c3c7abc",
+    "semantic_hash": "563c351f246f9d641410633d3c3c7abc",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/estimate.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "f063342d54ffb51fed91836923eee9d1",
+    "semantic_hash": "f063342d54ffb51fed91836923eee9d1",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/firmware.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "0dc9e7e9d130f9d7af04974cbf143de6",
+    "semantic_hash": "0dc9e7e9d130f9d7af04974cbf143de6",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/flow.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "99bfdadc1b6dab70d973a9103593dbbf",
+    "semantic_hash": "99bfdadc1b6dab70d973a9103593dbbf",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/imu.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "1701724e670b19ab2af3578839188e11",
+    "semantic_hash": "1701724e670b19ab2af3578839188e11",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/imu_backend.h": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "7e39c4697c61be33c22f2d763cd0b1d1",
+    "semantic_hash": "7e39c4697c61be33c22f2d763cd0b1d1"
+  },
+  "firmware_lab/firmware/led.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "0ab3f7724d56e3f7648a1008d8673524",
+    "semantic_hash": "0ab3f7724d56e3f7648a1008d8673524",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/log.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "a3b9b1f0698b57d355ac8b6457836c07",
+    "semantic_hash": "a3b9b1f0698b57d355ac8b6457836c07",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/loop_watchdog.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "b2b1f013b0e892f6ba5b967091cd249b",
+    "semantic_hash": "b2b1f013b0e892f6ba5b967091cd249b",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/lpf.h": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "273ea58e4e0c2181f6a8f1088fe61ed7",
+    "semantic_hash": "273ea58e4e0c2181f6a8f1088fe61ed7"
+  },
+  "firmware_lab/firmware/mavlink.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "c8507e69d282904db878843ac36f7ec7",
+    "semantic_hash": "c8507e69d282904db878843ac36f7ec7",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/motors.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "7a1592333312a64790940641f242d51b",
+    "semantic_hash": "7a1592333312a64790940641f242d51b",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/ota.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "9c41c7bf48ed62bb0bc4902e072dafc7",
+    "semantic_hash": "9c41c7bf48ed62bb0bc4902e072dafc7",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/parameters.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "285ffbfdad9eb454307f486b77357de4",
+    "semantic_hash": "285ffbfdad9eb454307f486b77357de4",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/pid.h": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "55f365c860984624d96d61f0e18f3fb3",
+    "semantic_hash": "55f365c860984624d96d61f0e18f3fb3"
+  },
+  "firmware_lab/firmware/power.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "3f3299dc8efa1edf7b41699831e7035a",
+    "semantic_hash": "3f3299dc8efa1edf7b41699831e7035a",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/quaternion.h": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "8461c407315845175633512d129de2bb",
+    "semantic_hash": "8461c407315845175633512d129de2bb"
+  },
+  "firmware_lab/firmware/rc.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "1866d052f4e8c55a15902b51cc472e76",
+    "semantic_hash": "1866d052f4e8c55a15902b51cc472e76",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/safety.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "cd160ce37889cb57f83c845e812952dd",
+    "semantic_hash": "cd160ce37889cb57f83c845e812952dd",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/source_identity.h": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "4f608afe56cf6f937f63b5c2d8ac0f11",
+    "semantic_hash": "4f608afe56cf6f937f63b5c2d8ac0f11"
+  },
+  "firmware_lab/firmware/time.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "e4c5378873f340431d68591f6dafd61b",
+    "semantic_hash": "e4c5378873f340431d68591f6dafd61b",
+    "language": "language=.cpp"
+  },
+  "firmware_lab/firmware/util.h": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "64d20929ca2aeb567391653732b8269d",
+    "semantic_hash": "64d20929ca2aeb567391653732b8269d"
+  },
+  "firmware_lab/firmware/vector.h": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "8f7a1d5085dcc040c0f767adc5e2ea3a",
+    "semantic_hash": "8f7a1d5085dcc040c0f767adc5e2ea3a"
+  },
+  "firmware_lab/firmware/wifi.ino": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.679185,
+    "ast_hash": "8d6848cc6c4f1d68565de700aabc6c6e",
+    "semantic_hash": "8d6848cc6c4f1d68565de700aabc6c6e",
+    "language": "language=.cpp"
+  },
+  "main/cali/cali.ino": {
+    "mtime": 1796494535.7451901,
+    "seen": 1796494670.9938474,
+    "ast_hash": "7ce43926076d99ec1b5cf51bc975c400",
+    "semantic_hash": "",
+    "language": "language=.cpp"
+  },
+  "main/drone_espnow_final/drone_espnow_final.ino": {
+    "mtime": 1786850031.4338849,
+    "seen": 1795932000.679185,
+    "ast_hash": "acad6345b73fb312969ae957ccc61549",
+    "semantic_hash": "acad6345b73fb312969ae957ccc61549",
+    "language": "language=.cpp"
+  },
+  "DRONE_REBUILD_MULTI_AGENT_TASK.md": {
+    "mtime": 1790868874.871967,
+    "seen": 1795932000.679185,
+    "ast_hash": "4f9431b3b9d62bdeb1bfb45282bfec0f",
+    "semantic_hash": "4f9431b3b9d62bdeb1bfb45282bfec0f"
+  },
+  "docs/drone_manual/AUDIT.md": {
+    "mtime": 1790872310.4805644,
+    "seen": 1795932000.679185,
+    "ast_hash": "2ec79ec09a3f0f445aadb4ee24d45b57",
+    "semantic_hash": "2ec79ec09a3f0f445aadb4ee24d45b57"
+  },
+  "docs/drone_manual/DESIGN.md": {
+    "mtime": 1790872310.1417983,
+    "seen": 1795932000.679185,
+    "ast_hash": "02925ffe483c097ae209ac8e818f23c4",
+    "semantic_hash": "02925ffe483c097ae209ac8e818f23c4"
+  },
+  "docs/drone_manual/PROGRESS.md": {
+    "mtime": 1791003385.2361424,
+    "seen": 1795932000.679185,
+    "ast_hash": "9244c422150e9da766cfa8e4d20ef13a",
+    "semantic_hash": "9244c422150e9da766cfa8e4d20ef13a"
+  },
+  "docs/drone_manual/README.md": {
+    "mtime": 1795993401.9335916,
+    "seen": 1795993419.3645127,
+    "ast_hash": "bdcc9acd1803db0fcfbdc3957c7b5680",
+    "semantic_hash": ""
+  },
+  "docs/drone_manual/appendices.md": {
+    "mtime": 1790957199.0295362,
+    "seen": 1795932000.679185,
+    "ast_hash": "f9c7d00923afd228ae42b0b79731f6d9",
+    "semantic_hash": "f9c7d00923afd228ae42b0b79731f6d9"
+  },
+  "docs/drone_manual/chapters/01_understanding_the_task.md": {
+    "mtime": 1790956516.9397812,
+    "seen": 1795932000.679185,
+    "ast_hash": "5f1df9ac860d63a33dd588353e8ff85d",
+    "semantic_hash": "5f1df9ac860d63a33dd588353e8ff85d"
+  },
+  "docs/drone_manual/chapters/02_physics_frames_and_motion.md": {
+    "mtime": 1790956614.5112946,
+    "seen": 1795932000.679185,
+    "ast_hash": "94942763d17d70db736411e3346e5796",
+    "semantic_hash": "94942763d17d70db736411e3346e5796"
+  },
+  "docs/drone_manual/chapters/03_feedback_pid_and_limits.md": {
+    "mtime": 1790956384.209783,
+    "seen": 1795932000.679185,
+    "ast_hash": "ac4b0bdc9f4cee1cb4dd29f1787aac09",
+    "semantic_hash": "ac4b0bdc9f4cee1cb4dd29f1787aac09"
+  },
+  "docs/drone_manual/chapters/04_hardware_and_selection.md": {
+    "mtime": 1790956941.0437212,
+    "seen": 1795932000.679185,
+    "ast_hash": "d03751624fe2340e4133e42d92676ef5",
+    "semantic_hash": "d03751624fe2340e4133e42d92676ef5"
+  },
+  "docs/drone_manual/chapters/05_assembly_wiring_and_bench_checks.md": {
+    "mtime": 1790956913.2767627,
+    "seen": 1795932000.679185,
+    "ast_hash": "a8fc6b756ddd99aeac3a6374e5e98d15",
+    "semantic_hash": "a8fc6b756ddd99aeac3a6374e5e98d15"
+  },
+  "docs/drone_manual/chapters/06_cong_cu_firmware.md": {
+    "mtime": 1790956384.212786,
+    "seen": 1795932000.679185,
+    "ast_hash": "7bfbdd3bafc6fc8a782684765b6629b1",
+    "semantic_hash": "7bfbdd3bafc6fc8a782684765b6629b1"
+  },
+  "docs/drone_manual/chapters/07_cam_bien.md": {
+    "mtime": 1790938930.0188212,
+    "seen": 1795932000.679185,
+    "ast_hash": "3845e3402c8bb263b1b28adb556166f8",
+    "semantic_hash": "3845e3402c8bb263b1b28adb556166f8"
+  },
+  "docs/drone_manual/chapters/08_uoc_luong_trang_thai.md": {
+    "mtime": 1790959068.4198072,
+    "seen": 1795932000.679185,
+    "ast_hash": "dc98c226d24b76a1260348b2f8904645",
+    "semantic_hash": "dc98c226d24b76a1260348b2f8904645"
+  },
+  "docs/drone_manual/chapters/09_dieu_khien_motor_modes.md": {
+    "mtime": 1790956384.25586,
+    "seen": 1795932000.679185,
+    "ast_hash": "4dfdf3848a0dff8c28897736466487a0",
+    "semantic_hash": "4dfdf3848a0dff8c28897736466487a0"
+  },
+  "docs/drone_manual/chapters/10_altitude_hold.md": {
+    "mtime": 1790956641.7203267,
+    "seen": 1795932000.679185,
+    "ast_hash": "4822fce3233bf57a23d3970ebf83577c",
+    "semantic_hash": "4822fce3233bf57a23d3970ebf83577c"
+  },
+  "docs/drone_manual/chapters/11_horizontal_hold_and_anchor.md": {
+    "mtime": 1790957162.9262078,
+    "seen": 1795932000.679185,
+    "ast_hash": "983200dfb8a19339d225c9d25e633062",
+    "semantic_hash": "983200dfb8a19339d225c9d25e633062"
+  },
+  "docs/drone_manual/chapters/12_build_tuning_logging_and_acceptance.md": {
+    "mtime": 1790957163.204109,
+    "seen": 1795932000.679185,
+    "ast_hash": "5e9ec09ceba0e1191e02c1f8c52337db",
+    "semantic_hash": "5e9ec09ceba0e1191e02c1f8c52337db"
+  },
+  "docs/drone_manual/chapters/13_troubleshooting_exercises_and_next_steps.md": {
+    "mtime": 1790957067.326688,
+    "seen": 1795932000.679185,
+    "ast_hash": "5b93f7edf9c8a1d19e0263b68a694772",
+    "semantic_hash": "5b93f7edf9c8a1d19e0263b68a694772"
+  },
+  "docs/drone_manual/examples/README.md": {
+    "mtime": 1790939037.043679,
+    "seen": 1795932000.679185,
+    "ast_hash": "a77e17d6ade254ab345967b23d466a1a",
+    "semantic_hash": "a77e17d6ade254ab345967b23d466a1a"
+  },
+  "docs/drone_manual/examples/measurement_forms.md": {
+    "mtime": 1790896501.8095639,
+    "seen": 1795932000.679185,
+    "ast_hash": "35139d2718c7ee505cedf49a33fe2898",
+    "semantic_hash": "35139d2718c7ee505cedf49a33fe2898"
+  },
+  "docs/drone_manual/front_matter.md": {
+    "mtime": 1790918516.6850493,
+    "seen": 1795932000.679185,
+    "ast_hash": "392a6feb14c1e7a632c683e867a44bdb",
+    "semantic_hash": "392a6feb14c1e7a632c683e867a44bdb"
+  },
+  "docs/drone_manual/tools/requirements.txt": {
+    "mtime": 1790898380.7383857,
+    "seen": 1795932000.679185,
+    "ast_hash": "7fd9aa3dfae9c1a8eca7584944f1dc0a",
+    "semantic_hash": "7fd9aa3dfae9c1a8eca7584944f1dc0a"
+  },
+  "docs/drone_manual/tuning_lab/MODEL.md": {
+    "mtime": 1791007111.370826,
+    "seen": 1795932000.679185,
+    "ast_hash": "2b584712c6949b8eeec59e4c22e6b471",
+    "semantic_hash": "2b584712c6949b8eeec59e4c22e6b471"
+  },
+  "docs/drone_manual/tuning_lab/README.md": {
+    "mtime": 1791003385.5038252,
+    "seen": 1795932000.679185,
+    "ast_hash": "86d26689749be6450bfa41d2ea36cd29",
+    "semantic_hash": "86d26689749be6450bfa41d2ea36cd29"
+  },
+  "docs/drone_manual/tuning_lab/USER_GUIDE.md": {
+    "mtime": 1791007111.8689866,
+    "seen": 1795932000.679185,
+    "ast_hash": "aeba9d0f7c150bf45e8ac6abd750a7d9",
+    "semantic_hash": "aeba9d0f7c150bf45e8ac6abd750a7d9"
+  },
+  "docs/drone_manual/working/AUDIT_CONTROL.md": {
+    "mtime": 1790870159.7749946,
+    "seen": 1795932000.679185,
+    "ast_hash": "f1440f29a890b6540838e75c18d4da43",
+    "semantic_hash": "f1440f29a890b6540838e75c18d4da43"
+  },
+  "docs/drone_manual/working/AUDIT_HARDWARE.md": {
+    "mtime": 1790870543.8295536,
+    "seen": 1795932000.679185,
+    "ast_hash": "ae291b80d43704ab41c47ac842b48553",
+    "semantic_hash": "ae291b80d43704ab41c47ac842b48553"
+  },
+  "docs/drone_manual/working/DESIGN_REVIEW.md": {
+    "mtime": 1790872201.8752658,
+    "seen": 1795932000.6801856,
+    "ast_hash": "78c97bacac1f6ac57cfb825fb392e54d",
+    "semantic_hash": "78c97bacac1f6ac57cfb825fb392e54d"
+  },
+  "docs/drone_manual/working/EDITORIAL_REVIEW.md": {
+    "mtime": 1790915542.7268302,
+    "seen": 1795932000.6801856,
+    "ast_hash": "b82816e55825130d77c909f9f4964a3f",
+    "semantic_hash": "b82816e55825130d77c909f9f4964a3f"
+  },
+  "docs/drone_manual/working/EDITORIAL_V1_1.md": {
+    "mtime": 1790959316.0076313,
+    "seen": 1795932000.6801856,
+    "ast_hash": "a0f8134788618fe17c31f1d8fe3b78ce",
+    "semantic_hash": "a0f8134788618fe17c31f1d8fe3b78ce"
+  },
+  "docs/drone_manual/working/FINAL_TECHNICAL_REVIEW.md": {
+    "mtime": 1790899108.7758162,
+    "seen": 1795932000.6801856,
+    "ast_hash": "f14fe4879437117aa28e9b388681e183",
+    "semantic_hash": "f14fe4879437117aa28e9b388681e183"
+  },
+  "docs/drone_manual/working/PRACTICAL_V1_1.md": {
+    "mtime": 1790938556.7861795,
+    "seen": 1795932000.6801856,
+    "ast_hash": "44a292b3ece8c33510d21da26623bc70",
+    "semantic_hash": "44a292b3ece8c33510d21da26623bc70"
+  },
+  "docs/drone_manual/working/REVIEW_V1_1.md": {
+    "mtime": 1790959252.586212,
+    "seen": 1795932000.6801856,
+    "ast_hash": "9295fda7273a400d1b61f6e65f9ede0b",
+    "semantic_hash": "9295fda7273a400d1b61f6e65f9ede0b"
+  },
+  "docs/drone_manual/working/TECHNICAL_REVIEW_ROOT.md": {
+    "mtime": 1790959620.1825569,
+    "seen": 1795932000.6801856,
+    "ast_hash": "12ef6196360a8144a716c0e31dba9153",
+    "semantic_hash": "12ef6196360a8144a716c0e31dba9153"
+  },
+  "docs/drone_manual/working/TUNING_LAB_REVIEW.md": {
+    "mtime": 1791003036.604228,
+    "seen": 1795932000.6801856,
+    "ast_hash": "cb8e60b16fad71727f66762705a7c33c",
+    "semantic_hash": "cb8e60b16fad71727f66762705a7c33c"
+  },
+  "docs/drone_manual/working/TUNING_LAB_V1_1_REVIEW.md": {
+    "mtime": 1791005888.0013323,
+    "seen": 1795932000.6801856,
+    "ast_hash": "e1265f92bf317250a2005797b084d187",
+    "semantic_hash": "e1265f92bf317250a2005797b084d187"
+  },
+  "docs/drone_manual/working/hardware_sources/fritzing_nets.txt": {
+    "mtime": 1790870260.2933412,
+    "seen": 1795932000.6801856,
+    "ast_hash": "85c0dbcd72b7903dcece0d1ac9a9b39d",
+    "semantic_hash": "85c0dbcd72b7903dcece0d1ac9a9b39d"
+  },
+  "docs/drone_manual/working/hardware_sources/gitcode_odt_text.txt": {
+    "mtime": 1790869308.6862862,
+    "seen": 1795932000.6801856,
+    "ast_hash": "083c885339a2581e8b302b694acd3444",
+    "semantic_hash": "083c885339a2581e8b302b694acd3444"
+  },
+  "drone_alt_hold_1m/README.md": {
+    "mtime": 1796493485.0229857,
+    "seen": 1796493600.367757,
+    "ast_hash": "5f1453d335c92a9ff438331a93007f51",
+    "semantic_hash": ""
+  },
+  "drone_alt_hold_1m/docs/TEST_PLAN.md": {
+    "mtime": 1796493485.0239873,
+    "seen": 1796493600.367757,
+    "ast_hash": "e3524ee69f53a74139cdf8f550dec682",
+    "semantic_hash": ""
+  },
+  "firmware_lab/docs/guide/01-project.en.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "7ae6d235d2f4db26038f8549ef5220be",
+    "semantic_hash": "7ae6d235d2f4db26038f8549ef5220be"
+  },
+  "firmware_lab/docs/guide/03-hardware.en.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "9279fcd8440ee800b1a3e5ef6678b1b6",
+    "semantic_hash": "9279fcd8440ee800b1a3e5ef6678b1b6"
+  },
+  "firmware_lab/docs/guide/04-firmware-flight.en.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "d798b70b5ba056f67c5dca8f7d42172f",
+    "semantic_hash": "d798b70b5ba056f67c5dca8f7d42172f"
+  },
+  "firmware_lab/docs/guide/05-tuning.en.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "c4cfddb26a80201cd0cddf4ab469a11c",
+    "semantic_hash": "c4cfddb26a80201cd0cddf4ab469a11c"
+  },
+  "firmware_lab/docs/guide/06-ros.en.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "2e506ab71433ff732f59de8b5f34a9a5",
+    "semantic_hash": "2e506ab71433ff732f59de8b5f34a9a5"
+  },
+  "firmware_lab/docs/guide/07-rl.en.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "0bcd79af684a9ebc1752362fa7a5a994",
+    "semantic_hash": "0bcd79af684a9ebc1752362fa7a5a994"
+  },
+  "firmware_lab/docs/index.en.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "748e288bd3a593e91896eaed6cddb311",
+    "semantic_hash": "748e288bd3a593e91896eaed6cddb311"
+  },
+  "firmware_lab/docs/project/changelog.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "3fd7089b24d04596fc4a0e6450e3e4c7",
+    "semantic_hash": "3fd7089b24d04596fc4a0e6450e3e4c7"
+  },
+  "firmware_lab/docs/project/contributing.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "a75d0ecfa3392eceeff0158ce391c9e3",
+    "semantic_hash": "a75d0ecfa3392eceeff0158ce391c9e3"
+  },
+  "firmware_lab/docs/project/third-party.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "8caaf2f97a9e5a2d589d779cfe7683d8",
+    "semantic_hash": "8caaf2f97a9e5a2d589d779cfe7683d8"
+  },
+  "firmware_lab/docs/reference/firmware.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "b5dd9c11f02c39367dfbaeabba17f35d",
+    "semantic_hash": "b5dd9c11f02c39367dfbaeabba17f35d"
+  },
+  "firmware_lab/docs/reference/source-build.md": {
+    "mtime": 1795799062.0,
+    "seen": 1795932000.6801856,
+    "ast_hash": "c49ffaf43c805a74e225961a522a0df5",
+    "semantic_hash": "c49ffaf43c805a74e225961a522a0df5"
+  },
+  "main/PIN_MAPPING.md": {
+    "mtime": 1796494667.977704,
+    "seen": 1796494670.9938474,
+    "ast_hash": "867d0e8e93b75585b7d2b329c60e6176",
+    "semantic_hash": ""
+  },
+  "main/esc.txt": {
+    "mtime": 1785056170.1297746,
+    "seen": 1795932000.6801856,
+    "ast_hash": "c21cc9b7c2f0dfb6a6b2750134708274",
+    "semantic_hash": "c21cc9b7c2f0dfb6a6b2750134708274"
+  },
+  "drone_alt_hold_1m/tools/gen_params.py": {
+    "mtime": 1795992839.394778,
+    "seen": 1795993419.3645127,
+    "ast_hash": "c63804425937205844920529edb6579f",
+    "semantic_hash": ""
+  },
+  "drone_alt_hold_1m/docs/ARCHITECTURE.md": {
+    "mtime": 1796493485.0239873,
+    "seen": 1796493600.367757,
+    "ast_hash": "d43c40a16f1927f317070f082872f24d",
+    "semantic_hash": ""
+  },
+  "drone_alt_hold_1m/docs/HISTORY.md": {
+    "mtime": 1796493485.024985,
+    "seen": 1796493600.367757,
+    "ast_hash": "fc22f461f0350a6443f8639b817899eb",
+    "semantic_hash": ""
+  },
+  "drone_alt_hold_1m/docs/PARAMETERS.md": {
+    "mtime": 1796493466.7634833,
+    "seen": 1796493600.367757,
+    "ast_hash": "e432af6dd471c7372ac0ab70eb109258",
+    "semantic_hash": ""
+  },
+  "drone_alt_hold_1m/tools/serial_log.py": {
+    "mtime": 1795946254.9274678,
+    "seen": 1795993419.3645127,
+    "ast_hash": "c6f13b9d1a6f0daed38ef9d0ff8e973e",
+    "semantic_hash": ""
+  },
+  "drone_alt_hold_1m/docs/UPLOAD_AND_LOG.md": {
+    "mtime": 1796493485.0239873,
+    "seen": 1796493600.367757,
+    "ast_hash": "e3a6da5957984efe293fc858f7522726",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/tools/export.py": {
+    "mtime": 1796053960.996975,
+    "seen": 1796053965.9728043,
+    "ast_hash": "efb03b29e05a81260b745741bde3beec",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/tools/layout.py": {
+    "mtime": 1796053919.269251,
+    "seen": 1796053965.9728043,
+    "ast_hash": "35de41d6895ed611bef5763ce4ff9e8e",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/tools/make_all.py": {
+    "mtime": 1796053925.7271354,
+    "seen": 1796053965.9728043,
+    "ast_hash": "d49c446ff700ebbeebb89d194fd4ed6e",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/tools/pcbgen.py": {
+    "mtime": 1796053889.5634792,
+    "seen": 1796053965.9728043,
+    "ast_hash": "7e2daf4402a6e0eccd323486b95b59db",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/README.md": {
+    "mtime": 1796053961.0686188,
+    "seen": 1796053965.973804,
+    "ast_hash": "fdae83736534943c0f6680b03cb1b2ae",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795998408.9278772,
+    "seen": 1796003677.9259024,
+    "ast_hash": "70360ccd16e469856e9fc01b2dfe7715",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v3/tools/export.py": {
+    "mtime": 1796471562.6474187,
+    "seen": 1796471798.1559381,
+    "ast_hash": "cd0b5eefbed1919b5d4586091b928e2d",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v3/tools/layout.py": {
+    "mtime": 1796471611.7316625,
+    "seen": 1796471798.1559381,
+    "ast_hash": "fc6241bee0477630921b5bdd4cded669",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v3/tools/make_all.py": {
+    "mtime": 1796471581.4113207,
+    "seen": 1796471798.1559381,
+    "ast_hash": "7594490e41babd67afebe6680c68663a",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v3/tools/pcbgen.py": {
+    "mtime": 1796471378.0228553,
+    "seen": 1796471798.1559381,
+    "ast_hash": "32d62a81e0db6da1eb47205e5b0296d5",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/Imported DroneFC.PrjPcb/DroneFC.txt": {
+    "mtime": 1796108352.68177,
+    "seen": 1796471798.1559381,
+    "ast_hash": "cbbddffb4d0f48316dafae0ddfa6715a",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v3/README.md": {
+    "mtime": 1796493594.959094,
+    "seen": 1796493600.3667574,
+    "ast_hash": "187eba7df90f4a57a1c3e4bbb35c4a78",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v4/tools/export.py": {
+    "mtime": 1796493246.680777,
+    "seen": 1796493600.3667574,
+    "ast_hash": "29ea3775b1eabd069d3047977601269d",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v4/tools/layout.py": {
+    "mtime": 1796493182.4388125,
+    "seen": 1796493600.3667574,
+    "ast_hash": "90204d9ddd4991e548ba751d2b0300c7",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v4/tools/make_all.py": {
+    "mtime": 1796494258.5110583,
+    "seen": 1796494293.7929668,
+    "ast_hash": "1019e5dc415ad8f5b85478af5e43a44f",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v4/tools/pcbgen.py": {
+    "mtime": 1796494244.5724928,
+    "seen": 1796494293.7929668,
+    "ast_hash": "c699b5df6865746730dbf9f5fb35a5bc",
+    "semantic_hash": ""
+  },
+  "PCBDroneDesign/v4/README.md": {
+    "mtime": 1796494667.977704,
+    "seen": 1796494670.9938474,
+    "ast_hash": "10e3934387e8fe999593c404609562b5",
+    "semantic_hash": ""
+  }
+}

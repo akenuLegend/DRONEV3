@@ -1,0 +1,27 @@
+Importer Log Report
+Project : DroneFC.PrjPcb
+
+Section : Analyze Document - D:\drovev3\PCBDroneDesign\eagle\DroneFC.brd
+    Analyzing data of D:\drovev3\PCBDroneDesign\eagle\DroneFC.brd
+    Load settings
+    Load layers 51
+    Load board
+    Load Library "DroneFC"
+    Load Packages 14
+EndSection
+
+Section : Analyze Document - D:\drovev3\PCBDroneDesign\eagle\DroneFC.sch
+    Analyzing data of D:\drovev3\PCBDroneDesign\eagle\DroneFC.sch
+    Load settings
+    Load layers 51
+    Load schematic
+    Load Libraries 1
+    Load Library "DroneFC"
+    Load Packages 14
+    Load Symbols 14
+    Load DeviceSets 14
+    Load Attributes 0
+    Load Classes 1
+    Load Parts 14
+    Load Sheets 1
+EndSection

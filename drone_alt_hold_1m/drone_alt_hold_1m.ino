@@ -1,13 +1,17 @@
 /*
- * DRONE_ALT_HOLD_1M - ESP32 + MPU6050 + BMP388 + MTF01P + 4x ESC
+ * DRONE_ALT_HOLD_1M - ESP32-S3-DevKitC-1 (44 chan) + MPU6050 + BMP388 + MTF01P + 4x ESC
  *
  * Nen tang: testZone/drone_pilot/drone_pilot.ino
  * Nang cap: cat canh co kiem soat va giu cao do ALT_TARGET_M.
+ * Tu 0xA41F1207 firmware chi build cho ESP32-S3 (FQBN esp32:esp32:esp32s3).
+ * Ban ESP32 classic cuoi cung: backup/drone_alt_hold_1m_cfgA41F1206_esp32classic.ino.orig
  *
- * CHAN   M1(FL,CW)=26  M2(FR,CCW)=13  M3(BR,CW)=14  M4(BL,CCW)=27
+ * CHAN   M1(FL,CW)=11  M2(FR,CCW)=13  M3(BR,CW)=14  M4(BL,CCW)=12
  *        (chieu quay/canh quat da xac nhan dung voi drone that)
- *        MPU6050 SDA=32 SCL=33 | BMP388 SDA=21 SCL=22
- *        MTF01P TX->GPIO19, RX->GPIO23 (UART1, Micolink 115200)
+ *        MPU6050 SDA=40 SCL=41 INT=39 | BMP388 + OLED SDA=2 SCL=1
+ *        MTF01P TX->GPIO21, RX<-GPIO47 (UART1, Micolink 115200)
+ *        Tu 0xA41F1208 chan cam bien doi theo mach in 1 lop PCBDroneDesign/v4.
+ *        OLED cam xoay 180 do tren mach v4, firmware quay hinh bang setRotation(2).
  *
  * AN TOAN
  *   - ESC phai da hieu chuan bang sketch rieng (main/cali).
@@ -30,6 +34,7 @@
 #include <ArduinoOTA.h>
 #include "driver/ledc.h"
 #include "soc/ledc_struct.h"
+#include "hal/ledc_ll.h"
 #if ENABLE_OLED
   #include <Adafruit_GFX.h>
   #include <Adafruit_SSD1306.h>
@@ -40,23 +45,34 @@
 // ============================================================================
 
 // -- Chan ESC (X-frame) --
-static const int ESC_PIN_M1 = 26, ESC_PIN_M2 = 13, ESC_PIN_M3 = 14, ESC_PIN_M4 = 27;
+// Bon chan ESC nam lien nhau o hang J1 chan 17..20 cua DevKitC-1 (GPIO11..14).
+static const int ESC_PIN_M1 = 11, ESC_PIN_M2 = 13, ESC_PIN_M3 = 14, ESC_PIN_M4 = 12;
 static const int ESC_CH_M1 = 0, ESC_CH_M2 = 1, ESC_CH_M3 = 2, ESC_CH_M4 = 3;
-static const int ESC_PWM_HZ = 200, ESC_PWM_BITS = 16;
+// LEDC cua ESP32-S3 toi da 14 bit (classic 20 bit). O 200 Hz moi buoc la 0.31 us,
+// khoang 3277 buoc trong dai 1000..2000 us. Chi tang ESC_PWM_HZ (vd. 400) sau khi
+// da thu ESC o tan so do; static_assert ben duoi chan chu ky ngan hon xung max.
+static const int ESC_PWM_HZ = 200, ESC_PWM_BITS = 14;
 static const int ESC_MIN_US = 1000, ESC_MAX_US = 2000;
 
 // -- I2C --
-#define MPU_SDA   32
-#define MPU_SCL   33
+#define MPU_SDA   40
+#define MPU_SCL   41
 #define MPU_FREQ  400000UL
 #define MPU_ADDR  0x68
+// Chan INT cua GY-521. MPU6050 phat xung 50 us moi khi co mau moi (1 kHz). Vong
+// lap doc IMU ngay sau xung thay vi tu dem gio, nen khong doc trung hoac bo sot
+// mau khi dong ho MPU va ESP32 lech nhau. Khong thay xung trong
+// IMU_DRDY_TIMEOUT_MS thi tu quay ve nhip theo micros() nhu ban cu.
+#define IMU_DRDY_ENABLE 1
+#define MPU_INT_PIN     39
+static const uint32_t IMU_DRDY_TIMEOUT_MS = 3;
 
 // -- Cam bien cao do --
-#define AUX_SDA 21
-#define AUX_SCL 22
+#define AUX_SDA 2
+#define AUX_SCL 1
 #define AUX_FREQ 400000UL
-#define MTF_RX_PIN 19
-#define MTF_TX_PIN 23
+#define MTF_RX_PIN 21   // ESP32 nhan, noi chan TX cua MTF01P
+#define MTF_TX_PIN 47   // ESP32 phat, noi chan RX cua MTF01P
 #define MTF_BAUD 115200UL
 // Bo dem RX cua UART1. Mac dinh cua core la 256 byte, log 2026-11-29 do backlog
 // toi 216 byte. 1024 byte chua duoc khoang 37 frame (370 ms) khi task bi tre.
@@ -73,6 +89,7 @@ static const uint32_t BMP_POLL_MS = 10;
   #define OLED_SDA AUX_SDA
   #define OLED_SCL AUX_SCL
   #define OLED_ADDR 0x3C
+  #define OLED_ROTATION 2   // 2 = 180 do, cho mach v4; 0 cho mach v2/v3
   #define OLED_TASK_CORE 0
   #define OLED_TASK_STACK 4096
   #define OLED_TASK_PRIO 1
@@ -105,6 +122,12 @@ static const uint32_t OTA_WINDOW_MS = 300000UL;  // khong nap trong 5 phut thi k
 #define OTA_TASK_STACK 6144
 
 static uint8_t peerMac[6] = {0xA0, 0xB7, 0x65, 0xF6, 0x43, 0x10};
+// Sender chi nhan goi tu MAC drone ghi san trong sender_1m.ino. Board S3 moi co
+// MAC khac; DRONE_FIXED_MAC 1 dat MAC STA cua drone bang MAC board ESP32 cu nen
+// khong phai nap lai sender. Dat 0 de dung MAC goc cua chip, khi do sua peerMac
+// trong sender_1m.ino theo dong "[ESPNOW] MAC board nay" luc khoi dong.
+#define DRONE_FIXED_MAC 1
+static const uint8_t DRONE_STA_MAC[6] = {0x3C, 0x8A, 0x1F, 0xA7, 0x8D, 0x40};
 // Doi CA HAI khoa trong drone va sender truoc khi dung that.
 static const uint8_t espnowPmk[ESP_NOW_KEY_LEN] = {
   0x44,0x52,0x4F,0x4E,0x45,0x2D,0x31,0x4D,0x2D,0x50,0x4D,0x4B,0x30,0x30,0x31,0x21
@@ -137,7 +160,11 @@ static const uint8_t espnowLmk[ESP_NOW_KEY_LEN] = {
 // 0xA41F1206: driver BMP388 che do NORMAL thay thu vien Adafruit, bo dem RX MTF
 // 1024 byte, watchdog vong dieu khien, hoc lai zero flow khi DISARMED dung yen
 // (A11), chan doan timing lay max theo cua so 1 s, bo code chet (THRUST_EXPO).
-static const uint32_t FLIGHT_CONFIG_SIGNATURE = 0xA41F1206UL;
+// 0xA41F1207: chuyen sang ESP32-S3-DevKitC-1: chan moi, LEDC 14 bit, doc IMU theo
+// xung INT cua MPU6050, giu MAC drone cu (DRONE_FIXED_MAC).
+// 0xA41F1208: doi chan cam bien cho mach in 1 lop v4 (MPU6050 SCL 41, SDA 40,
+// INT 39; I2C AUX SCL 1, SDA 2; MTF01P RX 21, TX 47), OLED quay 180 do.
+static const uint32_t FLIGHT_CONFIG_SIGNATURE = 0xA41F1208UL;
 
 // -- Nhip --
 static const uint32_t CONTROL_HZ     = 250;
@@ -751,6 +778,12 @@ static uint32_t controlDtUs = 0, controlDtMaxUs = 0, controlOverrunCount = 0;
 static uint32_t controlDtWindowMaxUs = 0;
 static bool     imuStill = false;   // ca ba truc quay cham va accel tin cay
 
+// -- Dong bo doc IMU theo xung INT (data ready) cua MPU6050 --
+static TaskHandle_t      loopTaskH = NULL;
+static volatile uint32_t imuDrdyIsrCount = 0;
+static bool              imuDrdyActive = false;  // true: doc IMU theo xung INT
+static uint32_t          imuDrdySkipped = 0;     // so mau bi bo vi vong lap tre
+
 // -- Watchdog vong dieu khien --
 static esp_timer_handle_t controlWdtTimer = NULL;
 static volatile uint32_t  controlWdtLastMs = 0;
@@ -1118,6 +1151,8 @@ static void madgwick_gravity(const Madgwick *m, float *gx, float *gy, float *gz)
 #define MPU_REG_GYRO_CONFIG  0x1B
 #define MPU_REG_ACCEL_CONFIG 0x1C
 #define MPU_REG_ACCEL_XOUT   0x3B
+#define MPU_REG_INT_PIN_CFG  0x37
+#define MPU_REG_INT_ENABLE   0x38
 #define MPU_REG_PWR_MGMT_1   0x6B
 #define MPU_REG_WHO_AM_I     0x75
 
@@ -1218,6 +1253,50 @@ static bool mpuInit() {
   }
   return true;
 }
+
+// Chan INT: muc cao khi tich cuc, push-pull, xung 50 us (khong latch), chi bat
+// ngat DATA_RDY. Moi lan MPU co mau moi (1 kHz) chan INT len cao 50 us.
+static bool mpuEnableDrdy() {
+  if (!mpuWrite(MPU_REG_INT_PIN_CFG, 0x00)) return false;
+  if (!mpuWrite(MPU_REG_INT_ENABLE, 0x01)) return false;
+  uint8_t pinCfg = 0xFF, en = 0;
+  return mpuRead(MPU_REG_INT_PIN_CFG, &pinCfg) && mpuRead(MPU_REG_INT_ENABLE, &en) &&
+         pinCfg == 0x00 && en == 0x01;
+}
+
+#if IMU_DRDY_ENABLE
+static void IRAM_ATTR mpuDrdyIsr() {
+  imuDrdyIsrCount = imuDrdyIsrCount + 1;
+  BaseType_t woken = pdFALSE;
+  if (loopTaskH) vTaskNotifyGiveFromISR(loopTaskH, &woken);
+  if (woken) portYIELD_FROM_ISR();
+}
+
+// Goi o cuoi setup() (task loop). Bat ngat roi dem xung trong 50 ms: MPU 1 kHz
+// phai cho khoang 50 xung. It hon 40 thi coi nhu chan INT khong noi.
+static bool imuDrdyBegin() {
+  loopTaskH = xTaskGetCurrentTaskHandle();
+  if (!mpuEnableDrdy()) {
+    Serial.println("[IMU] CANH BAO: khong ghi duoc thanh ghi INT cua MPU6050.");
+    return false;
+  }
+  pinMode(MPU_INT_PIN, INPUT_PULLDOWN);
+  attachInterrupt(digitalPinToInterrupt(MPU_INT_PIN), mpuDrdyIsr, RISING);
+  const uint32_t c0 = imuDrdyIsrCount;
+  delay(50);
+  const uint32_t pulses = imuDrdyIsrCount - c0;
+  if (pulses < 40) {
+    detachInterrupt(digitalPinToInterrupt(MPU_INT_PIN));
+    Serial.printf("[IMU] CANH BAO: chi thay %lu xung INT tren GPIO%d trong 50 ms; "
+                  "doc IMU theo micros().\n", (unsigned long)pulses, MPU_INT_PIN);
+    return false;
+  }
+  ulTaskNotifyTake(pdTRUE, 0);   // bo cac xung da dem trong luc cho
+  Serial.printf("[IMU] Doc theo xung INT GPIO%d: %lu xung/50 ms.\n", MPU_INT_PIN,
+                (unsigned long)pulses);
+  return true;
+}
+#endif
 
 // ============================================================================
 // 9. HIEU CHUAN - lay trung binh theo LO va cho hai lo lien tiep HOI TU
@@ -2313,19 +2392,23 @@ static bool beginBmp388() {
 
 // ============================================================================
 // 11. DRIVER ESC (LEDC) + TUYEN TINH HOA LUC DAY
-// Khong dung ledcWrite(): ledc_update_duty() cho toi bien chu ky PWM ke tiep.
-// Thay bang: bat sig_out_en luc khoi tao, sau do chi ghi para_up.
+// ESP32-S3 chi co LEDC low-speed. ledc_set_duty() ghi duty moi vao thanh ghi;
+// duty_start + low_speed_update chot gia tri do o dau chu ky PWM ke tiep, nen
+// khong co xung bi cat ngang. Day la phan ghi thanh ghi cua ledc_update_duty(),
+// bo spinlock vi chi task loop goi escWriteAll().
 // ============================================================================
 
-#if defined(CONFIG_IDF_TARGET_ESP32S2) || defined(CONFIG_IDF_TARGET_ESP32S3) || \
-    defined(CONFIG_IDF_TARGET_ESP32C3) || defined(CONFIG_IDF_TARGET_ESP32C6) || \
-    defined(CONFIG_IDF_TARGET_ESP32H2)
-  #error "Khoi 10 chi dung tren ESP32 classic."
+#if !defined(CONFIG_IDF_TARGET_ESP32S3)
+  #error "Firmware nay cho ESP32-S3-DevKitC-1 (FQBN esp32:esp32:esp32s3). Ban ESP32 classic nam trong backup/."
 #endif
+
+static_assert(ESC_PWM_BITS <= SOC_LEDC_TIMER_BIT_WIDTH,
+              "ESC_PWM_BITS vuot do phan giai LEDC cua chip");
+static_assert(1000000 / ESC_PWM_HZ >= ESC_MAX_US + 500,
+              "ESC_PWM_HZ qua cao: chu ky PWM phai dai hon ESC_MAX_US it nhat 500 us");
 
 #define ESC_LEDC_MODE   LEDC_LOW_SPEED_MODE
 #define ESC_LEDC_TIMER  LEDC_TIMER_0
-#define ESC_PARA_UP_BIT (1UL << 4)
 
 static inline uint32_t escUsToDuty(int us) {
   return (uint32_t)(((uint64_t)us * (1ULL << ESC_PWM_BITS) * ESC_PWM_HZ) / 1000000ULL);
@@ -2338,7 +2421,8 @@ static void escInitTimer() {
   tcfg.timer_num       = ESC_LEDC_TIMER;
   tcfg.freq_hz         = ESC_PWM_HZ;
   tcfg.clk_cfg         = LEDC_AUTO_CLK;
-  ledc_timer_config(&tcfg);
+  if (ledc_timer_config(&tcfg) != ESP_OK)
+    Serial.printf("[ESC] LOI: LEDC khong chay duoc %d Hz / %d bit.\n", ESC_PWM_HZ, ESC_PWM_BITS);
 }
 
 // Chan phai co xung 1000us truoc khi ESC duoc cap dien, neu khong ESC tu choi arm.
@@ -2357,7 +2441,8 @@ static void escAttach(int pin, int ch) {
 
 static inline void escWriteOne(int ch, int us) {
   ledc_set_duty(ESC_LEDC_MODE, (ledc_channel_t)ch, escUsToDuty(us));
-  LEDC.channel_group[ESC_LEDC_MODE].channel[ch].conf0.val |= ESC_PARA_UP_BIT;
+  ledc_ll_set_duty_start(&LEDC, ESC_LEDC_MODE, (ledc_channel_t)ch);
+  ledc_ll_ls_channel_update(&LEDC, ESC_LEDC_MODE, (ledc_channel_t)ch);
 }
 
 // Diem DUY NHAT trong file ghi xung xuong ESC.
@@ -2885,6 +2970,10 @@ void espnowTask(void *arg) {
 static bool espnowInit() {
   WiFi.mode(WIFI_STA);
   WiFi.disconnect();
+#if DRONE_FIXED_MAC
+  if (esp_wifi_set_mac(WIFI_IF_STA, DRONE_STA_MAC) != ESP_OK)
+    Serial.println("[ESPNOW] CANH BAO: khong dat duoc MAC co dinh; sua peerMac trong sender.");
+#endif
   esp_wifi_set_channel(WIFI_CHANNEL, WIFI_SECOND_CHAN_NONE);
 
   Serial.printf("[ESPNOW] MAC board nay: %s\n", WiFi.macAddress().c_str());
@@ -3501,6 +3590,8 @@ static void printTelemetry() {
   Serial.printf(" | H:%d %s/%u", HOVER_THROTTLE, linkUp ? "LINK" : "MAT-KN", espnowRx);
   if (fsLanding)    Serial.print(" [FAILSAFE-LAND]");
   if (loopOverrun)  Serial.print(" [overrun]");
+  if (IMU_DRDY_ENABLE && !imuDrdyActive) Serial.print(" [IMU-TIMER]");
+  if (imuDrdySkipped) Serial.printf(" [skip %lu]", (unsigned long)imuDrdySkipped);
   if (!airborne()) Serial.printf(" [%s]", modeReason);
   Serial.println();
 }
@@ -3516,7 +3607,7 @@ void setup() {
   Serial.setTxBufferSize(SERIAL_TX_BUFFER);
   Serial.begin(115200);
   delay(200);
-  Serial.println("\n=== DRONE_ALT_HOLD_1M (ESP32) ===");
+  Serial.println("\n=== DRONE_ALT_HOLD_1M (ESP32-S3) ===");
   Serial.printf("[BUILD] %s %s cfg=0x%08lX telem=v%u/%uB\n",
                 __DATE__, __TIME__, (unsigned long)FLIGHT_CONFIG_SIGNATURE,
                 (unsigned)TELEM_VER, (unsigned)sizeof(TelemPacket));
@@ -3555,6 +3646,8 @@ void setup() {
 #if ENABLE_OLED
   oledOK = auxI2cMutex && display.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR);
   if (oledOK) {
+    // Mach v4 cam OLED xoay 180 do (hang chan o mep duoi).
+    display.setRotation(OLED_ROTATION);
     display.clearDisplay();
     display.setTextColor(SSD1306_WHITE);
     display.setTextSize(1);
@@ -3686,6 +3779,10 @@ void setup() {
   Serial.printf("[WDT] Watchdog vong dieu khien %s, nguong %lums khi motor duoc phep quay.\n",
                 controlWdtReady ? "OK" : "LOI (se chan ARM)",
                 (unsigned long)CONTROL_WDT_TIMEOUT_MS);
+
+#if IMU_DRDY_ENABLE
+  imuDrdyActive = imuDrdyBegin();
+#endif
 
   uint32_t t0 = micros();
   lastCtrlUs = lastRateUs = lastTelemUs = lastSerialUs = t0;
@@ -4542,16 +4639,39 @@ void loop() {
     delay(20);
     return;
   }
-  uint32_t nowUs = micros();
-  if ((int32_t)(nowUs - nextSampleUs) < 0) return;
+  uint32_t nowUs;
+#if IMU_DRDY_ENABLE
+  if (imuDrdyActive) {
+    // Ngu toi khi ISR bao co mau moi. Gia tri tra ve la so xung tu lan truoc:
+    // lon hon 1 nghia la vong lap tre va da bo qua mau.
+    const uint32_t pulses = ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(IMU_DRDY_TIMEOUT_MS));
+    nowUs = micros();
+    if (pulses == 0) {
+      imuDrdyActive = false;
+      detachInterrupt(digitalPinToInterrupt(MPU_INT_PIN));
+      nextSampleUs = nowUs + SAMPLE_US;
+      Serial.println("[IMU] CANH BAO: mat xung INT, chuyen sang doc theo micros().");
+    } else if (pulses > 1) {
+      loopOverrun = true;
+      controlOverrunCount++;
+      imuDrdySkipped += pulses - 1;
+    } else {
+      loopOverrun = false;
+    }
+  } else
+#endif
+  {
+    nowUs = micros();
+    if ((int32_t)(nowUs - nextSampleUs) < 0) return;
 
-  if ((int32_t)(nowUs - nextSampleUs) > (int32_t)SAMPLE_US) {
-    nextSampleUs = nowUs + SAMPLE_US;      // tre qua 1 chu ky -> bo nhip lo
-    loopOverrun  = true;
-    controlOverrunCount++;
-  } else {
-    nextSampleUs += SAMPLE_US;
-    loopOverrun   = false;
+    if ((int32_t)(nowUs - nextSampleUs) > (int32_t)SAMPLE_US) {
+      nextSampleUs = nowUs + SAMPLE_US;      // tre qua 1 chu ky -> bo nhip lo
+      loopOverrun  = true;
+      controlOverrunCount++;
+    } else {
+      nextSampleUs += SAMPLE_US;
+      loopOverrun   = false;
+    }
   }
 
   ImuSample s;

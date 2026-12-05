@@ -1,6 +1,6 @@
 # Quy trình thử nghiệm
 
-Quy trình này áp dụng cho cấu hình `0xA41F1206`. Biên dịch thành công không có
+Quy trình này áp dụng cho cấu hình `0xA41F1208` trên ESP32-S3-DevKitC-1. Biên dịch thành công không có
 nghĩa drone đã an toàn. Mỗi stage chỉ được bắt đầu khi mọi stage trước đã đạt
 trên cùng phần cứng và cùng cấu hình. Không bay tự do trước khi qua Stage I.
 
@@ -41,7 +41,7 @@ Không thử lại với ga cao hơn hay giới hạn rộng hơn. Lưu log, r�
 | Mục | Nội dung |
 |---|---|
 | Mã lần chạy | Ngày giờ và số thứ tự |
-| Firmware | Dòng `[BUILD]` lúc khởi động, phải có `cfg=0xA41F1206` |
+| Firmware | Dòng `[BUILD]` lúc khởi động, phải có `cfg=0xA41F1208` |
 | Telemetry | v5, 248 byte, drone và sender nạp cùng đợt |
 | Phần cứng | Khung, motor, ESC, cánh, cảm biến, offset MTF |
 | Năng lượng | Mã pin, điện áp đầu và cuối |
@@ -60,7 +60,7 @@ Chạy sau mỗi lần sửa code, trước khi cắm pin bay.
 1. Kiểm tra diff chỉ chứa thay đổi dự định. Ghi giá trị cũ, giá trị mới và lý do.
 2. Đổi `FLIGHT_CONFIG_SIGNATURE`.
 3. Chạy `python tools/gen_params.py` rồi `python tools/gen_params.py --check`.
-4. Build cả hai sketch với `--clean --warnings all`, FQBN `esp32:esp32:esp32`, không có cảnh báo mới.
+4. Build cả hai sketch với `--clean --warnings all`, không có cảnh báo mới. Drone dùng FQBN `esp32:esp32:esp32s3`, sender dùng `esp32:esp32:esp32`.
 5. Nếu đổi `TelemPacket`, sửa `sender_1m.ino` cùng lúc và giữ static assert 248 byte.
 
 ## 5. Stage B: bàn thử không cánh
@@ -70,12 +70,14 @@ Chạy sau mỗi lần sửa code, trước khi cắm pin bay.
 1. Tháo hết cánh quạt.
 2. Bật sender và bắt đầu ghi log. Bật drone trên mặt phẳng ngang.
 3. Kiểm tra ESC nhận 1000 us ngay khi khởi động.
-4. Kiểm tra các dòng `[MPU] WHO=...` (đúng cấu hình đọc lại), `[CAL] Xong`, `[BMP388] OK ... NORMAL 50Hz`, `[WDT] Watchdog vong dieu khien OK`, `[ALT] CAL OK`, `[FLOW] zero ...`, `[POS] Moc calib da khoa`.
+4. Kiểm tra các dòng `[MPU] WHO=...` (đúng cấu hình đọc lại), `[IMU] Doc theo xung INT GPIO39: ... xung/50 ms` (khoảng 50), `[ESPNOW] MAC board nay: 3C:8A:1F:A7:8D:40`, `[CAL] Xong`, `[BMP388] OK ... NORMAL 50Hz`, `[WDT] Watchdog vong dieu khien OK`, `[ALT] CAL OK`, `[FLOW] zero ...`, `[POS] Moc calib da khoa`.
 5. Trên sender, `BMP` phải gần 50 Hz và `read` dưới 1000 us. `backlog` của MTF phải nhỏ hơn 100 byte khi đứng yên.
 6. Để drone nằm yên 10 s rồi ARM. Dòng `[FLOW] Zero luc ARM` phải gần giá trị `[FLOW] zero` lúc boot nếu không ai chạm vào drone. Sau đó `vFR` trên sender phải gần 0 khi drone nằm yên.
 
 Đạt khi: không motor nào vượt idle trước ARM, độ cao và góc gần 0 khi đứng yên,
-link hợp lệ.
+link hợp lệ, tần số vòng điều khiển trên Serial gần `CONTROL_HZ`, và dòng Serial
+không có `[IMU-TIMER]` hay `[skip ...]`. `[IMU-TIMER]` nghĩa là firmware không
+thấy xung INT và đang đếm giờ bằng `micros()`: kiểm tra dây INT của GY-521.
 
 ### B2. Dấu tư thế, độ cao và flow
 

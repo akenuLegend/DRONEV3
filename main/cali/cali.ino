@@ -3,16 +3,14 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
-// Định nghĩa các chân kết nối tín hiệu từ ESP32 đến 4 ESC
-// const int escPin1 = 26;
-// const int escPin2 = 13;
-// const int escPin3 = 14;
-// const int escPin4 = 27;
-
-const int escPin1 = 13;
-const int escPin2 = 26;
-const int escPin3 = 27;
-const int escPin4 = 14;
+// Chân tín hiệu ESC trên ESP32-S3-DevKitC-1, cùng chân với firmware bay
+// drone_alt_hold_1m từ cấu hình 0xA41F1207 (không đổi ở 0xA41F1208). escPin1..4 trùng thứ tự M1..M4:
+// M1 trước trái, M2 trước phải, M3 sau phải, M4 sau trái.
+// Bản cho ESP32 classic cũ dùng 13, 26, 27, 14; xem lịch sử git nếu cần.
+const int escPin1 = 11;   // M1
+const int escPin2 = 13;   // M2
+const int escPin3 = 14;   // M3
+const int escPin4 = 12;   // M4
 
 Servo esc1, esc2, esc3, esc4;
 
@@ -20,8 +18,10 @@ Servo esc1, esc2, esc3, esc4;
 #define SCREEN_WIDTH   128
 #define SCREEN_HEIGHT  64
 #define OLED_RESET     -1
-#define OLED_SDA       21
-#define OLED_SCL       22
+// Chân OLED theo mạch một lớp v4 (firmware 0xA41F1208). Mạch v2/v3: SDA 21, SCL 47, xoay 0.
+#define OLED_SDA       2
+#define OLED_SCL       1
+#define OLED_ROTATION  2   // v4 cắm OLED xoay 180 độ
 #define OLED_ADDR      0x3C
 #define OLED_FREQ      400000UL
 
@@ -124,6 +124,7 @@ void setup() {
     oledOK = false;
   } else {
     oledOK = true;
+    display.setRotation(OLED_ROTATION);
     display.setTextColor(SSD1306_WHITE);
   }
 

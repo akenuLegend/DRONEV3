@@ -14,7 +14,7 @@ WiFi nào.
 
 | Thứ cần có | Ghi chú |
 |---|---|
-| Arduino IDE 2 hoặc `arduino-cli` | Core `esp32:esp32` 3.3.11, board `ESP32 Dev Module` (FQBN `esp32:esp32:esp32`) |
+| Arduino IDE 2 hoặc `arduino-cli` | Core `esp32:esp32` 3.3.11. Drone: board `ESP32S3 Dev Module` (FQBN `esp32:esp32:esp32s3`), giữ tùy chọn mặc định. Sender: board `ESP32 Dev Module` (FQBN `esp32:esp32:esp32`) |
 | Thư viện | Adafruit GFX, Adafruit SSD1306 (kèm Adafruit BusIO). Từ `0xA41F1206` không cần Adafruit BMP3XX. `ArduinoOTA` có sẵn trong core ESP32 |
 | Partition Scheme | Để mặc định "Default 4MB with spiffs". Sơ đồ này có hai vùng app 1,25 MB cho OTA. Không chọn "Huge APP", vì sơ đồ đó không còn vùng thứ hai |
 | Python 3 và pyserial | Cho script ghi log. Cài một lần: `python -m pip install pyserial` |
@@ -59,24 +59,26 @@ Gõ `?` trong Serial của sender. Bảng lệnh phải có dòng `8 OTA YES`.
 ### 2.2. Nạp drone
 
 1. Tháo cánh quạt.
-2. Cắm drone vào laptop bằng USB. Không cần cắm pin nếu chỉ nạp.
-3. Mở `drone_alt_hold_1m/drone_alt_hold_1m.ino`. Chọn board `ESP32 Dev Module` và cổng COM của drone.
+2. Cắm drone vào laptop bằng USB, dùng cổng ghi **UART** trên DevKitC-1, không dùng cổng ghi **USB**. Không cần cắm pin nếu chỉ nạp.
+3. Mở `drone_alt_hold_1m/drone_alt_hold_1m.ino`. Chọn board `ESP32S3 Dev Module`. Giữ các tùy chọn mặc định, nhất là `USB CDC On Boot: Disabled`, để Serial đi ra cổng UART. Chọn cổng COM của drone.
 4. Bấm Upload.
 
 Với `arduino-cli`:
 
 ```text
-arduino-cli compile --fqbn esp32:esp32:esp32 drone_alt_hold_1m
-arduino-cli upload  --fqbn esp32:esp32:esp32 -p COM8 drone_alt_hold_1m
+arduino-cli compile --fqbn esp32:esp32:esp32s3 drone_alt_hold_1m
+arduino-cli upload  --fqbn esp32:esp32:esp32s3 -p COM8 drone_alt_hold_1m
 ```
 
 Mở Serial của drone ở 115200 baud. Khi khởi động, dòng `[BUILD]` phải có
-signature hiện hành trong README, ví dụ `cfg=0xA41F1206`. Sau đó rút USB khỏi drone. Từ đây drone có thể nạp qua WiFi.
+signature hiện hành trong README, ví dụ `cfg=0xA41F1208`. Dòng `[ESPNOW] MAC board nay` phải là `3C:8A:1F:A7:8D:40`, MAC mà sender đang chờ. Sau đó rút USB khỏi drone. Từ đây drone có thể nạp qua WiFi.
 
 ### 2.3. Tìm cổng COM
 
 Chạy `python drone_alt_hold_1m/tools/serial_log.py` không kèm cổng. Script in ra
-danh sách cổng. Cổng của ESP32 thường có chữ CP210x hoặc CH340. Cổng ghi
+danh sách cổng. Cổng của ESP32 thường có chữ CP210x, CH340 hoặc CH343. Cổng
+UART của ESP32-S3-DevKitC-1 dùng CP2102N hoặc CH343 tùy lô hàng. Nếu chỉ thấy
+"USB JTAG/serial debug unit", bạn đang cắm cổng ghi USB. Cổng ghi
 "Standard Serial over Bluetooth link" là Bluetooth, không phải ESP32.
 
 ## 3. Những lần sau: nạp drone qua WiFi
@@ -124,7 +126,7 @@ Cách này hữu ích khi IDE không thấy cổng mạng. Chạy từ `d:\drove
 laptop đã nối `DroneOTA`:
 
 ```text
-arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir build/drone drone_alt_hold_1m
+arduino-cli compile --fqbn esp32:esp32:esp32s3 --output-dir build/drone drone_alt_hold_1m
 "%LOCALAPPDATA%\Arduino15\packages\esp32\hardware\esp32\3.3.11\tools\espota.exe" -i 192.168.4.1 -p 3232 -a drone-ota-1m -f build\drone\drone_alt_hold_1m.ino.bin -r
 ```
 

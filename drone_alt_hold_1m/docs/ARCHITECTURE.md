@@ -1,6 +1,6 @@
 # Kiến trúc flight controller
 
-Tài liệu này mô tả code của cấu hình `0xA41F1206`. Giá trị của mọi hằng số nằm
+Tài liệu này mô tả code của cấu hình `0xA41F1208` (ESP32-S3-DevKitC-1). Giá trị của mọi hằng số nằm
 trong [PARAMETERS.md](PARAMETERS.md). Ở đây chỉ ghi tên, để tài liệu không lệch
 khỏi code khi đổi tham số.
 
@@ -10,7 +10,7 @@ Mục tiêu điều khiển là giữ khoảng cách đáy drone tới mặt đ�
 ## 1. Luồng dữ liệu tổng quát
 
 ```text
-MPU6050 ─ 1 kHz ─> trung bình IMU_OVERSAMPLE mẫu ─> Madgwick ─> pitch/roll/yaw, rate
+MPU6050 ─ 1 kHz, theo xung INT ─> trung bình IMU_OVERSAMPLE mẫu ─> Madgwick ─> pitch/roll/yaw, rate
                                                                      │
 MTF01P range ─> lọc + bù nghiêng ─┐                                  │
 BMP388 ───────> lọc + căn offset ─┴─> hợp nhất độ cao ─> z, Vz       │
@@ -27,7 +27,7 @@ MTF01P flow ─> lọc, chuẩn hóa theo h, bù quay (gyro trễ) ─> v_forwar
 
 | Ngữ cảnh | Core | Nhịp | Việc |
 |---|---|---|---|
-| `loop()` | 1 | `SAMPLE_HZ` | Đọc MPU6050, cộng dồn mẫu |
+| `loop()` | 1 | `SAMPLE_HZ`, theo xung INT của MPU6050 | Đọc MPU6050, cộng dồn mẫu |
 | `controlTick()` | 1 | `CONTROL_HZ` | Ước lượng tư thế, điều khiển, mixer, ghi ESC |
 | `altitudeTask` | `ALT_TASK_CORE` | 1 tick RTOS | Parse MTF01P, đọc BMP388, hợp nhất độ cao và flow |
 | `espnowTask` | `ESPNOW_TASK_CORE` | Theo gói | Kiểm tra gói lệnh, ghi mailbox |
@@ -42,6 +42,7 @@ Quy tắc chia sẻ dữ liệu:
 - Lệnh từ ESP-NOW đi qua mailbox nguyên tử. Một lệnh thường không ghi đè lệnh đang chờ, nhưng `KILL` luôn được ghi đè. Vòng điều khiển lấy và xóa lệnh trong một thao tác.
 - Core 1 ghi cos nghiêng, rate pitch/roll và cờ "DISARMED và IMU đứng yên" vào biến `volatile` 32 bit. Core 0 đọc để bù nghiêng range, bù quay flow và học lại zero flow.
 - UART1 của MTF01P có bộ đệm RX `MTF_RX_BUFFER`. Bộ đệm mặc định 256 byte của core chỉ hơn mức backlog 216 byte đo được ngày 2026-11-29.
+- `loop()` ngủ trong `ulTaskNotifyTake()` cho tới khi ngắt trên `MPU_INT_PIN` báo MPU6050 có mẫu mới, rồi đọc ngay. Bản ESP32 classic tự đếm `SAMPLE_US` bằng `micros()`. Đồng hồ của MPU6050 và ESP32 lệch nhau, nên cách cũ thỉnh thoảng đọc một mẫu hai lần hoặc bỏ sót một mẫu. Lúc khởi động, `imuDrdyBegin()` đếm xung trong 50 ms và chỉ bật chế độ này khi thấy ít nhất 40 xung. Nếu đang chạy mà không có xung trong `IMU_DRDY_TIMEOUT_MS`, firmware tắt ngắt và quay về cách đếm `micros()` cho tới lần khởi động sau. Nếu một lần chờ nhận về hơn một xung, vòng lặp đã trễ: cờ overrun bật và `imuDrdySkipped` cộng số mẫu bị bỏ.
 - Vòng điều khiển không chờ khóa, queue hay bus I2C/UART nào. BMP388 và OLED dùng chung bus qua mutex, BMP chờ tối đa `AUX_MUTEX_WAIT_MS`.
 
 Thứ tự trong một `controlTick()`: đọc snapshot độ cao, làm sạch giá trị không
@@ -81,7 +82,7 @@ trọng tâm được bù riêng bằng `CG_PITCH_COMP_US_AT_HOVER`.
 - Bù trọng tâm: `CG_PITCH_COMP_US_AT_HOVER` và `CG_ROLL_COMP_US_AT_HOVER` bằng 0 ở `MOTOR_MIN_US` và tăng tuyến tính tới giá trị đặt khi ga đạt hover. Giá trị âm giảm M1/M2 và tăng M3/M4, tức đẩy thêm phía sau, dùng cho pin lệch về sau. Tổng bù bị kẹp bởi `CG_COMP_MAX_US`. Angle trim (`PITCH_TRIM_DEG`, `ROLL_TRIM_DEG`) giữ bằng 0.
 - Có ba mixer cho các pha cất cánh. Trước khi rời đất, `motorMixGroundLimited` không cho motor nào vượt ga chung + `TAKEOFF_GROUND_MOTOR_DELTA_US` và không dùng angle boost. Sau khi rời đất, output chuyển dần từ mixer mặt đất sang mixer thường trong `TAKEOFF_ATTITUDE_TRANSFER_S`. Từ đó trở đi dùng mixer thường.
 - Touchdown latch: từ lúc commit chạm đất, mỗi motor chỉ được giảm.
-- `escWriteAll()` là nơi duy nhất ghi xung ESC. Hàm ghi thẳng thanh ghi LEDC nên duty mới có hiệu lực ở chu kỳ PWM kế tiếp. Firmware không tuyến tính hóa lực đẩy. Hằng THRUST_EXPO cũ đã bỏ ở `0xA41F1206` vì luôn bằng 0.
+- `escWriteAll()` là nơi duy nhất ghi xung ESC. Hàm gọi `ledc_set_duty()` rồi bật hai bit `duty_start` và `low_speed_update` của kênh LEDC, nên duty mới có hiệu lực ở đầu chu kỳ PWM kế tiếp. Đây là phần ghi thanh ghi của `ledc_update_duty()`, bỏ spinlock vì chỉ `loop()` gọi hàm này. LEDC của ESP32-S3 tối đa 14 bit, nên `ESC_PWM_BITS` là 14 thay cho 16 của bản classic. `static_assert` chặn `ESC_PWM_BITS` vượt giới hạn của chip và chặn `ESC_PWM_HZ` cao tới mức chu kỳ PWM ngắn hơn `ESC_MAX_US` cộng 500 us. Firmware không tuyến tính hóa lực đẩy. Hằng THRUST_EXPO cũ đã bỏ ở `0xA41F1206` vì luôn bằng 0.
 
 ## 6. Ước lượng độ cao
 

@@ -1,12 +1,13 @@
 # drone_alt_hold_1m
 
-Firmware cho quadcopter X dùng ESP32. Drone tự cất cánh, giữ khoảng cách
+Firmware cho quadcopter X dùng ESP32-S3-DevKitC-1 (44 chân). Drone tự cất cánh, giữ khoảng cách
 **1,00 m** từ đáy drone tới mặt đất và giữ vị trí ngang bằng optical flow. Sau đó
 drone hạ cánh có điều khiển khi nhận lệnh hoặc khi gặp sự cố.
 
 | Mục | Giá trị hiện hành |
 |---|---|
-| Cấu hình | `FLIGHT_CONFIG_SIGNATURE = 0xA41F1206` |
+| Cấu hình | `FLIGHT_CONFIG_SIGNATURE = 0xA41F1208` |
+| Vi điều khiển | ESP32-S3-DevKitC-1. Bản ESP32 classic dừng ở `0xA41F1206` |
 | Telemetry | v5, 248 byte (sender phải nạp cùng phiên bản) |
 | Độ cao giữ | `ALT_TARGET_M = 1.00` m, đo từ đáy drone |
 | Trần an toàn | `ALT_MAX_M = 1.60` m |
@@ -21,21 +22,27 @@ Thư mục gồm:
 - `tools/gen_params.py`: sinh bảng tham số từ code và kiểm tra tài liệu.
 - `tools/serial_log.py`: thay Serial Monitor, vừa gõ lệnh vừa lưu Serial ra file `.txt` trong `logs/`.
 - `logs/`: các file log do `serial_log.py` tạo ra.
-- `backup/`: các bản firmware và tài liệu cũ, gồm cấu hình `0xA41F1122`, `0xA41F1202` đến `0xA41F1205`. Arduino không biên dịch thư mục này.
+- `backup/`: các bản firmware và tài liệu cũ, gồm cấu hình `0xA41F1122`, `0xA41F1202` đến `0xA41F1205` và bản ESP32 classic cuối cùng `0xA41F1206`. Arduino không biên dịch thư mục này.
 
 ## Phần cứng và chân nối
 
-| Thiết bị | ESP32 | Ghi chú |
+| Thiết bị | ESP32-S3 | Ghi chú |
 |---|---|---|
-| ESC M1, trước trái, CW | GPIO26 | LEDC kênh 0 |
+| ESC M1, trước trái, CW | GPIO11 | LEDC kênh 0 |
 | ESC M2, trước phải, CCW | GPIO13 | LEDC kênh 1 |
 | ESC M3, sau phải, CW | GPIO14 | LEDC kênh 2 |
-| ESC M4, sau trái, CCW | GPIO27 | LEDC kênh 3 |
-| MPU6050 SDA / SCL | GPIO32 / GPIO33 | I2C-0, 400 kHz, `0x68` |
-| BMP388 SDA / SCL | GPIO21 / GPIO22 | I2C-1, `0x77` hoặc `0x76` |
-| OLED SSD1306 SDA / SCL | GPIO21 / GPIO22 | I2C-1 chung với BMP388, `0x3C` |
-| MTF01P TX, vào ESP32 RX | GPIO19 | UART1, 115200, Micolink |
-| MTF01P RX, từ ESP32 TX | GPIO23 | MTF01P cấp 5 V |
+| ESC M4, sau trái, CCW | GPIO12 | LEDC kênh 3 |
+| MPU6050 SDA / SCL | GPIO40 / GPIO41 | I2C-0, 400 kHz, `0x68` |
+| MPU6050 INT | GPIO39 | Xung data-ready, vòng lặp đọc IMU theo xung này |
+| BMP388 SDA / SCL | GPIO2 / GPIO1 | I2C-1, `0x77` hoặc `0x76` |
+| OLED SSD1306 SDA / SCL | GPIO2 / GPIO1 | I2C-1 chung với BMP388, `0x3C`. Cắm xoay 180 độ, `OLED_ROTATION` 2 |
+| MTF01P TX, vào ESP32 RX | GPIO21 | UART1, 115200, Micolink |
+| MTF01P RX, từ ESP32 TX | GPIO47 | MTF01P cấp 5 V |
+
+Từ `0xA41F1208` chân cảm biến được chọn cho mạch in một lớp
+[PCBDroneDesign/v4/](../PCBDroneDesign/v4/README.md). Chân ESC giữ nguyên. Lý do
+từng chân nằm trong [main/PIN_MAPPING.md](../main/PIN_MAPPING.md). Mạch v2 và v3
+dùng bộ chân của `0xA41F1207`, nên không chạy đúng với firmware này.
 
 Chiều quay motor và cánh quạt ở bảng trên đã được xác nhận đúng với drone thật.
 Mixer trong code dùng đúng quy ước này:
@@ -45,10 +52,10 @@ M1 (FL, CW)  = T + P + R + Y        M2 (FR, CCW) = T + P - R - Y
 M4 (BL, CCW) = T - P + R - Y        M3 (BR, CW)  = T - P - R + Y
 ```
 
-ESC chạy PWM 200 Hz, 1000 đến 2000 us. ESC phải được hiệu chuẩn trước bằng
-`main/cali/cali.ino`. Sketch đó khai báo chân theo thứ tự 13, 26, 27, 14, nên
-không dùng tên `escPin1..4` trong sketch đó để suy ra vị trí motor. Sơ đồ chân
-đầy đủ, kể cả chân dự phòng, nằm trong [main/PIN_MAPPING.md](../main/PIN_MAPPING.md).
+ESC chạy PWM 200 Hz, 1000 đến 2000 us, độ phân giải 14 bit. ESC phải được hiệu
+chuẩn trước bằng `main/cali/cali.ino`. Từ bản S3, `escPin1..4` trong sketch đó
+trùng thứ tự M1 đến M4. Sơ đồ chân đầy đủ, kể cả chân dự phòng, nằm trong
+[main/PIN_MAPPING.md](../main/PIN_MAPPING.md).
 
 `MTF_SENSOR_TO_DRONE_BOTTOM_M = 0.12` m là khoảng cách từ mặt đo của MTF01P tới
 điểm thấp nhất của drone. Code chỉ dùng giá trị này trước khi calibration độ cao
@@ -57,14 +64,25 @@ xong. Sau calibration, mặt đất lúc khởi động được lấy làm mố
 
 ## Build và nạp
 
-Board là ESP32 classic (`ESP32 Dev Module`, FQBN `esp32:esp32:esp32`). Thư viện
-cần có: Adafruit GFX, Adafruit SSD1306 (kèm Adafruit BusIO). Từ `0xA41F1206`, BMP388 dùng
-driver thanh ghi trong firmware, không cần thư viện Adafruit BMP3XX nữa.
+Drone dùng board `ESP32S3 Dev Module`, FQBN `esp32:esp32:esp32s3`, giữ mọi tùy
+chọn mặc định (flash 4 MB, partition Default, PSRAM tắt, USB CDC On Boot tắt).
+Firmware có `#error` nếu build cho chip khác. Sender vẫn là ESP32 classic,
+FQBN `esp32:esp32:esp32`, và không phải sửa. Thư viện cần có: Adafruit GFX,
+Adafruit SSD1306 (kèm Adafruit BusIO). Từ `0xA41F1206`, BMP388 dùng driver thanh
+ghi trong firmware, không cần thư viện Adafruit BMP3XX nữa.
 
 ```sh
-arduino-cli compile --fqbn esp32:esp32:esp32 drone_alt_hold_1m
+arduino-cli compile --fqbn esp32:esp32:esp32s3 drone_alt_hold_1m
 arduino-cli compile --fqbn esp32:esp32:esp32 drone_alt_hold_1m/sender_1m
 ```
+
+DevKitC-1 có hai cổng USB. Nạp và xem Serial qua cổng ghi **UART**. Cổng ghi
+**USB** là USB native của chip; firmware không dùng cổng này cho Serial.
+
+Sender chỉ nhận gói từ MAC drone ghi sẵn trong `sender_1m.ino`. Board S3 mới có
+MAC khác, nên firmware đặt MAC WiFi của drone bằng MAC board classic cũ
+(`DRONE_FIXED_MAC`, `DRONE_STA_MAC`). Nhờ vậy không phải nạp lại sender. Đừng bật
+board classic cũ cùng lúc với drone S3, vì hai board sẽ trùng MAC.
 
 Trước khi nạp, kiểm tra trên cả hai sketch:
 
@@ -85,7 +103,7 @@ rồi chạy `python tools/gen_params.py --check`.
 ## Vận hành
 
 1. Bật sender trước, rồi bật drone trên mặt phẳng ngang, MTF01P nhìn xuống sàn có vân. Giữ yên khoảng 5 giây cho calibration IMU và độ cao.
-2. Chờ Serial báo `cfg=0xA41F1206`, `[ALT] CAL OK` và `[POS] Moc calib da khoa`.
+2. Chờ Serial báo `cfg=0xA41F1207`, `[IMU] Doc theo xung INT GPIO42`, `[ALT] CAL OK` và `[POS] Moc calib da khoa`.
 3. Gõ `1` để ARM. Drone kiểm tra pre-arm 2 giây rồi vào ARMED_IDLE, motor quay ở `MOTOR_MIN_US`. Nếu không có lệnh TAKEOFF trong 15 giây, drone tự DISARM.
 4. Gõ `2` để cất cánh. Drone tự lên 1,00 m rồi giữ độ cao và vị trí.
 5. Gõ `3` để hạ cánh. Drone hạ chậm, chạm đất, giảm motor rồi DISARM.
@@ -205,7 +223,8 @@ DISARMED, cần xử lý nguyên nhân ở dòng `WHY` trước khi ARM.
 | [docs/TEST_PLAN.md](docs/TEST_PLAN.md) | Quy trình thử bắt buộc từ bàn thử đến bay, kèm bài đo FLOWCAL |
 | [docs/UPLOAD_AND_LOG.md](docs/UPLOAD_AND_LOG.md) | Nạp USB lần đầu, nạp qua WiFi (OTA), ghi log và điều khiển qua sender |
 | [docs/HISTORY.md](docs/HISTORY.md) | Các lần bay thử, nguyên nhân lỗi, các lần sửa theo cấu hình |
-| [main/PIN_MAPPING.md](../main/PIN_MAPPING.md) | Sơ đồ chân ESP32 và chân dự phòng |
+| [main/PIN_MAPPING.md](../main/PIN_MAPPING.md) | Sơ đồ chân ESP32-S3, lý do chọn chân, chân dự phòng |
+| [PCBDroneDesign/v4/README.md](../PCBDroneDesign/v4/README.md) | Mạch in một lớp v4 cho ESP32-S3-DevKitC-1, bản in ủi mực |
 
 Tài liệu chỉ ghi số cho vài giá trị chính ở trên. Mọi giá trị khác được gọi bằng
 tên hằng số. Muốn biết giá trị, tra [PARAMETERS.md](docs/PARAMETERS.md).

@@ -116,9 +116,9 @@
       <header class="doc-header">
         <div class="doc-eyebrow"><span class="mascot"></span>drovev3 · drone_alt_hold_1m · sổ tay rút gọn</div>
         <h1 class="doc-title">Sổ tay drone giữ độ cao 1 m</h1>
-        <p class="doc-subtitle">Quadcopter ESP32 tự cất cánh, giữ 1,00 m và giữ vị trí ngang bằng optical flow</p>
+        <p class="doc-subtitle">Quadcopter ESP32-S3 tự cất cánh, giữ 1,00 m và giữ vị trí ngang bằng optical flow</p>
         <div class="doc-meta">
-          <span>CẤU HÌNH · 0xA41F1206</span>
+          <span>CẤU HÌNH · 0xA41F1207</span>
           <span>TELEMETRY · v5, 248 byte</span>
           <span>NGÀY · 2026-11-30</span>
           <span>TRẠNG THÁI · đã biên dịch, chưa bay thử</span>
@@ -127,8 +127,8 @@
 
       <div class="tldr">
         <div class="tldr-label">Tóm tắt</div>
-        <p>Firmware chạy trên ESP32 classic. Core 1 chỉ đọc MPU6050 ở 1 kHz và chạy vòng điều khiển 250 Hz. Core 0 lo MTF01P (range và flow, 100 Hz), BMP388 (50 Hz), ESP-NOW, telemetry, OLED, OTA và watchdog. Độ cao chính lấy từ ToF của MTF01P, BMP388 bù khi mất ToF ngắn hạn. Vị trí ngang là tích phân vận tốc optical flow quanh mốc lấy lúc cất cánh.</p>
-        <p>Sổ tay này thay cho bản 13 chương <code>DRONE_BUILD_MANUAL</code>, vốn viết cho một thế hệ firmware trước (mục tiêu 80 đến 100 cm, tên file cũ). Nguồn chuẩn của mọi con số là <code>drone_alt_hold_1m/docs/PARAMETERS.md</code>. Số ghi ở đây là của cấu hình <code>0xA41F1206</code>.</p>
+        <p>Firmware chạy trên ESP32-S3-DevKitC-1 44 chân. Bản ESP32 classic dừng ở <code>0xA41F1206</code>. Core 1 chỉ đọc MPU6050 ở 1 kHz theo xung INT của cảm biến và chạy vòng điều khiển 250 Hz. Core 0 lo MTF01P (range và flow, 100 Hz), BMP388 (50 Hz), ESP-NOW, telemetry, OLED, OTA và watchdog. Độ cao chính lấy từ ToF của MTF01P, BMP388 bù khi mất ToF ngắn hạn. Vị trí ngang là tích phân vận tốc optical flow quanh mốc lấy lúc cất cánh.</p>
+        <p>Sổ tay này thay cho bản 13 chương <code>DRONE_BUILD_MANUAL</code>, vốn viết cho một thế hệ firmware trước (mục tiêu 80 đến 100 cm, tên file cũ). Nguồn chuẩn của mọi con số là <code>drone_alt_hold_1m/docs/PARAMETERS.md</code>. Số ghi ở đây là của cấu hình <code>0xA41F1207</code>.</p>
       </div>
 
       <section>
@@ -137,8 +137,8 @@
         <div class="cards cols-4">
           <div class="card">
             <div class="card-icon">MCU</div>
-            <div class="card-name">ESP32 classic</div>
-            <div class="card-desc">Hai core 240 MHz. Core 1 bay, core 0 làm I/O và liên lạc.</div>
+            <div class="card-name">ESP32-S3-DevKitC-1</div>
+            <div class="card-desc">Hai core LX7 240 MHz. Core 1 bay, core 0 làm I/O và liên lạc.</div>
           </div>
           <div class="card">
             <div class="card-icon">Tư thế</div>
@@ -163,16 +163,17 @@
         <h2><span class="num">02</span>Phần cứng, đấu nối và nhiễu</h2>
         <div class="table-wrap">
         <table>
-          <thead><tr><th>Thiết bị</th><th>Chân ESP32</th><th>Ghi chú</th></tr></thead>
+          <thead><tr><th>Thiết bị</th><th>Chân ESP32-S3</th><th>Ghi chú</th></tr></thead>
           <tbody>
-            <tr><td>ESC M1, trước trái, CW</td><td class="num">GPIO26</td><td>LEDC kênh 0</td></tr>
+            <tr><td>ESC M1, trước trái, CW</td><td class="num">GPIO11</td><td>LEDC kênh 0</td></tr>
             <tr><td>ESC M2, trước phải, CCW</td><td class="num">GPIO13</td><td>LEDC kênh 1</td></tr>
             <tr><td>ESC M3, sau phải, CW</td><td class="num">GPIO14</td><td>LEDC kênh 2</td></tr>
-            <tr><td>ESC M4, sau trái, CCW</td><td class="num">GPIO27</td><td>LEDC kênh 3</td></tr>
-            <tr><td>MPU6050 SDA / SCL</td><td class="num">GPIO32 / 33</td><td>I2C-0, 400 kHz, chỉ core 1 dùng</td></tr>
-            <tr><td>BMP388 và OLED SDA / SCL</td><td class="num">GPIO21 / 22</td><td>I2C-1, 400 kHz, mutex <code>auxI2cMutex</code></td></tr>
-            <tr><td>MTF01P TX vào ESP32</td><td class="num">GPIO19</td><td>UART1 RX, 115200, Micolink</td></tr>
-            <tr><td>MTF01P RX từ ESP32</td><td class="num">GPIO23</td><td>UART1 TX. MTF01P cấp 5 V</td></tr>
+            <tr><td>ESC M4, sau trái, CCW</td><td class="num">GPIO12</td><td>LEDC kênh 3</td></tr>
+            <tr><td>MPU6050 SDA / SCL</td><td class="num">GPIO41 / 40</td><td>I2C-0, 400 kHz, chỉ core 1 dùng</td></tr>
+            <tr><td>MPU6050 INT</td><td class="num">GPIO42</td><td>Xung data-ready 1 kHz, vòng lặp đọc IMU theo xung này</td></tr>
+            <tr><td>BMP388 và OLED SDA / SCL</td><td class="num">GPIO21 / 47</td><td>I2C-1, 400 kHz, mutex <code>auxI2cMutex</code></td></tr>
+            <tr><td>MTF01P TX vào ESP32</td><td class="num">GPIO1</td><td>UART1 RX, 115200, Micolink</td></tr>
+            <tr><td>MTF01P RX từ ESP32</td><td class="num">GPIO2</td><td>UART1 TX. MTF01P cấp 5 V</td></tr>
           </tbody>
         </table>
         </div>
@@ -190,7 +191,7 @@
               <line x1="350" y1="70" x2="190" y2="230"/>
             </g>
             <rect x="240" y="120" width="60" height="60" fill="#ecede5" stroke="#6b7560"/>
-            <text x="270" y="146" fill="#6b7560" text-anchor="middle" font-size="10">ESP32</text>
+            <text x="270" y="146" fill="#6b7560" text-anchor="middle" font-size="10">ESP32-S3</text>
             <text x="270" y="160" fill="#6b7560" text-anchor="middle" font-size="10">MPU</text>
             <path d="M 270 112 L 270 22" stroke="#6f9bb8" stroke-width="1.6" fill="none" marker-end="url(#a2)"/>
             <text x="262" y="26" fill="#6f9bb8" font-weight="600" text-anchor="end">MŨI · +forward</text>
@@ -202,13 +203,13 @@
             </g>
             <g text-anchor="middle" font-weight="600">
               <text x="190" y="66" fill="#1a1a1a">M1 · CW</text>
-              <text x="190" y="82" fill="#7a7a7a" font-weight="400" font-size="10">GPIO26</text>
+              <text x="190" y="82" fill="#7a7a7a" font-weight="400" font-size="10">GPIO11</text>
               <text x="350" y="66" fill="#1a1a1a">M2 · CCW</text>
               <text x="350" y="82" fill="#7a7a7a" font-weight="400" font-size="10">GPIO13</text>
               <text x="350" y="226" fill="#1a1a1a">M3 · CW</text>
               <text x="350" y="242" fill="#7a7a7a" font-weight="400" font-size="10">GPIO14</text>
               <text x="190" y="226" fill="#1a1a1a">M4 · CCW</text>
-              <text x="190" y="242" fill="#7a7a7a" font-weight="400" font-size="10">GPIO27</text>
+              <text x="190" y="242" fill="#7a7a7a" font-weight="400" font-size="10">GPIO12</text>
             </g>
             <text x="34" y="150" fill="#7a7a7a" font-size="10">trái</text>
             <text x="478" y="150" fill="#7a7a7a" font-size="10" text-anchor="end">phải</text>
@@ -226,7 +227,7 @@
           <figcaption><span class="fig-num">FIG 1</span>Khung X nhìn từ trên · vị trí, chiều quay, chân ESC và phương trình mixer</figcaption>
         </figure>
 
-        <p>Hiệu chuẩn ESC trước bằng <code>main/cali/cali.ino</code>. Sketch đó khai báo chân theo thứ tự 13, 26, 27, 14, nên đừng suy vị trí motor từ tên biến trong sketch đó. Khoảng cách từ mặt đo MTF01P tới điểm thấp nhất của drone là <code>MTF_SENSOR_TO_DRONE_BOTTOM_M</code> (0,12 m). Firmware chỉ dùng giá trị này trước khi calibration độ cao xong. Sau đó mặt đất lúc khởi động là mốc 0.</p>
+        <p>Hiệu chuẩn ESC trước bằng <code>main/cali/cali.ino</code>. Từ bản S3, <code>escPin1..4</code> trong sketch đó trùng thứ tự M1 đến M4 (11, 13, 14, 12). Khoảng cách từ mặt đo MTF01P tới điểm thấp nhất của drone là <code>MTF_SENSOR_TO_DRONE_BOTTOM_M</code> (0,12 m). Firmware chỉ dùng giá trị này trước khi calibration độ cao xong. Sau đó mặt đất lúc khởi động là mốc 0.</p>
 
         <h3>Giảm nhiễu từ phần cứng</h3>
         <ul>
@@ -342,7 +343,7 @@
         <table>
           <thead><tr><th>Nhịp</th><th>Thiết kế</th><th>Log 2026-11-29</th><th>Ghi chú</th></tr></thead>
           <tbody>
-            <tr><td>Đọc MPU6050</td><td class="num">1 kHz</td><td class="num">không đo riêng</td><td>Hỏi vòng theo <code>micros()</code>, không dùng chân DRDY</td></tr>
+            <tr><td>Đọc MPU6050</td><td class="num">1 kHz</td><td class="num">không đo riêng</td><td>Theo xung INT trên GPIO42 từ <code>0xA41F1207</code>. Không có xung thì quay về đếm <code>micros()</code></td></tr>
             <tr><td>Vòng điều khiển</td><td class="num">250 Hz</td><td class="num">4000 đến 4012 µs</td><td>Một lần trễ 15,7 ms lúc TAKEOFF do Serial. Đã sửa ở <code>0xA41F1204</code> bằng bộ đệm TX</td></tr>
             <tr><td>Xung ESC</td><td class="num">200 Hz</td><td class="num">không đo</td><td>Chậm hơn vòng điều khiển, xem mục 04</td></tr>
             <tr><td>Frame MTF01P</td><td class="num">100 Hz</td><td class="num">99,5 đến 101 Hz</td><td>Không lỗi CRC. Backlog UART đạt 216 trên 256 byte</td></tr>
@@ -619,7 +620,7 @@ gain lý thuyết: FWD = +1, RIGHT = -1   (rate tính bằng rad/s, h bằng m)<
 
       <section>
         <h2><span class="num">08</span>Build, nạp firmware và ghi log</h2>
-        <p>Board <code>ESP32 Dev Module</code>, core Arduino-ESP32 3.3.11. Thư viện cần có: Adafruit GFX và Adafruit SSD1306 (kèm Adafruit BusIO). Từ <code>0xA41F1206</code> không cần Adafruit BMP3XX.</p>
+        <p>Drone dùng board <code>ESP32S3 Dev Module</code> (FQBN <code>esp32:esp32:esp32s3</code>, tùy chọn mặc định, nạp qua cổng ghi UART). Sender vẫn là <code>ESP32 Dev Module</code>. Core Arduino-ESP32 3.3.11. Thư viện cần có: Adafruit GFX và Adafruit SSD1306 (kèm Adafruit BusIO). Từ <code>0xA41F1206</code> không cần Adafruit BMP3XX.</p>
         <pre><code>arduino-cli compile --fqbn esp32:esp32:esp32 drone_alt_hold_1m
 arduino-cli compile --fqbn esp32:esp32:esp32 drone_alt_hold_1m/sender_1m
 python drone_alt_hold_1m/tools/gen_params.py          # sinh lại PARAMETERS.md
@@ -694,7 +695,7 @@ python drone_alt_hold_1m/tools/gen_params.py --check  # tên hằng trong tài l
 
       <section>
         <h2><span class="num">11</span>So với các firmware tham khảo</h2>
-        <p>Bảng dưới so cách firmware này làm với ArduPilot, Betaflight, PX4 và <code>firmware_lab</code> (bản Flix fork trong repo, phần cứng khác). Cột cuối cho biết đã có, mới thêm ở <code>0xA41F1206</code>, hay còn là đề xuất.</p>
+        <p>Bảng dưới so cách firmware này làm với ArduPilot, Betaflight, PX4 và <code>firmware_lab</code> (bản Flix fork trong repo, phần cứng khác). Cột cuối cho biết đã có, mới thêm ở <code>0xA41F1206</code> hoặc <code>0xA41F1207</code>, hay còn là đề xuất.</p>
         <div class="table-wrap">
         <table>
           <thead><tr><th>Kỹ thuật</th><th>Firmware tham khảo</th><th>drone_alt_hold_1m</th><th>Trạng thái</th></tr></thead>
@@ -707,7 +708,7 @@ python drone_alt_hold_1m/tools/gen_params.py --check  # tên hằng trong tài l
             <tr><td>Watchdog vòng điều khiển</td><td>ArduPilot watchdog, firmware_lab loop_watchdog</td><td><code>esp_timer</code>, cắt ESC rồi reset</td><td class="new">Mới</td></tr>
             <tr><td>Bộ đệm UART đủ lớn</td><td>ArduPilot UART driver</td><td><code>MTF_RX_BUFFER</code> 1024 byte</td><td class="new">Mới</td></tr>
             <tr><td>Học bias chỉ khi đứng yên</td><td>ArduPilot gyro cal, EKF bias</td><td>Gyro, yaw drift, zero flow</td><td class="new">Mới cho flow</td></tr>
-            <tr><td>Gyro đồng bộ DRDY hoặc FIFO</td><td>Betaflight EXTI, ArduPilot FIFO</td><td>Hỏi vòng 1 kHz, jitter đo 12 µs</td><td class="todo">Đề xuất, ưu tiên thấp</td></tr>
+            <tr><td>Gyro đồng bộ DRDY hoặc FIFO</td><td>Betaflight EXTI, ArduPilot FIFO</td><td>Ngắt trên chân INT, <code>ulTaskNotifyTake()</code></td><td class="new">Mới ở 0xA41F1207</td></tr>
             <tr><td>Vz dùng gia tốc kế</td><td>ArduPilot EKF3, PX4 EKF2, iNav</td><td>Vz chỉ từ range và baro</td><td class="todo">Đề xuất, cần đo rung</td></tr>
             <tr><td>Bù điện áp pin, failsafe pin</td><td>ArduPilot MOT_BAT_VOLT, Betaflight vbat sag</td><td>Chưa có phần cứng đo</td><td class="todo">Đề xuất</td></tr>
             <tr><td>Giao thức ESC nhanh</td><td>ArduPilot 490 Hz hoặc DShot, Betaflight DShot</td><td>PWM 200 Hz</td><td class="todo">Đề xuất, tùy ESC</td></tr>
@@ -721,12 +722,12 @@ python drone_alt_hold_1m/tools/gen_params.py --check  # tên hằng trong tài l
       <section>
         <h2><span class="num">12</span>Việc nên làm tiếp</h2>
         <ol>
-          <li><strong>Chạy B1 đến B4 với <code>0xA41F1206</code>.</strong> Xác nhận dòng <code>[BMP388] ... NORMAL 50Hz</code>, tần số BMP gần 50 Hz, backlog MTF nhỏ, <code>vFR</code> gần 0 khi nằm yên sau 10 s, và dấu FLOWCAL.</li>
+          <li><strong>Chạy B1 đến B4 với <code>0xA41F1207</code> trên board S3.</strong> Xác nhận dòng <code>[IMU] Doc theo xung INT GPIO42</code>, dòng <code>[BMP388] ... NORMAL 50Hz</code>, tần số BMP gần 50 Hz, backlog MTF nhỏ, <code>vFR</code> gần 0 khi nằm yên sau 10 s, và dấu FLOWCAL.</li>
           <li><strong>Đo độ cao bằng thước ở 0,5, 1,0 và 1,5 m.</strong> Có báo cáo drone hiện 1,0 m khi thực tế khoảng 1,5 m. Nguyên nhân chưa xác định. Ghi cả vị trí drone lúc bật nguồn.</li>
           <li><strong>Đo rung có motor (Stage D2).</strong> Đây là điều kiện cho mọi thay đổi bộ lọc và cho Vz dùng gia tốc kế.</li>
           <li><strong>Thử giảm trễ gyro.</strong> Sau khi rung đạt, thử <code>GYRO_LPF_HZ</code> 50 đến 60 Hz trên giá, mỗi build một thay đổi, theo dõi nhiễu khâu D và nhiệt motor.</li>
           <li><strong>PWM 400 Hz nếu ESC hỗ trợ.</strong> Đa số ESC BLHeli và SimonK nhận tới 490 Hz. Chu kỳ 2,5 ms giảm trễ trung bình khoảng 1,25 ms. Phải hiệu chuẩn lại ESC sau khi đổi.</li>
-          <li><strong>Đo điện áp pin.</strong> Cầu chia vào một chân ADC1 (GPIO34, 35, 36 hoặc 39, vì ADC2 không dùng được khi bật WiFi). Sau đó thêm failsafe pin và bù ga theo điện áp.</li>
+          <li><strong>Đo điện áp pin.</strong> Cầu chia vào một chân ADC1 của S3 (GPIO4 đến GPIO10, vì ADC2 không dùng được khi bật WiFi). Đề xuất GPIO4. Sau đó thêm failsafe pin và bù ga theo điện áp.</li>
           <li><strong>Vz dùng gia tốc kế.</strong> Bộ lọc bù bậc ba kiểu AP_InertialNav: chiếu accel lên trục đứng bằng quaternion, trừ <code>accMagRef</code>, sửa bằng độ cao đo. Chạy song song và ghi log trước khi cho điều khiển dùng.</li>
           <li><strong>Tách file.</strong> Chia .ino thành các tab theo phần cứng, ước lượng, điều khiển, an toàn, liên lạc. Cập nhật <code>gen_params.py</code> cùng lúc vì công cụ này đọc phần cấu hình của file chính.</li>
         </ol>
