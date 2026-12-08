@@ -143,7 +143,7 @@ static const uint8_t espnowLmk[ESP_NOW_KEY_LEN] = {
 #define TELEM_TASK_CORE  0
 #define TELEM_TASK_STACK 3072
 #define TELEM_MAGIC      0xD1
-#define TELEM_VER        5
+#define TELEM_VER        7
 #define TELEM_SERIAL     0
 
 // ID thu cong cua manifest cau hinh flight. Tang khi layout/tham so flight doi;
@@ -164,7 +164,49 @@ static const uint8_t espnowLmk[ESP_NOW_KEY_LEN] = {
 // xung INT cua MPU6050, giu MAC drone cu (DRONE_FIXED_MAC).
 // 0xA41F1208: doi chan cam bien cho mach in 1 lop v4 (MPU6050 SCL 41, SDA 40,
 // INT 39; I2C AUX SCL 1, SDA 2; MTF01P RX 21, TX 47), OLED quay 180 do.
-static const uint32_t FLIGHT_CONFIG_SIGNATURE = 0xA41F1208UL;
+// 0xA41F1213: bay 09:45 roi dat o 14.9 s nhay len ~0.5 m/s, len 0.44 m. Khau I tich
+// tu -40 xuong -58 us trong cu nhay, correction kep -100 us (ga 1395, duoi hover
+// ~1475) 0.4 s; voi tre luc day/vz ~0.3 s drone roi 0.5-0.7 m/s cham dat du ga da
+// len 1565. Touchdown bat dau ramp tu 1557 us (tren hover) nen drone bat len 0.77 m
+// roi roi lat. Sua: TAKEOFF chi tich I khi |loi van toc| < TAKEOFF_I_MAX_VERR_MPS,
+// ALT_CORRECTION_DOWN_US 100 -> 60, touchdown bat dau ramp tu toi da hover uoc
+// luong - TOUCHDOWN_START_BELOW_HOVER_US.
+// 0xA41F1212: bay 09:31 yo-yo 0.09-0.47 m quanh muc ~0.3 m, khong toi 0.5 m: ga bi
+// tran TAKEOFF (ga roi dat - breakaway + 35 = 1476 us) cat suot thoi gian, va vi
+// chua toi ALT_HOLD nen tran khong bao gio nha. Bo tran ga TAKEOFF. Vong do cao
+// manh hon nua theo yeu cau: ALT_POS_KP 1.0, ALT_VEL_KP 100, ALT_VEL_KI 80, gioi
+// han gia toc vsp 0.6 m/s^2, ALT_VEL_MAX_UP 0.30, slew ga 600 us/s.
+// 0xA41F1211: bay 2026-12-08 09:24 len 0.48 m roi roi xuong dat. Setpoint TAKEOFF
+// cham sau drone nen vsp bi kep 0, khau I tich am trong luc leo va P qua yeu khi
+// roi. Sua: setpoint TAKEOFF bam theo do cao dat duoc (chi tang), vong do cao
+// manh hon (ALT_POS_KP 0.8, ALT_VEL_KP 80, ALT_VEL_KI 60), yaw them quyen
+// (YAW_RATE_OUT_LIMIT 110, RATE_I_LIMIT_YAW 90) vi yaw can ~60 us de dung yen.
+// 0xA41F1210: feed-forward sau roi dat = ga roi dat - TAKEOFF_BREAKAWAY_US (bay
+// 2026-12-08 09:09: can ~30-40 us de thoat mat dat, roi bay duoc o ga thap hon
+// nen van vot 0.9 m/s); GROUND_TRANSITION ngung tang ga khi vz vuot
+// TAKEOFF_RAMP_HOLD_VZ_MPS. Sender in moi goi telemetry (10 Hz) khi bay.
+// 0xA41F1209: ALT_TARGET_M 1.00 -> 0.50 m, ALT_MAX_M 1.60 -> 1.00 m. Cat canh
+// em hon: ramp ga cham hon, ga luc roi dat lam feed-forward (nap san I-term),
+// support va tran ga trong TAKEOFF tinh tu ga roi dat thay vi HOVER_THROTTLE.
+// Bay day 2026-12-08: HOVER 1495 cao hon hover that ~30 us, drone vot 1.0 m/s
+// len 1.25 m va giat day.
+// 0xA41F1218: log 11:14/11:15 rung 1.3..3.6 g khi bay. Accel chi do huong luc
+// day nen Madgwick keo goc ve "phang" khi drone nghieng va tang toc ngang. Tren
+// POS_HOLD_MIN_ALT_M, goc duoc sua bang accel tru gia toc ngang do tu flow
+// (FLOW_AID_*). Tat bo hoc trim cua 0xA41F1217. Khau I giu vi tri 8 do, KI 4,
+// goc toi da 12 do. Yaw tren san co dai rieng va bu yaw tinh 75 us de khong
+// quay -50 do/s luc roi dat. Telemetry v7 249 byte (aidPR, aid%).
+// 0xA41F1219: sua truc flow theo bai thu tay (FLOW_SWAP_XY 1, X +1, Y -1).
+// Sua dau phep xoay yaw cua odometry va giu vi tri (yaw nguoc kim dong ho duong).
+// Bu lever arm yaw cho MTF01P o dau drone (FLOW_SENSOR_FORWARD_M). Trang thu
+// motor bang tay khi DISARMED (MOTOR_PREVIEW_*), motor khong quay.
+// 0xA41F1220: bay 12:47 (log 124733) nhap nho 0.24..0.81 m chu ky ~2.1 s ngay tu
+// lan dau vao ALT_HOLD. Tre tu ga toi vz ~0.35 s nen vong do cao qua manh tao
+// dao dong tu duy tri. Giam ALT_POS_KP 1.30 -> 0.70, ALT_VEL_KP 100 -> 70,
+// ALT_VEL_KI 80 -> 40. Truoc do drone ket 12 s o 0.30..0.37 m trong
+// ALTITUDE_CAPTURE: khau I nap -30 bi cong TAKEOFF khoa vi |loi van toc| > 0.15.
+// Cong TAKEOFF nay chi chan chieu tich am (drone len nhanh hon lenh).
+static const uint32_t FLIGHT_CONFIG_SIGNATURE = 0xA41F1220UL;
 
 // -- Nhip --
 static const uint32_t CONTROL_HZ     = 250;
@@ -205,15 +247,17 @@ static const uint32_t CONTROL_WDT_TIMEOUT_MS = 100;
 // -- Tu dong cat canh / giu ALT_TARGET_M --
 // MTF nam cao hon diem thap nhat cua drone 12 cm: tru offset nay de ra clearance.
 static const float MTF_SENSOR_TO_DRONE_BOTTOM_M = 0.12f;
-// Muc tieu he thong: giu 1.00 m (khoang cach day drone - mat dat) va giu vi tri.
-static const float ALT_TARGET_M             = 1.00f;
-static const float ALT_SETPOINT_SLEW_MPS    = 0.30f; // Tang 0.15->0.30 de duoi kip toc do lift thuc te
+// Muc tieu he thong: giu 0.50 m (khoang cach day drone - mat dat) va giu vi tri.
+static const float ALT_TARGET_M             = 0.50f;
+// 0.30 -> 0.15: feed-forward tu ga roi dat thay cho viec duoi theo drone vot len.
+static const float ALT_SETPOINT_SLEW_MPS    = 0.15f;
 // Day nhanh den gan vung co luc nang; day chi la moc doi ramp, khong phai
 // dieu kien xac nhan roi dat.
 static const int   TAKEOFF_GROUND_TRANSITION_US = 1380;
 // Sau moc 1380 us van tang cham hon de han che cu bat luc lift.
 static const float TAKEOFF_SPOOL_RAMP_US_PER_S = 200.0f;
-static const float TAKEOFF_RAMP_US_PER_S     = 90.0f;
+// 90 -> 50: trong 0.15 s xac nhan roi dat, ga chi vuot diem lift ~8 us.
+static const float TAKEOFF_RAMP_US_PER_S     = 50.0f;
 static const float TAKEOFF_LIFTOFF_M         = 0.06f;
 static const float TAKEOFF_LIFTOFF_VZ_MPS    = 0.10f;
 static const float TAKEOFF_LIFTOFF_CONFIRM_S = 0.15f;
@@ -224,10 +268,17 @@ static const float TAKEOFF_FALL_ALT_M        = 0.12f;
 static const float TAKEOFF_FALL_VZ_MPS       = -0.08f;
 static const float TAKEOFF_FALL_CONFIRM_S    = 0.20f;
 // Trong vung moi roi dat, khong cho velocity damping cat collective sau hon
-// hover feed-forward; luc nay hieu ung mat dat va attitude dang handover.
+// ga luc roi dat; luc nay hieu ung mat dat va attitude dang handover.
 static const float TAKEOFF_SUPPORT_ALT_M     = 0.30f;
 static const float TAKEOFF_SUPPORT_TIME_S    = 1.50f;
 static const float TAKEOFF_SUPPORT_MARGIN_US = 5.0f;
+// Ga can de thoat mat dat cao hon ga bay tu do (bay 09:09: cat 30-40 us duoi ga
+// roi dat ma van tang toc len 0.9 m/s). Feed-forward = ga roi dat - muc nay.
+// Neu drone chim lai, khau I va P keo ga len trong TAKEOFF.
+static const float TAKEOFF_BREAKAWAY_US      = 30.0f;
+// Trong GROUND_TRANSITION, vz vuot muc nay thi ngung tang ga, khong cho den luc
+// xac nhan roi dat (xac nhan cham ~0.15 s, ga da du thua).
+static const float TAKEOFF_RAMP_HOLD_VZ_MPS  = 0.15f;
 // Task 4: chi ap dung khi con cham dat va trong handover ngay sau lift.
 static const float TAKEOFF_GROUND_MAX_TILT_DEG      = 8.0f;
 static const float TAKEOFF_GROUND_ABORT_ANGLE_DEG   = 12.0f;
@@ -235,13 +286,17 @@ static const float TAKEOFF_GROUND_ABORT_RATE_DPS    = 45.0f;
 static const float TAKEOFF_GROUND_ABORT_CONFIRM_S   = 0.10f;
 static const float TAKEOFF_LEVEL_SLEW_DEG_PER_S     = 3.0f;
 static const float TAKEOFF_GROUND_MOTOR_DELTA_US    = 50.0f;
+// Tren san yaw co dai rieng ngoai TAKEOFF_GROUND_MOTOR_DELTA_US: toi da muc nay
+// cong bu yaw tinh. Log 0xA41F1217: yaw chi con ~15 us sau pitch/roll, yaw PID
+// bao hoa +110 ma drone van quay -50..-60 do/s va truot 0.25 m truoc khi roi dat.
+static const float TAKEOFF_GROUND_YAW_MAX_US        = 40.0f;
 static const float TAKEOFF_ATTITUDE_TRANSFER_S      = 0.30f;
 static const float ALT_LAND_SLEW_MPS        = 0.08f;
 static const float ALT_LAND_NEAR_SLEW_MPS   = 0.04f;
 static const float ALT_LAND_NEAR_MAX_DOWN_MPS = 0.06f;
 static const float LAND_NEAR_GROUND_M       = 0.40f;
-static const float ALT_THROTTLE_UP_US_PER_S         = 350.0f;
-static const float ALT_THROTTLE_DOWN_US_PER_S       = 350.0f;
+static const float ALT_THROTTLE_UP_US_PER_S         = 600.0f;  // 350 -> 600 (0xA41F1212)
+static const float ALT_THROTTLE_DOWN_US_PER_S       = 600.0f;
 static const float LAND_THROTTLE_UP_US_PER_S        = 250.0f;
 static const float LAND_FALL_ARREST_UP_US_PER_S     = 250.0f;
 static const float LAND_FALL_ARREST_VZ_MPS          = -0.18f;
@@ -252,20 +307,32 @@ static const float LAND_THROTTLE_HEADROOM_US         = 50.0f;
 static const float LAND_NEAR_THROTTLE_HEADROOM_US    = 20.0f;
 static const float LAND_THROTTLE_MAX_US              = 1530.0f;
 static const float BLIND_THROTTLE_DOWN_US_PER_S     = 25.0f;
-static const float ALT_POS_KP               = 0.50f;  // Giam 0.70->0.50 de do gat do cao
+// 0.50 -> 0.80 (0xA41F1211): bay 09:24 drone roi tu 0.48 m vi vong do cao qua mem.
+// Bay 12:47 (0xA41F1219) dao dong 0.24..0.81 m chu ky 2.1 s voi ALT_POS_KP 1.30.
+static const float ALT_POS_KP               = 0.70f;  // 1.30 -> 0.70 (0xA41F1220)
 static const float ALT_POS_DEADBAND_M       = 0.015f;
 static const float ALT_VEL_DEADBAND_MPS     = 0.025f;
-static const float ALT_VEL_MAX_UP_MPS       = 0.22f;
-static const float ALT_VEL_MAX_DOWN_MPS     = 0.15f;  // Giam lai tu 0.25 de tranh lao xuong qua nhanh
-static const float ALT_VEL_ACCEL_UP_MPS2    = 0.30f;
-static const float ALT_VEL_ACCEL_DOWN_MPS2  = 0.35f;
-static const float ALT_VEL_KP_US_PER_MPS    = 50.0f;  // Giam tu 80->50 de giam yo-yo
-static const float ALT_VEL_KI_US_PER_M      = 40.0f;  // Giam tu 80->40 tranh I-term windup gay overshoot
+static const float ALT_VEL_MAX_UP_MPS       = 0.30f;  // 0.22 -> 0.30 (0xA41F1212)
+static const float ALT_VEL_MAX_DOWN_MPS     = 0.10f;  // Giam lai tu 0.25 de tranh lao xuong qua nhanh
+static const float ALT_VEL_ACCEL_UP_MPS2    = 0.60f;  // 0.30 -> 0.60 (0xA41F1212)
+static const float ALT_VEL_ACCEL_DOWN_MPS2  = 0.60f;
+// 50 -> 80 (0xA41F1211): roi 0.47 m/s chi tao +23 us. Yo-yo cu do setpoint keo theo z, da bo.
+static const float ALT_VEL_KP_US_PER_MPS    = 70.0f;  // 100 -> 70 (0xA41F1220)
+static const float ALT_VEL_KI_US_PER_M      = 40.0f;  // 80 -> 40 (0xA41F1220)
 static const float ALT_I_LIMIT_US           = 120.0f; // Tang 50->120 cho I-term du vung hoat dong
 static const float ALT_CORRECTION_UP_US     = 100.0f; // Tang 70->100 de keo drone len dut khoat
-static const float ALT_CORRECTION_DOWN_US   = 100.0f; // Tang 70->100 de ham drone rơi
+// 100 -> 60 (0xA41F1213): voi tre ~0.3 s, cat 75 us trong 0.4 s lam drone roi tu 0.44 m.
+static const float ALT_CORRECTION_DOWN_US   = 60.0f;
+// TAKEOFF: khong tich I am khi drone len nhanh hon lenh qua muc nay. Cu nhay
+// luc roi dat la dong luong, khong phai loi hover; tich vao I lam ga thap sai
+// huong khi roi. Chieu duong van tich (0xA41F1220): drone thap hon dich va
+// cham hon lenh thi I phai tang, neu khong se ket o 0.3 m nhu bay 12:47.
+static const float TAKEOFF_I_MAX_VERR_MPS   = 0.15f;
+// Touchdown bat dau ramp tu toi da (HOVER_THROTTLE + I) - muc nay, de drone vua
+// cham dat voi ga cao khong bat len lai (bay 09:45 bat len 0.77 m roi lat).
+static const float TOUCHDOWN_START_BELOW_HOVER_US = 40.0f;
 static const float ALT_HOLD_TOLERANCE_M     = 0.08f;
-static const float ALT_MAX_M                = 1.60f;
+static const float ALT_MAX_M                = 1.00f;
 static const float ALT_LANDED_M             = 0.10f;
 static const float ALT_LANDED_VZ_MPS        = 0.25f;
 static const float ALT_LANDED_CONFIRM_S     = 0.40f;
@@ -293,6 +360,8 @@ static const uint8_t ALT_SOURCE_FUSED        = 3;
 static const uint8_t ALT_SOURCE_COAST        = 4;
 static const uint8_t RANGE_VELOCITY_SAMPLES = 7;
 static const float RANGE_FILTER_TAU_S        = 0.06f;
+// Log 0xA41F1214: mau str=30 lam z tut 8 cm va vz -0.26 m/s trong 0.1 s.
+static const uint8_t RANGE_MIN_STRENGTH      = 60;
 static const float RANGE_VELOCITY_TAU_S      = 0.10f;
 static const float FUSION_BARO_HEIGHT_WEIGHT = 0.10f;
 static const float FUSION_BARO_VEL_WEIGHT    = 0.05f;
@@ -305,11 +374,15 @@ static const float BARO_INNOVATION_GATE_M    = 0.45f;
 // -- Giu vi tri ngang bang optical flow MTF01P --
 // Hai dong mapping nay PHAI duoc kiem tra bang cach day drone bang tay, khong canh.
 // Sau mapping: +forward = ve mui, +right = sang phai than drone.
-#define FLOW_SWAP_XY 0
-// MTF01P tra ve chuyen dong anh nen nguoc chieu van toc than drone.
-// Tra lai Y_SIGN = -1.0f (truoc do bi nham thanh +1.0f gay positive feedback)
-static const float FLOW_X_SIGN                    = -1.0f;
-static const float FLOW_Y_SIGN                    = +1.0f;
+// Thu tay 2026-12-08 (trang OLED THU DAU FLOW, log 20261208_121202) voi mapping
+// cu SWAP 0, X -1, Y +1: day ve mui ra TRAI, day sang trai ra TIEN. Nghia la
+// flowVelY = -forward, flowVelX = +right. Lac mui len xuong luc cam tay lam ca
+// vF va vR cung nhay (bu gyro tru nham truc), xac nhan hai truc bi trao. Mapping
+// cu la phan xa qua duong cheo: duong cheo truoc-phai/sau-trai bi hoi tiep duong
+// nen drone troi mot huong ma giu vi tri khong keo ve (bay 15, 16).
+#define FLOW_SWAP_XY 1
+static const float FLOW_X_SIGN                    = +1.0f;
+static const float FLOW_Y_SIGN                    = -1.0f;
 static const uint8_t FLOW_GOOD_STATUS             = 0x01;
 // Hysteresis quality: chi acquire khi q>=40, nhung sau khi da khoa thi giu
 // den q=30. Log A1117 co q dao dong 31..39 tai 0.8m, lam hold bat/tat va reset
@@ -318,7 +391,7 @@ static const uint8_t FLOW_MIN_QUALITY             = 40;
 static const uint8_t FLOW_KEEP_QUALITY            = 30;
 static const uint32_t FLOW_MIN_HEIGHT_MM          = 50;
 static const uint32_t FLOW_FRESH_MS               = 250;
-static const float FLOW_FILTER_TAU_S              = 0.12f;
+static const float FLOW_FILTER_TAU_S              = 0.08f;
 static const float FLOW_REFERENCE_HEIGHT_M        = 1.0f;
 static const float FLOW_CM_S_TO_M_S               = 0.01f;
 static const float FLOW_DEADBAND_MPS              = 0.010f;
@@ -331,6 +404,22 @@ static const float FLOW_MAX_SPEED_MPS             = 3.0f;
 #define FLOW_BIAS_TRACK_ENABLE 1
 static const float FLOW_BIAS_TRACK_TAU_S          = 3.0f;
 static const float FLOW_BIAS_TRACK_MAX_ALT_M      = 0.03f;
+// -- Trang OLED thu dau flow (TEST_PLAN B2 buoc 4) --
+// DISARMED va nhac drone cao hon FLOW_TEST_LIFT_ALT_M: OLED hien quang duong
+// flow tich phan trong truc than (khong xoay theo yaw). Dua ve mui phai ra TIEN,
+// dua sang phai phai ra PHAI. Dat xuong duoi FLOW_TEST_RESET_ALT_M thi ve 0.
+static const float FLOW_TEST_LIFT_ALT_M           = 0.15f;
+static const float FLOW_TEST_RESET_ALT_M          = 0.06f;
+static const float FLOW_TEST_SHOW_MIN_M           = 0.05f;   // nho hon: chua ket luan chieu
+// -- Thu motor bang tay (motor KHONG quay) --
+// DISARMED, cam drone cao hon FLOW_TEST_LIFT_ALT_M va giu yen MOTOR_PREVIEW_LOCK_S:
+// firmware chot moc (vi tri, cao do, huong) roi chay chuoi dieu khien bay that
+// (giu vi tri -> PID goc -> giu huong -> mixer) va mot luat giu cao chi co khau P
+// (cung hang so ALT_*). Ket qua chi hien len OLED va telemetry, ESC van o
+// IDLE_THROTTLE. Dat xuong duoi FLOW_TEST_RESET_ALT_M thi xoa moc.
+static const float MOTOR_PREVIEW_LOCK_S           = 1.0f;
+static const float MOTOR_PREVIEW_STILL_MPS        = 0.08f;   // |v flow|, |vz| duoi muc nay la yen
+static const float MOTOR_PREVIEW_STILL_DPS        = 15.0f;   // rate pitch/roll/yaw duoi muc nay la yen
 
 // -- Bu quay cho optical flow (rotation compensation) --
 // Khi than drone xoay pitch/roll, anh mat dat truot qua camera du drone khong
@@ -348,9 +437,17 @@ static const float FLOW_BIAS_TRACK_MAX_ALT_M      = 0.03f;
 //   Ngoc mui: camera quet ve truoc, mat dat troi ve sau nhu khi bay toi -> +1.
 //   Nghieng phai: camera quet sang trai, giong khi bay sang trai        -> -1.
 // Day la gia tri ly thuyet. Bai FLOWCAL (B4) phai cho gain cung dau, do lon
-// gan 1; neu nguoc dau thi doi dau o day.
+// gan 1; neu nguoc dau thi doi dau o day. Hai gain nay chi phu thuoc viec mat
+// MTF01P nhin xuong dat, khong phu thuoc cho dat tren than.
+// Thu tay 2026-12-08: lac mui cho he so -1.1 o truc bi trao, khop gain +1 sau khi sua truc.
 static const float FLOW_GYRO_GAIN_FWD   = 1.0f;   // ghep pitchRate -> forward
 static const float FLOW_GYRO_GAIN_RIGHT = -1.0f;  // ghep rollRate  -> right
+// MTF01P dat o dau drone, truoc tam bon motor mot doan FLOW_SENSOR_FORWARD_M.
+// Drone quay yaw toc do w (rad/s, nguoc kim dong ho duong, cung quy uoc yawRate)
+// thi mat flow truot sang trai w*d du tam drone dung yen:
+//   v_right_tam = v_right_do + w * d
+// Gia tri tam tinh, CAN DO LAI: tam bon truc motor -> tam ong kinh flow.
+static const float FLOW_SENSOR_FORWARD_M = 0.06f;
 // Gioi han duoi cua cos khi chia cos^2 (tuong ung 30 do).
 static const float FLOW_TILT_COS_MIN    = 0.866f;
 static const uint32_t FLOW_GYRO_DELAY_MS = 40;    // tre flow so voi gyro
@@ -377,20 +474,23 @@ static const float YAW_DRIFT_STILL_DPS  = 2.0f;   // nguong coi la dung yen
 // phep" 50 cm. Toc do/gain o he SI nen khong phu thuoc ALT_TARGET_M.
 static const float POS_HOLD_FLOW_CONFIRM_S         = 0.10f;
 // Kp toc do vi tri: 0.40/s tao acceleration diu hon; tranh kich dao dong.
-static const float POS_HOLD_KP_PER_S                = 0.40f;
+static const float POS_HOLD_KP_PER_S                = 0.80f;
 static const float POS_HOLD_MAX_VEL_MPS            = 0.35f;
-// Kp velocity->tilt: 4.5 deg/(m/s). I-term nho lam phong thuong nhung khong
-// gay windup manh khi sai so lon.
-static const float POS_HOLD_VEL_KP_DEG_PER_MPS     = 4.5f;
-static const float POS_HOLD_VEL_KI_DEG_PER_M       = 0.5f;
-static const float POS_HOLD_I_LIMIT_DEG            = 1.5f;
-// Goc bu toi da 3.5 deg: du de ham toc 0.35 m/s, khong gay dao dong con lac.
-static const float POS_HOLD_MAX_TILT_DEG           = 3.5f;
-// Slew goc 8 deg/s: thay doi mat 0.43 giay tu 0 den 3.5 deg, giam giat buoc.
-static const float POS_HOLD_TILT_SLEW_DEG_PER_S    = 8.0f;
+// Kp velocity->tilt (deg moi m/s sai so van toc).
+static const float POS_HOLD_VEL_KP_DEG_PER_MPS     = 8.0f;
+// Khau I bu luc day ngang co dinh: motor lap lech, moc level lech, lech accel.
+// Mo phong voi luc day tuong duong 5 do: KI 1.5 va I 4 do de drone dung yen o
+// 1.35 m (cang day, khong keo ve); KI 4, I 8 do, goc toi da 12 do thi lech
+// toi da 0.66 m roi ve 0.
+static const float POS_HOLD_VEL_KI_DEG_PER_M       = 4.0f;
+static const float POS_HOLD_I_LIMIT_DEG            = 8.0f;
+// Tong goc giu vi tri; I chiem toi da POS_HOLD_I_LIMIT_DEG, phan con lai cho P.
+static const float POS_HOLD_MAX_TILT_DEG           = 12.0f;
+// Toc do doi goc giu vi tri toi da (deg/s), tranh giat buoc.
+static const float POS_HOLD_TILT_SLEW_DEG_PER_S    = 30.0f;
 // Hold chi bat khi da len >= 0.25 m: tranh vong phan hoi duong khi leo nhanh
 // (attitude drift -> flow nhieu -> correction -> lean that -> drift tang).
-static const float POS_HOLD_MIN_ALT_M               = 0.25f;
+static const float POS_HOLD_MIN_ALT_M               = 0.12f;
 static const float POS_HOLD_ESTIMATE_LIMIT_M        = 2.0f;
 // Abort radius tang len 1.20 m: drone co du thoi gian tu sua truoc failsafe.
 static const float POS_HOLD_ABORT_RADIUS_M          = 1.20f;
@@ -398,8 +498,60 @@ static const float POS_HOLD_ABORT_SPEED_MPS         = 0.70f;
 // 0.25s thay vi 0.10s: tranh abort oan khi flow spike 1-2 frame.
 static const float POS_HOLD_ABORT_CONFIRM_S         = 0.25f;
 // Flight log A41F1104 cho thay dau cu lam velocity tang cung chieu correction.
-static const float POS_HOLD_PITCH_SIGN             = +1.0f;
+// Pitch duong = ngoc mui, nen phanh van toc toi (+forward) can pitch DUONG;
+// roll duong = nghieng phai, phanh van toc phai (+right) can roll AM. Hai truc
+// nguoc dau nhau. Log 0xA41F1214: vFR=+0.66 m/s toi, hold ra pitch -2.0 (chuc
+// mui) lam drone tang toc them ve truoc.
+static const float POS_HOLD_PITCH_SIGN             = -1.0f;
+
+// -- Hoc lech goc MPU bang flow (so sanh gia toc) --
+// Log 0xA41F1215: drone dung yen 7 s o cuoi day (flow 0) trong khi MPU bao
+// P +5..+7, R -3..-7, tuc goc MPU luc bay lech goc that 5..7 do. Bo quan sat
+// du doan gia toc ngang tu goc MPU (a_toi = -g*tan(P+b), a_phai = g*tan(R+b)),
+// so voi van toc flow do duoc, va hoc lech b. Setpoint tru b de goc THAT bang
+// goc mong muon. Gia tri hoc giu qua cac lan bay, chi xoa khi khoi dong lai.
+// 0xA41F1218: TAT. Log 11:14 cho thay sai so goc doi chieu trong 1..2 s, khong
+// phai mot lech co dinh; bo hoc trim hoc theo qua do leo/roi (+0.7/+1.4 do) roi
+// dung hoc khi drone nhanh hon ATT_TRIM_LEARN_MAX_SPEED_MPS. FLOW_AID_* sua goc
+// ngay trong bo uoc luong thay cho no.
+#define ATT_TRIM_LEARN_ENABLE 0
+static const float ATT_TRIM_OBS_L1_PER_S        = 2.3f;   // keo van toc du doan ve flow
+static const float ATT_TRIM_OBS_L2_DEG_PER_M    = 12.0f;  // toc do hoc lech, wn ~1.4 rad/s
+static const float ATT_TRIM_MAX_DEG             = 8.0f;
+static const float ATT_TRIM_LEARN_MAX_SPEED_MPS = 0.6f;   // nhanh hon: luc can khong con nho
+static const float ATT_TRIM_LEARN_MAX_RATE_DPS  = 30.0f;  // bu quay flow kem khi xoay nhanh
+static const float ATT_TRIM_INNOVATION_GATE_MPS = 0.5f;   // giat day/nhieu flow: dong bo lai
+static const float GRAVITY_MPS2                 = 9.80665f;
+static const float ATT_TRIM_SETPOINT_LIMIT_DEG  = 12.0f;
 static const float POS_HOLD_ROLL_SIGN              = +1.0f;
+
+// -- Goc nghieng co flow ho tro (uoc luong) --
+// Luc bay, accel do luc day cong gia toc thang, khong do trong luc. Drone nghieng
+// 5 do thi tang toc ngang g*tan(5 do) va accel van chi vuong goc voi mat canh,
+// nen Madgwick keo goc uoc luong ve 0 trong khi goc that van la 5 do. Vong giu
+// vi tri khi do ra lenh nghieng ma goc that khong theo: drone troi mot huong va
+// keo cang day. Log 0xA41F1217: setpoint va goc MPU lech nhau 3..4 do keo dai
+// 1.5 s, rung 1.3..3.6 g, accW 0.02..0.9.
+// Tu POS_HOLD_MIN_ALT_M tro len va khi flow tot:
+//   goc_do = goc tu accel - atan(gia toc ngang do bang flow / g)
+// Accel va goc uoc luong qua 2 tang loc FLOW_AID_MATCH_TAU_S de cung tre voi
+// dao ham van toc flow. Sai so (goc_do - goc uoc luong) keo goc ve qua gyro voi
+// FLOW_AID_GAIN_PER_S; buoc accel cua Madgwick tat trong luc nay. Luc keo cua
+// day buoc khong lam sai: accel do luc keo va flow do gia toc no gay ra.
+#define FLOW_AIDED_ATT_ENABLE 1
+static const float FLOW_AID_DERIV_TAU_S      = 0.10f;  // loc dao ham van toc flow
+static const float FLOW_AID_MATCH_TAU_S      = 0.12f;  // moi tang loc accel/goc uoc luong
+static const float FLOW_AID_GAIN_PER_S       = 1.5f;   // tau ~0.7 s
+static const float FLOW_AID_ERR_LIMIT_DEG    = 10.0f;
+static const float FLOW_AID_MAX_ACCEL_MPS2   = 5.0f;   // lon hon: bo qua mau (flow nhay)
+static const float FLOW_AID_MAX_RATE_DPS     = 120.0f;
+// Sai so lon keo dai nghia la flow va IMU mau thuan (dau FLOW_X/Y_SIGN sai, flow
+// hong): tat ho tro goc va giu vi tri, ha canh, chot den khi DISARM. Chi dem sau
+// FLOW_AID_FAULT_ARM_S ke tu luc bat ho tro. Mo phong: dau flow dung thi sai so
+// toi da ~2.4 do; dau flow sai thi sai so kep FLOW_AID_ERR_LIMIT_DEG.
+static const float FLOW_AID_FAULT_ERR_DEG    = 8.0f;
+static const float FLOW_AID_FAULT_S          = 0.6f;
+static const float FLOW_AID_FAULT_ARM_S      = 0.8f;
 
 // Trip theo SAI SO goc (muc tieu - thuc te) va phai keo dai, khong phai goc tuyet doi.
 static const float SAFE_ANGLE_ERR    = 45.0f;
@@ -423,9 +575,15 @@ static const int   TRIM_M1 = 0, TRIM_M2 = 0, TRIM_M3 = 0, TRIM_M4 = 0;
 // nay giam M1/M2 va tang M3/M4. Bu ramp theo collective de khong lam cac motor
 // tach nhau dot ngot luc ARM/idle; day la feed-forward moment, khong phai mot
 // lenh nghieng than drone. Can xac nhan/tinh chinh tren gia thu co day giu.
-static const float CG_PITCH_COMP_US_AT_HOVER = -8.0f;
+static const float CG_PITCH_COMP_US_AT_HOVER = 0.0f;
 static const float CG_ROLL_COMP_US_AT_HOVER  = 0.0f;
 static const float CG_COMP_MAX_US            = 30.0f;
+// Moment yaw tinh: moi lan bay yaw PID can khoang +50..+60 us (M1/M3 cao hon)
+// moi dung quay. Feed-forward theo collective de khau I khong phai tich lai
+// tu 0 sau moi lan rot khoi san. Duong = nang M1/M3. Log 0xA41F1217: tren 50 us
+// nay yaw PID con them trung binh +23..+35 us khi bay.
+static const float YAW_TORQUE_COMP_US_AT_HOVER = 75.0f;
+static const float YAW_TORQUE_COMP_MAX_US      = 100.0f;
 // Level target phai la 0 do. Dung angle trim de che CG lech se tu tao gia toc
 // ngang; moment tinh da duoc xu ly rieng boi CG_*_COMP o mixer.
 static const float PITCH_TRIM_DEG = 0.0f;
@@ -447,15 +605,15 @@ static const float ACC_DEV_ZERO = 0.25f;
 static const int16_t CLIP_LSB   = 32000;
 
 // -- PID --
-static const float ATT_US_PER_DEG = 3.0f;
+static const float ATT_US_PER_DEG = 5.0f;
 
 static const float PITCH_RATE_KP  = 1.5f;
-static const float PITCH_RATE_KI  = 0.40f;
+static const float PITCH_RATE_KI  = 1.20f;
 static const float PITCH_RATE_KD  = 0.04f;
 static const float PITCH_ANGLE_KP = ATT_US_PER_DEG / PITCH_RATE_KP;
 
 static const float ROLL_RATE_KP  = 1.5f;
-static const float ROLL_RATE_KI  = 0.40f;
+static const float ROLL_RATE_KI  = 1.20f;
 static const float ROLL_RATE_KD  = 0.04f;
 static const float ROLL_ANGLE_KP = ATT_US_PER_DEG / ROLL_RATE_KP;
 
@@ -473,9 +631,10 @@ static const float MAX_YAW_RATE = 160.0f;
 static const float ANGLE_ACCEL_MAX = 200.0f;
 
 static const float RATE_OUT_LIMIT  = 120.0f;
-static const float YAW_RATE_OUT_LIMIT = 70.0f;
-static const float RATE_I_LIMIT_PR = 20.0f;
-static const float RATE_I_LIMIT_YAW = 55.0f;
+// 70 -> 110, I 55 -> 90 (0xA41F1211): 3 lan bay yaw can 55-70 us de dung yen.
+static const float YAW_RATE_OUT_LIMIT = 110.0f;
+static const float RATE_I_LIMIT_PR = 60.0f;
+static const float RATE_I_LIMIT_YAW = 90.0f;
 
 static const float ITERM_RELAX_DEG  = 7.0f;
 static const float ITERM_RELAX_RATE = ITERM_RELAX_DEG * PITCH_ANGLE_KP;
@@ -632,7 +791,9 @@ typedef struct __attribute__((packed)) {
   int16_t  m1, m2, m3, m4;
   int16_t  throttle, hover, hoverTarget;
   uint16_t clip, rx, bad, lost;
-  char     reason[20];
+  // v7: 19 (18 ky tu). Ban v7 dau dung 20 lam goi 250 byte va sender khong
+  // nhan duoc goi nao; esp_now.h: do dai phai nho hon ESP_NOW_MAX_DATA_LEN.
+  char     reason[19];
 
   float    altitudeM, verticalSpeedMps, altitudeSetpointM;
   float    rangeAltitudeM, baroAltitudeM;
@@ -649,7 +810,7 @@ typedef struct __attribute__((packed)) {
   float    positionPitchDeg, positionRollDeg;
   uint16_t flowAgeMs;
   uint8_t  flowQuality;
-  uint8_t  flowReserved;
+  int8_t   flowAidPitchDeci;     // v7: 0.1 do, goc do (accel+flow) tru goc uoc luong
 
   // Telemetry v5: giu layout 248 byte cua v4, doi identity de ghep dung binary
   // position-hold da chuan hoa; van do duoc timing/sensor thay vi
@@ -662,10 +823,12 @@ typedef struct __attribute__((packed)) {
   uint16_t bmpRateHz10, bmpReadMaxUs, auxWaitMaxUs;
   uint16_t altitudeGapMaxUs, uartBacklogMax;
   uint16_t mtfBadCrc, mtfStale, bmpReadFail, auxLockMiss;
+  int8_t   flowAidRollDeci;      // v7: 0.1 do
+  uint8_t  flowAidPct;           // v7: % chu ky co flow ho tro goc trong cua so
 } TelemPacket;
 
-static_assert(sizeof(TelemPacket) == 248, "TelemPacket doi kich thuoc - sua sender_1m.ino!");
-static_assert(sizeof(TelemPacket) <= 250, "ESP-NOW toi da 250 byte/goi.");
+static_assert(sizeof(TelemPacket) == 249, "TelemPacket doi kich thuoc - sua sender_1m.ino!");
+static_assert(sizeof(TelemPacket) < ESP_NOW_MAX_DATA_LEN, "ESP-NOW: goi phai nho hon 250 byte.");
 
 typedef struct {
   float altitudeM;
@@ -725,6 +888,14 @@ typedef struct {
   float pitch, roll, yaw;
   int m1, m2, m3, m4;
   uint8_t phase;
+  // Trang thu dau flow.
+  float flowTestForwardM, flowTestRightM;
+  bool flowTestLifted;
+  // Trang thu motor (gia tri tinh, motor khong quay).
+  bool previewLocked;
+  float previewOffForwardM, previewOffRightM, previewOffAltM, previewOffYawDeg;
+  float previewTiltPitchDeg, previewTiltRollDeg, previewYawOut;
+  int previewM1, previewM2, previewM3, previewM4, previewThrottle, previewThrottleDelta;
 } OledSnap;
 void oledTask(void *arg);
 #endif
@@ -848,6 +1019,7 @@ static volatile bool  altitudeImuStill = false;
 // Core 1 ghi (moi control tick), core 0 doc de bu quay flow. float 32-bit
 // can le ghi/doc nguyen tu tren Xtensa; khong can khoa.
 static volatile float altitudeGyroPitchDps = 0.0f, altitudeGyroRollDps = 0.0f;
+static volatile float altitudeGyroYawDps = 0.0f;
 // cos^2 cua pitch va roll cho bu hinh hoc flow, core 1 ghi, core 0 doc.
 static volatile float altitudePitchCos2 = 1.0f, altitudeRollCos2 = 1.0f;
 static volatile bool  altitudeFlowCalAllowed = false;
@@ -858,6 +1030,9 @@ static float altitudeVelocitySetpointMps = 0.0f;
 static float altitudeIntegral = 0.0f;
 static float altitudeCorrectionUs = 0.0f;
 static float takeoffThrottleF = (float)MOTOR_MIN_US;
+// Feed-forward sau roi dat (ga roi dat - TAKEOFF_BREAKAWAY_US): moc cho san
+// support cua TAKEOFF.
+static float takeoffLiftThrottleUs = (float)MOTOR_MIN_US;
 static float takeoffElapsedS = 0.0f, phaseElapsedS = 0.0f;
 static float liftoffConfirmS = 0.0f, takeoffFallConfirmS = 0.0f;
 static float takeoffGroundAltitudeM = 0.0f;
@@ -883,6 +1058,35 @@ static int touchdownCapM3 = ESC_MAX_US, touchdownCapM4 = ESC_MAX_US;
 static float positionForwardM = 0.0f, positionRightM = 0.0f;
 static float positionIntegralForward = 0.0f, positionIntegralRight = 0.0f;
 static float positionPitchDeg = 0.0f, positionRollDeg = 0.0f;
+static float attTrimPitchDeg = 0.0f, attTrimRollDeg = 0.0f;   // goc that = goc MPU + trim
+#if ATT_TRIM_LEARN_ENABLE
+static float attTrimObsForward = 0.0f, attTrimObsRight = 0.0f;
+static bool  attTrimObsActive = false;
+#endif
+// Goc co flow ho tro: van toc flow da loc, accel va goc uoc luong qua 2 tang loc.
+static bool  flowAidActive = false;
+static float flowAidVelF = 0.0f, flowAidVelR = 0.0f;
+static float flowAidAx1 = 0.0f, flowAidAy1 = 0.0f, flowAidAz1 = 1.0f;
+static float flowAidAx2 = 0.0f, flowAidAy2 = 0.0f, flowAidAz2 = 1.0f;
+static float flowAidEstP1 = 0.0f, flowAidEstR1 = 0.0f, flowAidEstP2 = 0.0f, flowAidEstR2 = 0.0f;
+static float flowAidErrPDeg = 0.0f, flowAidErrRDeg = 0.0f;   // goc do - goc uoc luong
+static uint32_t flowAidActiveCount = 0;
+static float flowAidFaultS = 0.0f, flowAidActiveS = 0.0f;
+// Thu dau flow bang tay luc DISARMED (trang OLED).
+static float flowTestForwardM = 0.0f, flowTestRightM = 0.0f;
+static bool  flowTestLifted = false;
+// Thu motor bang tay luc DISARMED (MOTOR_PREVIEW_*). Chi de hien thi.
+static bool  motorPreviewLocked = false;
+static float motorPreviewStillS = 0.0f;
+static float motorPreviewRefForwardM = 0.0f, motorPreviewRefRightM = 0.0f;
+static float motorPreviewRefAltM = 0.0f, motorPreviewRefYawDeg = 0.0f;
+static float motorPreviewOffForwardM = 0.0f, motorPreviewOffRightM = 0.0f;  // truc than
+static float motorPreviewOffAltM = 0.0f, motorPreviewOffYawDeg = 0.0f;
+static float motorPreviewTiltPitchDeg = 0.0f, motorPreviewTiltRollDeg = 0.0f;
+static int   motorPreviewM1 = IDLE_THROTTLE, motorPreviewM2 = IDLE_THROTTLE;
+static int   motorPreviewM3 = IDLE_THROTTLE, motorPreviewM4 = IDLE_THROTTLE;
+static int   motorPreviewThrottle = IDLE_THROTTLE;
+static bool  flowAidFault = false;   // chot den khi DISARM
 static float positionYawReferenceDeg = 0.0f;
 static float positionFlowConfirmS = 0.0f;
 static float positionFlowLostS = 0.0f;
@@ -1156,7 +1360,7 @@ static void madgwick_gravity(const Madgwick *m, float *gx, float *gy, float *gz)
 #define MPU_REG_PWR_MGMT_1   0x6B
 #define MPU_REG_WHO_AM_I     0x75
 
-static const float ACCEL_SCALE = 8192.0f;   // LSB/g   @ +/-4g
+static const float ACCEL_SCALE = 4096.0f;   // LSB/g   @ +/-8g
 static const float GYRO_SCALE  = 65.5f;     // LSB/dps @ +/-500 do/s
 
 static bool mpuWrite(uint8_t reg, uint8_t val) {
@@ -1232,7 +1436,7 @@ static bool mpuInit() {
   delay(50);
   if (!mpuWrite(MPU_REG_CONFIG,       0x03)) return false; // DLPF 44Hz
   if (!mpuWrite(MPU_REG_GYRO_CONFIG,  0x08)) return false; // +/-500 do/s
-  if (!mpuWrite(MPU_REG_ACCEL_CONFIG, 0x08)) return false; // +/-4g
+  if (!mpuWrite(MPU_REG_ACCEL_CONFIG, 0x10)) return false; // +/-8g: rung dinh khi bay khong bao hoa
   if (!mpuWrite(MPU_REG_SMPLRT_DIV,   0x00)) return false; // 1kHz
   delay(50);
 
@@ -1247,7 +1451,7 @@ static bool mpuInit() {
   }
   Serial.printf("[MPU] WHO=0x%X DLPF=0x%X GYRO=0x%X ACCEL=0x%X DIV=0x%X\n",
                 who, rCfg, rGyro, rAcc, rDiv);
-  if (rCfg != 0x03 || rGyro != 0x08 || rAcc != 0x08 || rDiv != 0x00) {
+  if (rCfg != 0x03 || rGyro != 0x08 || rAcc != 0x10 || rDiv != 0x00) {
     Serial.println("[MPU] LOI: cau hinh doc lai khac gia tri da ghi!");
     return false;
   }
@@ -1652,6 +1856,7 @@ class AltitudeEstimator {
   static const uint8_t RATE_HIST_N = 160;
   uint32_t rateHistUs[RATE_HIST_N] = {};
   float rateHistPitch[RATE_HIST_N] = {}, rateHistRoll[RATE_HIST_N] = {};
+  float rateHistYaw[RATE_HIST_N] = {};
   uint8_t rateHistNext = 0, rateHistCount = 0;
 
   // FLOWCAL: hoi quy flow_do theo rate_tre*h cho nhieu do tre, chi khi DISARMED.
@@ -1763,7 +1968,7 @@ class AltitudeEstimator {
   }
 
   bool acceptRange(const MtfRangeFrame &f, float tiltCos) {
-    if (f.status != 0x01 || f.strength < 10 || f.distanceMm < 30 || f.distanceMm > 12000)
+    if (f.status != 0x01 || f.strength < RANGE_MIN_STRENGTH || f.distanceMm < 30 || f.distanceMm > 12000)
       return false;
     if (!isfinite(tiltCos)) return false;
     const float dt = lastRangeSensorMs ? (uint32_t)(f.sensorMs - lastRangeSensorMs) * 1e-3f
@@ -1803,12 +2008,14 @@ class AltitudeEstimator {
     rateHistUs[rateHistNext] = nowUs;
     rateHistPitch[rateHistNext] = altitudeGyroPitchDps;
     rateHistRoll[rateHistNext] = altitudeGyroRollDps;
+    rateHistYaw[rateHistNext] = altitudeGyroYawDps;
     rateHistNext = (uint8_t)((rateHistNext + 1) % RATE_HIST_N);
     if (rateHistCount < RATE_HIST_N) rateHistCount++;
   }
 
   // Mau moi nhat co timestamp <= targetUs; neu lich su ngan hon thi lay mau cu nhat.
-  bool ratesAt(uint32_t targetUs, float *pitchDps, float *rollDps) const {
+  bool ratesAt(uint32_t targetUs, float *pitchDps, float *rollDps,
+               float *yawDps = nullptr) const {
     if (!rateHistCount) return false;
     uint8_t idx = 0;
     for (uint8_t i = 1; i <= rateHistCount; i++) {
@@ -1817,6 +2024,7 @@ class AltitudeEstimator {
     }
     *pitchDps = rateHistPitch[idx];
     *rollDps = rateHistRoll[idx];
+    if (yawDps) *yawDps = isfinite(rateHistYaw[idx]) ? rateHistYaw[idx] : 0.0f;
     return isfinite(*pitchDps) && isfinite(*rollDps);
   }
 
@@ -1972,16 +2180,20 @@ class AltitudeEstimator {
 #if FLOW_CAL_ENABLE
     if (altitudeFlowCalAllowed) flowCalAdd(f.receivedUs, heightM, rawForwardMps, rawRightMps);
 #endif
-    float ratePitchDps = 0.0f, rateRollDps = 0.0f;
+    float ratePitchDps = 0.0f, rateRollDps = 0.0f, rateYawDps = 0.0f;
     const bool haveRates = ratesAt(f.receivedUs - FLOW_GYRO_DELAY_MS * 1000UL,
-                                   &ratePitchDps, &rateRollDps);
+                                   &ratePitchDps, &rateRollDps, &rateYawDps);
     const float rotForwardMps = haveRates
       ? FLOW_GYRO_GAIN_FWD * ratePitchDps * DEG_TO_RAD * heightM : 0.0f;
     const float rotRightMps = haveRates
       ? FLOW_GYRO_GAIN_RIGHT * rateRollDps * DEG_TO_RAD * heightM : 0.0f;
     // Chia cos^2: diem camera nhin thay chay nhanh hon khi drone dang nghieng.
     const float medF = flowMedianX.push((rawForwardMps - rotForwardMps) / altitudePitchCos2);
-    const float medR = flowMedianY.push((rawRightMps - rotRightMps) / altitudeRollCos2);
+    // MTF01P o dau drone: quay yaw lam mat flow truot ngang (lever arm).
+    const float leverRightMps = haveRates
+      ? rateYawDps * DEG_TO_RAD * FLOW_SENSOR_FORWARD_M : 0.0f;
+    const float medR = flowMedianY.push((rawRightMps - rotRightMps) / altitudeRollCos2 +
+                                        leverRightMps);
     const float alpha = 1.0f - expf(-constrain(dt, 0.001f, 0.25f) / FLOW_FILTER_TAU_S);
     if (!flowFilterInitialized) {
       flowEmaX = medF; flowEmaY = medR;
@@ -2521,6 +2733,11 @@ static float cgRollCompensation(float throttle) {
          cgCompensationScale(throttle);
 }
 
+static float yawTorqueCompensation(float throttle) {
+  return constrain(YAW_TORQUE_COMP_US_AT_HOVER, -YAW_TORQUE_COMP_MAX_US,
+                   YAW_TORQUE_COMP_MAX_US) * cgCompensationScale(throttle);
+}
+
 static void motor_mix(float throttle, float p_ctrl, float r_ctrl, float y_ctrl,
                       int *m1, int *m2, int *m3, int *m4) {
   // Altitude controller phai co quyen ha base toi MOTOR_MIN_US de LAND.
@@ -2586,29 +2803,43 @@ static void motorMixGroundLimited(float throttle, float p_ctrl, float r_ctrl, fl
   const int top = constrain((int)lroundf(throttle + TAKEOFF_GROUND_MOTOR_DELTA_US),
                             minT, normalMaxT);
 
-  float f1 = +p_ctrl + r_ctrl + y_ctrl;
-  float f2 = +p_ctrl - r_ctrl - y_ctrl;
-  float f3 = -p_ctrl - r_ctrl + y_ctrl;
-  float f4 = -p_ctrl + r_ctrl - y_ctrl;
-  const float peak = fmaxf(fmaxf(fabsf(f1), fabsf(f2)),
-                           fmaxf(fabsf(f3), fabsf(f4)));
-  const float scale = peak > TAKEOFF_GROUND_MOTOR_DELTA_US
-                    ? TAKEOFF_GROUND_MOTOR_DELTA_US / peak : 1.0f;
+  // Pitch/roll truoc: chi scale phan pitch/roll vao TAKEOFF_GROUND_MOTOR_DELTA_US.
+  float f1 = +p_ctrl + r_ctrl;
+  float f2 = +p_ctrl - r_ctrl;
+  float f3 = -p_ctrl - r_ctrl;
+  float f4 = -p_ctrl + r_ctrl;
+  const float peakPR = fmaxf(fmaxf(fabsf(f1), fabsf(f2)),
+                             fmaxf(fabsf(f3), fabsf(f4)));
+  const float scale = peakPR > TAKEOFF_GROUND_MOTOR_DELTA_US
+                    ? TAKEOFF_GROUND_MOTOR_DELTA_US / peakPR : 1.0f;
   f1 *= scale; f2 *= scale; f3 *= scale; f4 *= scale;
+  // Yaw co dai rieng: cap cheo M1/M3 len, M2/M4 xuong can bang pitch/roll nen
+  // khong lam lat drone tren san. Log 0xA41F1217: yaw chi lay phan con lai cua
+  // TAKEOFF_GROUND_MOTOR_DELTA_US (~15 us) nen drone quay -50 do/s tren san.
+  const float yawCap = TAKEOFF_GROUND_YAW_MAX_US + fabsf(yawTorqueCompensation(throttle));
+  const float yRoom = yawCap;
+  const float y = constrain(y_ctrl, -yRoom, yRoom);
+  f1 += y; f2 -= y; f3 += y; f4 -= y;
 
   const int r1 = (int)lroundf(throttle + f1) + TRIM_M1;
   const int r2 = (int)lroundf(throttle + f2) + TRIM_M2;
   const int r3 = (int)lroundf(throttle + f3) + TRIM_M3;
   const int r4 = (int)lroundf(throttle + f4) + TRIM_M4;
-  *m1 = constrain(r1, minT, top); *m2 = constrain(r2, minT, top);
-  *m3 = constrain(r3, minT, top); *m4 = constrain(r4, minT, top);
+  // top chan mot goc spool nhanh hon collective. Phan yaw nang ca cap cheo nen
+  // duoc cong vao tran cua cap do; trung binh bon motor van bang throttle.
+  const int yUp = (int)lroundf(fmaxf(0.0f, y));
+  const int yDown = (int)lroundf(fmaxf(0.0f, -y));
+  const int top13 = min(normalMaxT, top + yUp);
+  const int top24 = min(normalMaxT, top + yDown);
+  *m1 = constrain(r1, minT, top13); *m2 = constrain(r2, minT, top24);
+  *m3 = constrain(r3, minT, top13); *m4 = constrain(r4, minT, top24);
 
-  const bool clipped = scale < 0.999f || r1 < minT || r1 > top ||
-                       r2 < minT || r2 > top || r3 < minT || r3 > top ||
-                       r4 < minT || r4 > top;
+  const bool clipped = scale < 0.999f || fabsf(y_ctrl) > yRoom + 0.5f ||
+                       r1 < minT || r1 > top13 || r2 < minT || r2 > top24 ||
+                       r3 < minT || r3 > top13 || r4 < minT || r4 > top24;
   mixLimit.roll = mixLimit.pitch = mixLimit.yaw = clipped;
   mixLimit.thr_lo = r1 < minT || r2 < minT || r3 < minT || r4 < minT;
-  mixLimit.thr_hi = r1 > top || r2 > top || r3 > top || r4 > top;
+  mixLimit.thr_hi = r1 > top13 || r2 > top24 || r3 > top13 || r4 > top24;
 }
 
 // Bu ga theo goc nghieng: thanh phan thang dung cua luc day giam theo cos(tilt).
@@ -2718,6 +2949,12 @@ static void beginTouchdownDetection() {
   if (transitionPhase == PHASE_LAND_TOUCHDOWN_DETECTION ||
       transitionPhase == PHASE_LAND_MOTOR_RAMP_DOWN) return;
   captureLandingRampStart();
+  {
+    const int startCap = (int)lroundf((float)HOVER_THROTTLE + altitudeIntegral -
+                                      TOUCHDOWN_START_BELOW_HOVER_US);
+    if (landingRampStartThrottle > startCap)
+      landingRampStartThrottle = max(IDLE_THROTTLE, startCap);
+  }
   touchdownCapM1 = curM1; touchdownCapM2 = curM2;
   touchdownCapM3 = curM3; touchdownCapM4 = curM4;
   landedConfirmS = 0.0f;
@@ -3276,11 +3513,18 @@ static void telemPublish() {
 
   telemShared.vibX = vibX; telemShared.vibY = vibY; telemShared.vibZ = vibZ;
   telemShared.accW = accWAvg;
+  // 255 = ho tro goc da tat vi flow va IMU mau thuan (FLOW_AID_FAULT_*).
+  telemShared.flowAidPct = flowAidFault ? 255 : accWCount
+    ? (uint8_t)((flowAidActiveCount * 100UL + accWCount / 2) / accWCount) : 0;
 
-  telemShared.m1 = (int16_t)curM1; telemShared.m2 = (int16_t)curM2;
-  telemShared.m3 = (int16_t)curM3; telemShared.m4 = (int16_t)curM4;
+  // Thu motor bang tay: gui gia tri tinh (motor khong quay), reason "THU MOTOR (ao)".
+  const bool preview = mode == FS_DISARMED && motorPreviewLocked;
+  telemShared.m1 = (int16_t)(preview ? motorPreviewM1 : curM1);
+  telemShared.m2 = (int16_t)(preview ? motorPreviewM2 : curM2);
+  telemShared.m3 = (int16_t)(preview ? motorPreviewM3 : curM3);
+  telemShared.m4 = (int16_t)(preview ? motorPreviewM4 : curM4);
 
-  telemShared.throttle    = (int16_t)throttleCmd;
+  telemShared.throttle    = (int16_t)(preview ? motorPreviewThrottle : throttleCmd);
   telemShared.hover       = (int16_t)HOVER_THROTTLE;
   telemShared.hoverTarget = (int16_t)hoverTarget;
 
@@ -3289,12 +3533,13 @@ static void telemPublish() {
   telemShared.bad  = telemSat16(espnowBad);
   telemShared.lost = telemSat16(espnowLost);
 
-  strncpy(telemShared.reason, modeReason ? modeReason : "", sizeof(telemShared.reason) - 1);
+  const char *reasonText = preview ? "THU MOTOR (ao)" : modeReason;
+  strncpy(telemShared.reason, reasonText ? reasonText : "", sizeof(telemShared.reason) - 1);
   telemShared.reason[sizeof(telemShared.reason) - 1] = '\0';
 
   telemShared.altitudeM = altitudeNow.altitudeM;
   telemShared.verticalSpeedMps = altitudeNow.verticalSpeedMps;
-  telemShared.altitudeSetpointM = altitudeSetpointM;
+  telemShared.altitudeSetpointM = preview ? motorPreviewRefAltM : altitudeSetpointM;
   telemShared.rangeAltitudeM = altitudeNow.rangeAltitudeM;
   telemShared.baroAltitudeM = altitudeNow.baroAltitudeM;
   telemShared.altitudeCorrectionUs = (int16_t)lroundf(altitudeCorrectionUs);
@@ -3306,13 +3551,16 @@ static void telemPublish() {
   telemShared.transitionPhase = (uint8_t)transitionPhase;
   telemShared.flowForwardMps = altitudeNow.flowForwardMps;
   telemShared.flowRightMps = altitudeNow.flowRightMps;
-  telemShared.positionForwardM = positionForwardM;
-  telemShared.positionRightM = positionRightM;
-  telemShared.positionPitchDeg = positionPitchDeg;
-  telemShared.positionRollDeg = positionRollDeg;
+  telemShared.positionForwardM = preview ? positionForwardM - motorPreviewRefForwardM
+                                         : positionForwardM;
+  telemShared.positionRightM = preview ? positionRightM - motorPreviewRefRightM
+                                       : positionRightM;
+  telemShared.positionPitchDeg = preview ? motorPreviewTiltPitchDeg : positionPitchDeg;
+  telemShared.positionRollDeg = preview ? motorPreviewTiltRollDeg : positionRollDeg;
   telemShared.flowAgeMs = telemSat16(altitudeNow.flowAgeMs);
   telemShared.flowQuality = altitudeNow.flowQuality;
-  telemShared.flowReserved = 0;
+  telemShared.flowAidPitchDeci = (int8_t)constrain(lroundf(flowAidErrPDeg * 10.0f), -127L, 127L);
+  telemShared.flowAidRollDeci = (int8_t)constrain(lroundf(flowAidErrRDeg * 10.0f), -127L, 127L);
   telemShared.altitudeVelocitySetpointMps = altitudeVelocitySetpointMps;
   telemShared.altitudeIntegralUs = altitudeIntegral;
   telemShared.configSignature = FLIGHT_CONFIG_SIGNATURE;
@@ -3339,7 +3587,7 @@ static void telemPublish() {
   clipHold = clipCount;
 
   vibX = vibY = vibZ = 0.0f;
-  accWSum = 0.0f; accWCount = 0; clipCount = 0;
+  accWSum = 0.0f; accWCount = 0; clipCount = 0; flowAidActiveCount = 0;
 }
 
 static bool telemRead(TelemPacket *out) {
@@ -3395,7 +3643,7 @@ static const char *oledReasonName(const char *reason) {
   if (strstr(reason, "watchdog"))             return "WATCHDOG FAIL";
   if (strstr(reason, "mat link"))             return "LINK LOST";
   if (strstr(reason, "MTF01P mat"))           return "MTF LOST/STALE";
-  if (strstr(reason, "vuot tran cao"))        return "OVER ALT 1.60M";
+  if (strstr(reason, "vuot tran cao"))        return "OVER ALT MAX";
   if (strstr(reason, "qua thoi gian bay"))    return "FLIGHT TIMEOUT";
   if (strstr(reason, "khong phat hien"))      return "NO LIFT";
   if (strstr(reason, "takeoff timeout"))      return "TAKEOFF TIMEOUT";
@@ -3472,6 +3720,21 @@ static inline void oledPublish() {
   oledShared.m1 = curM1; oledShared.m2 = curM2;
   oledShared.m3 = curM3; oledShared.m4 = curM4;
   oledShared.phase = (uint8_t)transitionPhase;
+  oledShared.flowTestForwardM = flowTestForwardM;
+  oledShared.flowTestRightM = flowTestRightM;
+  oledShared.flowTestLifted = flowTestLifted;
+  oledShared.previewLocked = mode == FS_DISARMED && motorPreviewLocked;
+  oledShared.previewOffForwardM = motorPreviewOffForwardM;
+  oledShared.previewOffRightM = motorPreviewOffRightM;
+  oledShared.previewOffAltM = motorPreviewOffAltM;
+  oledShared.previewOffYawDeg = motorPreviewOffYawDeg;
+  oledShared.previewTiltPitchDeg = motorPreviewTiltPitchDeg;
+  oledShared.previewTiltRollDeg = motorPreviewTiltRollDeg;
+  oledShared.previewYawOut = lastY;
+  oledShared.previewM1 = motorPreviewM1; oledShared.previewM2 = motorPreviewM2;
+  oledShared.previewM3 = motorPreviewM3; oledShared.previewM4 = motorPreviewM4;
+  oledShared.previewThrottle = motorPreviewThrottle;
+  oledShared.previewThrottleDelta = motorPreviewThrottle - HOVER_THROTTLE;
   __sync_synchronize();
   oledSeq = oledSeq + 1;
 }
@@ -3488,6 +3751,21 @@ static bool oledRead(OledSnap *out) {
   return false;
 }
 
+// Mot dong chu to (10 ky tu): chieu theo dau, roi do lon quang duong (m).
+static void oledFlowTestLine(char *buf, size_t n, float meters,
+                             const char *positiveWord, const char *negativeWord) {
+  const float mag = fminf(fabsf(meters), 9.99f);
+  const char *word = fabsf(meters) < FLOW_TEST_SHOW_MIN_M ? "----"
+                   : (meters > 0.0f ? positiveWord : negativeWord);
+  snprintf(buf, n, "%s %4.2fm", word, mag);
+}
+
+// Chu 4 ky tu theo dau cua v; nho hon minAbs thi "----".
+static const char *oledDirWord(float v, const char *positiveWord, const char *negativeWord,
+                               float minAbs) {
+  return fabsf(v) < minAbs ? "----" : (v > 0.0f ? positiveWord : negativeWord);
+}
+
 void oledTask(void *arg) {
   (void)arg;
   if (!auxI2cMutex) {
@@ -3500,7 +3778,69 @@ void oledTask(void *arg) {
                 (unsigned)uxTaskPriorityGet(NULL));
   OledSnap s;
   for (;;) {
-    if (oledLive && oledRead(&s) && oledOK) {
+    if (oledRead(&s) && oledOK && s.mode == FS_DISARMED && s.previewLocked) {
+      // Trang thu motor. Moi dong: lech so voi moc -> lenh keo ve.
+      // Goc lenh duong (ngoc mui) lam drone lui ve sau nen ghi LUI.
+      char line[24];
+      display.clearDisplay();
+      display.setCursor(0, 0);
+      display.setTextSize(1);
+      snprintf(line, sizeof(line), "THU MOTOR ao  Q:%3u", (unsigned)s.flowQuality);
+      display.println(line);
+      snprintf(line, sizeof(line), "%s%3.0fcm->%s%4.1f",
+               oledDirWord(s.previewOffForwardM, "TIEN", "LUI ", 0.02f),
+               fminf(fabsf(s.previewOffForwardM) * 100.0f, 999.0f),
+               oledDirWord(s.previewTiltPitchDeg, "LUI ", "TIEN", 0.05f),
+               fminf(fabsf(s.previewTiltPitchDeg), 99.9f));
+      display.println(line);
+      snprintf(line, sizeof(line), "%s%3.0fcm->%s%4.1f",
+               oledDirWord(s.previewOffRightM, "PHAI", "TRAI", 0.02f),
+               fminf(fabsf(s.previewOffRightM) * 100.0f, 999.0f),
+               oledDirWord(s.previewTiltRollDeg, "PHAI", "TRAI", 0.05f),
+               fminf(fabsf(s.previewTiltRollDeg), 99.9f));
+      display.println(line);
+      snprintf(line, sizeof(line), "%s%3.0fcm->GA%+5d",
+               oledDirWord(s.previewOffAltM, "CAO ", "THAP", 0.01f),
+               fminf(fabsf(s.previewOffAltM) * 100.0f, 999.0f), s.previewThrottleDelta);
+      display.println(line);
+      snprintf(line, sizeof(line), "XOAY%+4.0fd->Y%+5.0f",
+               constrain(s.previewOffYawDeg, -999.0f, 999.0f),
+               constrain(s.previewYawOut, -9999.0f, 9999.0f));
+      display.println(line);
+      snprintf(line, sizeof(line), "M1 %4d    M2 %4d", s.previewM1, s.previewM2);
+      display.println(line);
+      snprintf(line, sizeof(line), "M4 %4d    M3 %4d", s.previewM4, s.previewM3);
+      display.println(line);
+      snprintf(line, sizeof(line), "P%+5.1f R%+5.1f G%4d", s.pitch, s.roll, s.previewThrottle);
+      display.print(line);
+      if (xSemaphoreTake(auxI2cMutex, 0) == pdTRUE) {
+        display.display();
+        xSemaphoreGive(auxI2cMutex);
+      }
+    } else if (oledRead(&s) && oledOK && s.mode == FS_DISARMED && s.flowTestLifted) {
+      // Trang thu dau flow: chu to, chieu viet bang chu de khoi nham dau.
+      char line[24];
+      display.clearDisplay();
+      display.setCursor(0, 0);
+      display.setTextSize(1);
+      snprintf(line, sizeof(line), "THU DAU FLOW  Q:%3u", (unsigned)s.flowQuality);
+      display.println(line);
+      display.setTextSize(2);
+      oledFlowTestLine(line, sizeof(line), s.flowTestForwardM, "TIEN", "LUI ");
+      display.println(line);
+      oledFlowTestLine(line, sizeof(line), s.flowTestRightM, "PHAI", "TRAI");
+      display.println(line);
+      display.setTextSize(1);
+      snprintf(line, sizeof(line), "v %+.2f/%+.2f m/s%s", s.flowForwardMps, s.flowRightMps,
+               s.flowFresh ? "" : " X");
+      display.println(line);
+      display.println("Mui->TIEN Phai->PHAI");
+      display.print("Yen 1s: THU MOTOR");
+      if (xSemaphoreTake(auxI2cMutex, 0) == pdTRUE) {
+        display.display();
+        xSemaphoreGive(auxI2cMutex);
+      }
+    } else if (oledLive && oledRead(&s) && oledOK) {
       // Trang truc tiep. Bo tri motor theo vi tri that: hang tren la mui.
       char line[24];
       display.clearDisplay();
@@ -3766,7 +4106,8 @@ void setup() {
   Serial.printf("[CFG] VERTICAL: takeoff sp %.2fm/s, vz up/down %.2f/%.2fm/s, accel %.2f/%.2fm/s2.\n",
                 ALT_SETPOINT_SLEW_MPS, ALT_VEL_MAX_UP_MPS, ALT_VEL_MAX_DOWN_MPS,
                 ALT_VEL_ACCEL_UP_MPS2, ALT_VEL_ACCEL_DOWN_MPS2);
-  Serial.printf("[CFG] FLOW gyro comp FWD/RIGHT=%+.2f/%+.2f delay %lums%s | FLOWCAL=%d\n",
+  Serial.printf("[CFG] FLOW map SWAP=%d X=%+.0f Y=%+.0f | gyro comp FWD/RIGHT=%+.2f/%+.2f delay %lums%s | FLOWCAL=%d\n",
+                FLOW_SWAP_XY, FLOW_X_SIGN, FLOW_Y_SIGN,
                 FLOW_GYRO_GAIN_FWD, FLOW_GYRO_GAIN_RIGHT,
                 (unsigned long)FLOW_GYRO_DELAY_MS,
                 (FLOW_GYRO_GAIN_FWD == 0.0f && FLOW_GYRO_GAIN_RIGHT == 0.0f)
@@ -3824,6 +4165,109 @@ static void checkAttitudeError(float dt) {
   }
 }
 
+// Goc pitch/roll suy tu mot vecto accel, cung cong thuc va offset level nhu goc
+// uoc luong trong estimateAttitude().
+static void accelTiltDeg(float ax, float ay, float az, float *pitchDeg, float *rollDeg) {
+#if MPU_MOUNT_Y_FORWARD
+  *pitchDeg = atan2f( ay, sqrtf(ax * ax + az * az)) * RAD_TO_DEG - pitchOffset;
+  *rollDeg  = atan2f(-ax, az) * RAD_TO_DEG - rollOffset;
+#else
+  *pitchDeg = atan2f( ax, sqrtf(ay * ay + az * az)) * RAD_TO_DEG - pitchOffset;
+  *rollDeg  = atan2f( ay, az) * RAD_TO_DEG - rollOffset;
+#endif
+}
+
+// Tra ve true khi flow dang sua goc; khi do Madgwick bo buoc accel.
+// Accel do (gia toc thang - trong luc). Gia toc ngang lay tu dao ham van toc
+// flow, nen goc that: pitch = pitch_accel - atan(aF/g), roll = roll_accel + atan(aR/g).
+// Kiem chung dau: bay toi thi accel Y tang nhu khi ngoc mui; sang phai thi accel
+// X tang nhu khi nghieng trai.
+static bool updateFlowAidedTilt(float axf, float ayf, float azf, float rateMaxDps,
+                                float dt, float *corrPitchDps, float *corrRollDps) {
+  *corrPitchDps = *corrRollDps = 0.0f;
+#if FLOW_AIDED_ATT_ENABLE
+  if (mode == FS_DISARMED) { flowAidFault = false; flowAidFaultS = 0.0f; }
+  const bool aidOk = !flowAidFault && airborne() &&
+                     !(mode == FS_TAKEOFF && !takeoffLiftConfirmed) &&
+                     altitudeNow.flowFresh && altitudeNow.rangeFresh &&
+                     altitudeNow.altitudeM >= POS_HOLD_MIN_ALT_M &&
+                     rateMaxDps < FLOW_AID_MAX_RATE_DPS;
+  if (!aidOk) {
+    flowAidActive = false;
+    flowAidErrPDeg = flowAidErrRDeg = 0.0f;
+    return false;
+  }
+  const float vF = altitudeNow.flowForwardMps;
+  const float vR = altitudeNow.flowRightMps;
+  if (!flowAidActive) {
+    // Bat dau tu trang thai hien tai: gia toc 0, loc accel dat bang vecto trong
+    // luc cua uoc luong (mot mau accel luc rung co the lech hang chuc do).
+    float gvx, gvy, gvz;
+    madgwick_gravity(&ahrs, &gvx, &gvy, &gvz);
+    flowAidVelF = vF; flowAidVelR = vR;
+    flowAidAx1 = flowAidAx2 = gvx;
+    flowAidAy1 = flowAidAy2 = gvy;
+    flowAidAz1 = flowAidAz2 = gvz;
+    flowAidEstP1 = flowAidEstP2 = pitch;
+    flowAidEstR1 = flowAidEstR2 = roll;
+    flowAidActiveS = 0.0f;
+    flowAidFaultS = 0.0f;
+    flowAidActive = true;
+  }
+  flowAidActiveCount++;
+  flowAidActiveS += dt;
+
+  // Dao ham van toc flow trong truc than. Than quay yaw (duong = CCW) lam vecto
+  // van toc co dinh doi huong trong truc than: a = dv/dt + w x v.
+  const float kd = 1.0f - expf(-dt / FLOW_AID_DERIV_TAU_S);
+  const float prevVelF = flowAidVelF, prevVelR = flowAidVelR;
+  flowAidVelF += kd * (vF - flowAidVelF);
+  flowAidVelR += kd * (vR - flowAidVelR);
+  const float wz = yawRate * DEG_TO_RAD;
+  const float aF = (flowAidVelF - prevVelF) / dt + wz * flowAidVelR;
+  const float aR = (flowAidVelR - prevVelR) / dt - wz * flowAidVelF;
+
+  // Hai tang loc cho accel va goc uoc luong: tre ~0.24 s, bang tre cua chuoi
+  // flow (cam bien + median + FLOW_FILTER_TAU_S + FLOW_AID_DERIV_TAU_S).
+  // Loc cung loai bo phan lon rung.
+  const float km = 1.0f - expf(-dt / FLOW_AID_MATCH_TAU_S);
+  flowAidAx1 += km * (axf - flowAidAx1); flowAidAx2 += km * (flowAidAx1 - flowAidAx2);
+  flowAidAy1 += km * (ayf - flowAidAy1); flowAidAy2 += km * (flowAidAy1 - flowAidAy2);
+  flowAidAz1 += km * (azf - flowAidAz1); flowAidAz2 += km * (flowAidAz1 - flowAidAz2);
+  flowAidEstP1 += km * (pitch - flowAidEstP1); flowAidEstP2 += km * (flowAidEstP1 - flowAidEstP2);
+  flowAidEstR1 += km * (roll - flowAidEstR1);  flowAidEstR2 += km * (flowAidEstR1 - flowAidEstR2);
+
+  if (fabsf(aF) > FLOW_AID_MAX_ACCEL_MPS2 || fabsf(aR) > FLOW_AID_MAX_ACCEL_MPS2 ||
+      !isfinite(aF) || !isfinite(aR)) {
+    // Flow nhay: giu goc theo gyro trong chu ky nay, khong de Madgwick keo ve accel.
+    return true;
+  }
+  float accP, accR;
+  accelTiltDeg(flowAidAx2, flowAidAy2, flowAidAz2, &accP, &accR);
+  const float measP = accP - atanf(aF / GRAVITY_MPS2) * RAD_TO_DEG;
+  const float measR = accR + atanf(aR / GRAVITY_MPS2) * RAD_TO_DEG;
+  flowAidErrPDeg = constrain(measP - flowAidEstP2, -FLOW_AID_ERR_LIMIT_DEG, FLOW_AID_ERR_LIMIT_DEG);
+  flowAidErrRDeg = constrain(measR - flowAidEstR2, -FLOW_AID_ERR_LIMIT_DEG, FLOW_AID_ERR_LIMIT_DEG);
+  const bool bigErr = fmaxf(fabsf(flowAidErrPDeg), fabsf(flowAidErrRDeg)) > FLOW_AID_FAULT_ERR_DEG;
+  flowAidFaultS = (bigErr && flowAidActiveS >= FLOW_AID_FAULT_ARM_S) ? flowAidFaultS + dt : 0.0f;
+  if (flowAidFaultS >= FLOW_AID_FAULT_S) {
+    // Flow khong tin duoc: tat ca ho tro goc lan giu vi tri, ha canh.
+    flowAidFault = true;
+    flowAidActive = false;
+    Serial.printf("[AID] Flow va IMU mau thuan %.1f/%.1f do trong %.1fs: tat ho tro goc.\n",
+                  flowAidErrPDeg, flowAidErrRDeg, flowAidFaultS);
+    startLanding(true, "flow/IMU mau thuan");
+    return false;
+  }
+  *corrPitchDps = FLOW_AID_GAIN_PER_S * flowAidErrPDeg;
+  *corrRollDps = FLOW_AID_GAIN_PER_S * flowAidErrRDeg;
+  return true;
+#else
+  (void)axf; (void)ayf; (void)azf; (void)rateMaxDps; (void)dt;
+  return false;
+#endif
+}
+
 static void estimateAttitude(const ImuSample *m, float dt) {
   float gcx = m->gx - gyroBiasX;
   float gcy = m->gy - gyroBiasY;
@@ -3844,8 +4288,21 @@ static void estimateAttitude(const ImuSample *m, float dt) {
   float wBias = (mode == FS_DISARMED && accW >= 1.0f && rateMax < BIAS_LEARN_MAX_RATE)
               ? 1.0f : 0.0f;
 
-  madgwick_update(&ahrs, gcx * DEG_TO_RAD, gcy * DEG_TO_RAD, gcz * DEG_TO_RAD,
-                  axf, ayf, azf, accW, wBias, dt);
+  // Goc co flow ho tro: sai so goc dua vao Madgwick nhu mot toc do quay them,
+  // chi cho buoc tich phan cua AHRS; rate PID van dung gyro goc.
+  float corrPitchDps = 0.0f, corrRollDps = 0.0f;
+  float madgwickW = accW;
+  if (updateFlowAidedTilt(axf, ayf, azf, rateMax, dt, &corrPitchDps, &corrRollDps))
+    madgwickW = 0.0f;
+  float ahrsGx = gcx, ahrsGy = gcy;
+#if MPU_MOUNT_Y_FORWARD
+  ahrsGx += corrPitchDps; ahrsGy += corrRollDps;
+#else
+  ahrsGy -= corrPitchDps; ahrsGx += corrRollDps;
+#endif
+
+  madgwick_update(&ahrs, ahrsGx * DEG_TO_RAD, ahrsGy * DEG_TO_RAD, gcz * DEG_TO_RAD,
+                  axf, ayf, azf, madgwickW, wBias, dt);
   const float biasMaxRad = GYRO_ONLINE_BIAS_MAX_DPS * DEG_TO_RAD;
   ahrs.bx = constrain(ahrs.bx, -biasMaxRad, biasMaxRad);
   ahrs.by = constrain(ahrs.by, -biasMaxRad, biasMaxRad);
@@ -3935,7 +4392,7 @@ static void updateAltitudeSafety(float dt) {
 
   if ((mode == FS_TAKEOFF || mode == FS_ALT_HOLD) &&
       altitudeNow.source && altitudeNow.altitudeM > ALT_MAX_M)
-    startLanding(true, "vuot tran cao 1.60m");
+    startLanding(true, "vuot tran cao ALT_MAX_M");
 
   if ((mode == FS_TAKEOFF || mode == FS_ALT_HOLD) && flightStartMs &&
       (uint32_t)(millis() - flightStartMs) > (uint32_t)(MAX_FLIGHT_S * 1000.0f))
@@ -3969,6 +4426,21 @@ static void updateAltitudeSafety(float dt) {
 // Odometry tiep tuc theo moc nay ca khi DISARMED; vi vay khong di chuyen drone
 // sau calib neu muon diem calib la diem giu. Mat flow chi dong bang estimate,
 // khong duoc phep am tham tao moc moi.
+// Tich phan van toc flow truc than khi drone duoc cam tay luc DISARMED.
+static void updateFlowSignTest(float dt) {
+  if (mode != FS_DISARMED || !altitudeNow.calibrated ||
+      altitudeNow.altitudeM < FLOW_TEST_RESET_ALT_M) {
+    flowTestLifted = false;
+    flowTestForwardM = flowTestRightM = 0.0f;
+    return;
+  }
+  if (altitudeNow.altitudeM >= FLOW_TEST_LIFT_ALT_M) flowTestLifted = true;
+  if (flowTestLifted && altitudeNow.flowFresh) {
+    flowTestForwardM += altitudeNow.flowForwardMps * dt;
+    flowTestRightM += altitudeNow.flowRightMps * dt;
+  }
+}
+
 static void updateHorizontalOdometry(float dt) {
   if (!altitudeNow.calibrated) {
     if (positionReferenceInitialized) resetHorizontalReference();
@@ -3985,11 +4457,17 @@ static void updateHorizontalOdometry(float dt) {
   }
   if (!altitudeNow.flowFresh) return;
 
+  // yawHeading tang khi quay nguoc kim dong ho (gcz, chip Z huong len). Drone quay
+  // trai psi thi mui lech trai so voi moc: than -> moc
+  //   F_moc =  cos(psi) * F_than + sin(psi) * R_than
+  //   R_moc = -sin(psi) * F_than + cos(psi) * R_than
+  // Truoc 0xA41F1219 dau sin bi nguoc: sai so xoay bang 2*psi. Moc yaw lay lai luc
+  // roi dat; bay 15/16 yaw doi toi 13/20 do sau do, tuc lech 26/40 do.
   const float yawDelta = wrap180(yawHeading - positionYawReferenceDeg) * DEG_TO_RAD;
   const float cy = cosf(yawDelta), sy = sinf(yawDelta);
-  const float velocityRefForward = cy * altitudeNow.flowForwardMps -
+  const float velocityRefForward = cy * altitudeNow.flowForwardMps +
                                    sy * altitudeNow.flowRightMps;
-  const float velocityRefRight = sy * altitudeNow.flowForwardMps +
+  const float velocityRefRight = -sy * altitudeNow.flowForwardMps +
                                  cy * altitudeNow.flowRightMps;
   positionForwardM += velocityRefForward * dt;
   positionRightM += velocityRefRight * dt;
@@ -4011,6 +4489,38 @@ static void applyHorizontalSetpoint(float basePitchDeg, float baseRollDeg,
   const float limit = fmaxf(POS_HOLD_MAX_TILT_DEG, totalLimitDeg);
   pitchSetpoint = constrain(basePitchDeg + positionPitchDeg, -limit, limit);
   rollSetpoint = constrain(baseRollDeg + positionRollDeg, -limit, limit);
+}
+
+// Sai so van toc (truc than, m/s) cua vong giu vi tri. posForwardM/posRightM la
+// vi tri so voi moc, trong truc moc (yaw luc calib). Dung chung cho bay that va
+// trang thu motor de hai noi cung mot luat.
+static void positionVelocityError(float posForwardM, float posRightM,
+                                  float *errorForward, float *errorRight) {
+  const float yawDelta = wrap180(yawHeading - positionYawReferenceDeg) * DEG_TO_RAD;
+  const float cy = cosf(yawDelta), sy = sinf(yawDelta);
+
+  // Sai so bang met nhan gain 1/s thanh velocity m/s. Khong chia cho target
+  // cao do: do cao va dung sai vi tri ngang la hai dai luong doc lap.
+  float desiredRefForward = -POS_HOLD_KP_PER_S * posForwardM;
+  float desiredRefRight = -POS_HOLD_KP_PER_S * posRightM;
+  const float desiredMagnitude = hypotf(desiredRefForward, desiredRefRight);
+  if (desiredMagnitude > POS_HOLD_MAX_VEL_MPS) {
+    const float velocityScale = POS_HOLD_MAX_VEL_MPS / desiredMagnitude;
+    desiredRefForward *= velocityScale;
+    desiredRefRight *= velocityScale;
+  }
+  // Truc moc -> than (nghich dao phep xoay trong updateHorizontalOdometry).
+  const float desiredForward = cy * desiredRefForward - sy * desiredRefRight;
+  const float desiredRight = sy * desiredRefForward + cy * desiredRefRight;
+  *errorForward = desiredForward - altitudeNow.flowForwardMps;
+  *errorRight = desiredRight - altitudeNow.flowRightMps;
+}
+
+// Quality vua qua nguong dat 40% tham quyen; quality >=70 dat 100%.
+static float positionFlowConfidence() {
+  return constrain(
+    0.40f + ((float)altitudeNow.flowQuality - (float)FLOW_MIN_QUALITY) / 50.0f,
+    0.35f, 1.0f);
 }
 
 // Optical flow da la m/s bat bien theo target cao do. Vong
@@ -4070,24 +4580,8 @@ static void updatePositionHold(float dt, bool suppressHold,
     positionHoldActive = true;
   }
 
-  const float yawDelta = wrap180(yawHeading - positionYawReferenceDeg) * DEG_TO_RAD;
-  const float cy = cosf(yawDelta), sy = sinf(yawDelta);
-
-  // Sai so bang met nhan gain 1/s thanh velocity m/s. Khong chia cho target
-  // cao do: do cao va dung sai vi tri ngang la hai dai luong doc lap.
-  float desiredRefForward = -POS_HOLD_KP_PER_S * positionForwardM;
-  float desiredRefRight = -POS_HOLD_KP_PER_S * positionRightM;
-  const float desiredMagnitude = hypotf(desiredRefForward, desiredRefRight);
-  if (desiredMagnitude > POS_HOLD_MAX_VEL_MPS) {
-    const float velocityScale = POS_HOLD_MAX_VEL_MPS / desiredMagnitude;
-    desiredRefForward *= velocityScale;
-    desiredRefRight *= velocityScale;
-  }
-  // Truc co dinh -> body de so sanh voi velocity flow hien tai.
-  const float desiredForward = cy * desiredRefForward + sy * desiredRefRight;
-  const float desiredRight = -sy * desiredRefForward + cy * desiredRefRight;
-  const float errorForward = desiredForward - altitudeNow.flowForwardMps;
-  const float errorRight = desiredRight - altitudeNow.flowRightMps;
+  float errorForward, errorRight;
+  positionVelocityError(positionForwardM, positionRightM, &errorForward, &errorRight);
 
   float rawForward = POS_HOLD_VEL_KP_DEG_PER_MPS * errorForward + positionIntegralForward;
   float rawRight = POS_HOLD_VEL_KP_DEG_PER_MPS * errorRight + positionIntegralRight;
@@ -4103,10 +4597,7 @@ static void updatePositionHold(float dt, bool suppressHold,
 
   rawForward = POS_HOLD_VEL_KP_DEG_PER_MPS * errorForward + positionIntegralForward;
   rawRight = POS_HOLD_VEL_KP_DEG_PER_MPS * errorRight + positionIntegralRight;
-  // Quality vua qua nguong dat 40% tham quyen; quality >=70 dat 100%.
-  const float flowConfidence = constrain(
-    0.40f + ((float)altitudeNow.flowQuality - (float)FLOW_MIN_QUALITY) / 50.0f,
-    0.35f, 1.0f);
+  const float flowConfidence = positionFlowConfidence();
   const float targetPitch = POS_HOLD_PITCH_SIGN * flowConfidence * authorityScale *
     constrain(rawForward, -POS_HOLD_MAX_TILT_DEG, POS_HOLD_MAX_TILT_DEG);
   const float targetRoll = POS_HOLD_ROLL_SIGN * flowConfidence * authorityScale *
@@ -4114,6 +4605,158 @@ static void updatePositionHold(float dt, bool suppressHold,
   positionPitchDeg += constrain(targetPitch - positionPitchDeg, -tiltStep, tiltStep);
   positionRollDeg += constrain(targetRoll - positionRollDeg, -tiltStep, tiltStep);
   applyHorizontalSetpoint(basePitchDeg, baseRollDeg, totalLimitDeg);
+}
+
+// ---------------------------------------------------------------------------
+// Thu motor bang tay (MOTOR_PREVIEW_*). Chi tinh, khong ghi ESC.
+// PID goc va yaw dung ban sao rieng de trang thai PID bay that khong doi.
+// ---------------------------------------------------------------------------
+static CascadedAxis previewPitchAxis, previewRollAxis;
+static PIDController previewYawPid;
+static MixLimits previewMixLimit = {};
+
+static void motorPreviewReset() {
+  motorPreviewLocked = false;
+  motorPreviewStillS = 0.0f;
+  motorPreviewTiltPitchDeg = motorPreviewTiltRollDeg = 0.0f;
+  motorPreviewM1 = motorPreviewM2 = motorPreviewM3 = motorPreviewM4 = IDLE_THROTTLE;
+  motorPreviewThrottle = IDLE_THROTTLE;
+}
+
+static void updateMotorPreview(float dt) {
+  if (!flowTestLifted || !altitudeNow.rangeFresh || !positionReferenceInitialized) {
+    motorPreviewReset();
+    return;
+  }
+  if (!motorPreviewLocked) {
+    const bool still = altitudeNow.flowFresh &&
+      hypotf(altitudeNow.flowForwardMps, altitudeNow.flowRightMps) < MOTOR_PREVIEW_STILL_MPS &&
+      fabsf(altitudeNow.verticalSpeedMps) < MOTOR_PREVIEW_STILL_MPS &&
+      fabsf(pitchRate) < MOTOR_PREVIEW_STILL_DPS && fabsf(rollRate) < MOTOR_PREVIEW_STILL_DPS &&
+      fabsf(yawRate) < MOTOR_PREVIEW_STILL_DPS;
+    motorPreviewStillS = still ? motorPreviewStillS + dt : 0.0f;
+    if (motorPreviewStillS < MOTOR_PREVIEW_LOCK_S) return;
+    motorPreviewRefForwardM = positionForwardM;
+    motorPreviewRefRightM = positionRightM;
+    motorPreviewRefAltM = altitudeNow.altitudeM;
+    motorPreviewRefYawDeg = yawHeading;
+    previewPitchAxis = pitchAxis; cascaded_reset(&previewPitchAxis);
+    previewRollAxis = rollAxis;   cascaded_reset(&previewRollAxis);
+    previewYawPid = yawRatePid;   pid_reset(&previewYawPid);
+    previewMixLimit = {};
+    motorPreviewLocked = true;
+    Serial.printf("[THU MOTOR] Chot moc: z=%.2fm yaw=%.1f. Motor KHONG quay, chi tinh.\n",
+                  motorPreviewRefAltM, motorPreviewRefYawDeg);
+  }
+
+  // Lech so voi moc, trong truc moc (giong positionForwardM khi bay).
+  const float posF = positionForwardM - motorPreviewRefForwardM;
+  const float posR = positionRightM - motorPreviewRefRightM;
+  const float yawDelta = wrap180(yawHeading - positionYawReferenceDeg) * DEG_TO_RAD;
+  const float cy = cosf(yawDelta), sy = sinf(yawDelta);
+  motorPreviewOffForwardM = cy * posF - sy * posR;     // truc than, de nguoi doc
+  motorPreviewOffRightM = sy * posF + cy * posR;
+  motorPreviewOffAltM = altitudeNow.altitudeM - motorPreviewRefAltM;
+  motorPreviewOffYawDeg = wrap180(yawHeading - motorPreviewRefYawDeg);
+
+  // 1) Giu vi tri: cung ham sai so va hang so voi updatePositionHold, bo khau I
+  //    va slew (cam tay lau thi khau I tich sai).
+  motorPreviewTiltPitchDeg = motorPreviewTiltRollDeg = 0.0f;
+  if (altitudeNow.flowFresh && altitudeNow.altitudeM >= POS_HOLD_MIN_ALT_M) {
+    float errF, errR;
+    positionVelocityError(posF, posR, &errF, &errR);
+    const float conf = positionFlowConfidence();
+    motorPreviewTiltPitchDeg = POS_HOLD_PITCH_SIGN * conf *
+      constrain(POS_HOLD_VEL_KP_DEG_PER_MPS * errF, -POS_HOLD_MAX_TILT_DEG, POS_HOLD_MAX_TILT_DEG);
+    motorPreviewTiltRollDeg = POS_HOLD_ROLL_SIGN * conf *
+      constrain(POS_HOLD_VEL_KP_DEG_PER_MPS * errR, -POS_HOLD_MAX_TILT_DEG, POS_HOLD_MAX_TILT_DEG);
+  }
+  const float pitchSp = constrain(constrain(PITCH_TRIM_DEG, -TRIM_DEG_MAX, TRIM_DEG_MAX) +
+                                  motorPreviewTiltPitchDeg,
+                                  -POS_HOLD_MAX_TILT_DEG, POS_HOLD_MAX_TILT_DEG);
+  const float rollSp = constrain(constrain(ROLL_TRIM_DEG, -TRIM_DEG_MAX, TRIM_DEG_MAX) +
+                                 motorPreviewTiltRollDeg,
+                                 -POS_HOLD_MAX_TILT_DEG, POS_HOLD_MAX_TILT_DEG);
+
+  // 2) PID goc va giu huong, khau I khoa (iGate 0).
+  const float outP = cascaded_compute(&previewPitchAxis, pitchSp, pitch, pitchRate, dt,
+                                      previewMixLimit.pitch, 0.0f);
+  const float outR = cascaded_compute(&previewRollAxis, rollSp, roll, rollRate, dt,
+                                      previewMixLimit.roll, 0.0f);
+  float yawSp = 0.0f;
+  if (YAW_ANGLE_KP > 0.0f)
+    yawSp = constrain(sqrt_controller(wrap180(motorPreviewRefYawDeg - yawHeading),
+                                      YAW_ANGLE_KP, ANGLE_ACCEL_MAX, dt),
+                      -MAX_YAW_RATE, MAX_YAW_RATE);
+  previewYawPid.i_gate = 0.0f;
+  const float outY = pid_compute(&previewYawPid, yawSp, yawRate, dt, previewMixLimit.yaw);
+
+  // 3) Giu cao: luat P cua altitudeThrottle() quanh moc, khong khau I, khong slew.
+  const float posErr = soft_deadband(motorPreviewRefAltM - altitudeNow.altitudeM,
+                                     ALT_POS_DEADBAND_M);
+  const float vsp = constrain(ALT_POS_KP * posErr, -ALT_VEL_MAX_DOWN_MPS, ALT_VEL_MAX_UP_MPS);
+  const float velErr = soft_deadband(vsp - altitudeNow.verticalSpeedMps, ALT_VEL_DEADBAND_MPS);
+  const float corr = constrain(ALT_VEL_KP_US_PER_MPS * velErr,
+                               -ALT_CORRECTION_DOWN_US, ALT_CORRECTION_UP_US);
+  const float thr = constrain((float)HOVER_THROTTLE + corr, (float)MOTOR_MIN_US,
+                              (float)HOVER_MAX_ALLOWED);
+
+  // 4) Mixer bay that. Giu nguyen mixLimit cua vong bay.
+  const float pMix = outP * MIX_PITCH_SIGN + cgPitchCompensation(thr);
+  const float rMix = outR * MIX_ROLL_SIGN + cgRollCompensation(thr);
+  const float yMix = outY * MIX_YAW_SIGN + yawTorqueCompensation(thr);
+  const MixLimits savedLimit = mixLimit;
+  int m1, m2, m3, m4;
+  motor_mix(angleBoost(thr), pMix, rMix, yMix, &m1, &m2, &m3, &m4);
+  previewMixLimit = mixLimit;
+  mixLimit = savedLimit;
+
+  motorPreviewM1 = m1; motorPreviewM2 = m2; motorPreviewM3 = m3; motorPreviewM4 = m4;
+  motorPreviewThrottle = (int)lroundf(thr);
+  lastP = outP; lastR = outR; lastY = outY;   // telemetry uPRY
+}
+
+// Bo quan sat bac hai moi truc. e = v_flow - v_du_doan. Neu drone bay toi nhanh
+// hon du doan (e > 0) thi goc that chuc mui hon goc MPU: b_pitch giam.
+static void updateAttitudeTrimObserver(float dt, bool suppress) {
+#if ATT_TRIM_LEARN_ENABLE
+  const float vF = altitudeNow.flowForwardMps;
+  const float vR = altitudeNow.flowRightMps;
+  const bool learnOk = !suppress &&
+                       (mode == FS_TAKEOFF || mode == FS_ALT_HOLD) &&
+                       takeoffLiftConfirmed &&
+                       altitudeNow.flowFresh && altitudeNow.rangeFresh &&
+                       altitudeNow.altitudeM >= POS_HOLD_MIN_ALT_M &&
+                       fabsf(pitchRate) < ATT_TRIM_LEARN_MAX_RATE_DPS &&
+                       fabsf(rollRate) < ATT_TRIM_LEARN_MAX_RATE_DPS &&
+                       hypotf(vF, vR) < ATT_TRIM_LEARN_MAX_SPEED_MPS;
+  if (!learnOk) { attTrimObsActive = false; return; }
+  if (!attTrimObsActive) {
+    attTrimObsForward = vF; attTrimObsRight = vR;
+    attTrimObsActive = true;
+    return;
+  }
+  const float eF = vF - attTrimObsForward;
+  const float eR = vR - attTrimObsRight;
+  if (fabsf(eF) > ATT_TRIM_INNOVATION_GATE_MPS || fabsf(eR) > ATT_TRIM_INNOVATION_GATE_MPS) {
+    attTrimObsForward = vF; attTrimObsRight = vR;
+    return;
+  }
+  const float pTrue = constrain(pitch + attTrimPitchDeg, -30.0f, 30.0f) * DEG_TO_RAD;
+  const float rTrue = constrain(roll + attTrimRollDeg, -30.0f, 30.0f) * DEG_TO_RAD;
+  const float aF = -GRAVITY_MPS2 * tanf(pTrue);
+  const float aR =  GRAVITY_MPS2 * tanf(rTrue);
+  // Than quay yaw (Z len, duong = CCW) lam van toc truc than doi huong.
+  const float wz = yawRate * DEG_TO_RAD;
+  attTrimObsForward += (aF - wz * attTrimObsRight + ATT_TRIM_OBS_L1_PER_S * eF) * dt;
+  attTrimObsRight   += (aR + wz * attTrimObsForward + ATT_TRIM_OBS_L1_PER_S * eR) * dt;
+  attTrimPitchDeg = constrain(attTrimPitchDeg - ATT_TRIM_OBS_L2_DEG_PER_M * eF * dt,
+                              -ATT_TRIM_MAX_DEG, ATT_TRIM_MAX_DEG);
+  attTrimRollDeg = constrain(attTrimRollDeg + ATT_TRIM_OBS_L2_DEG_PER_M * eR * dt,
+                             -ATT_TRIM_MAX_DEG, ATT_TRIM_MAX_DEG);
+#else
+  (void)dt; (void)suppress;
+#endif
 }
 
 static float moveToward(float value, float target, float maxStep) {
@@ -4260,7 +4903,13 @@ static int altitudeThrottle(float dt) {
         spoolRatio = 1.0f;
         altitudeSetpointM = fmaxf(0.0f, altitudeNow.altitudeM);
         altitudeVelocitySetpointMps = 0.0f;
-        altitudeIntegral = altitudeCorrectionUs = 0.0f;
+        // Ga roi dat cao hon ga bay tu do vi phai thoat mat dat. Nap san I-term
+        // de desired = ga roi dat - TAKEOFF_BREAKAWAY_US ngay tick dau, khong
+        // nhay ve HOVER_THROTTLE co dinh co the cao hon hover that.
+        takeoffLiftThrottleUs = takeoffThrottleF - TAKEOFF_BREAKAWAY_US;
+        altitudeIntegral = constrain(takeoffLiftThrottleUs - (float)HOVER_THROTTLE,
+                                     -ALT_I_LIMIT_US, ALT_I_LIMIT_US);
+        altitudeCorrectionUs = altitudeIntegral;
         altitudeThrottleSlewF = takeoffThrottleF;
         altitudeThrottleSlewLimited = false;
         // Optical flow chi cho van toc tuong doi. Moc (0,0) dung de giu phai
@@ -4280,8 +4929,13 @@ static int altitudeThrottle(float dt) {
         const float groundRampUsPerS = transitionPhase == PHASE_TAKEOFF_SPOOL_UP
                                       ? TAKEOFF_SPOOL_RAMP_US_PER_S
                                       : TAKEOFF_RAMP_US_PER_S;
-        takeoffThrottleF = fminf((float)HOVER_THROTTLE,
-                                takeoffThrottleF + groundRampUsPerS * dt);
+        const bool risingBeforeConfirm =
+          transitionPhase == PHASE_TAKEOFF_GROUND_TRANSITION &&
+          altitudeNow.rangeFresh &&
+          altitudeNow.verticalSpeedMps > TAKEOFF_RAMP_HOLD_VZ_MPS;
+        if (!risingBeforeConfirm)
+          takeoffThrottleF = fminf((float)HOVER_THROTTLE,
+                                  takeoffThrottleF + groundRampUsPerS * dt);
         if (transitionPhase == PHASE_TAKEOFF_SPOOL_UP &&
             takeoffThrottleF >= (float)TAKEOFF_GROUND_TRANSITION_US)
           setTransitionPhase(PHASE_TAKEOFF_GROUND_TRANSITION);
@@ -4307,6 +4961,12 @@ static int altitudeThrottle(float dt) {
     // CONTROLLED_ASCENT dung trajectory hien co; ALTITUDE_CAPTURE chi doi phase,
     // khong tao buoc setpoint/velocity moi.
     altitudeSetpointM = fminf(ALT_TARGET_M, altitudeSetpointM + ALT_SETPOINT_SLEW_MPS * dt);
+    // Drone leo nhanh hon setpoint thi setpoint bam theo do cao da dat (chi tang,
+    // khong vuot ALT_TARGET_M). Neu drone bat dau roi, loi vi tri duong lap tuc
+    // keo ga len thay vi vsp bi kep 0 (bay 09:24 roi tu 0.48 m xuong dat).
+    if (takeoffLiftConfirmed && altitudeNow.source != ALT_SOURCE_COAST)
+      altitudeSetpointM = fmaxf(altitudeSetpointM,
+                                fminf(altitudeNow.altitudeM, ALT_TARGET_M));
     if (altitudeNow.altitudeM >= TAKEOFF_CLEARANCE_ARM_M)
       takeoffReachedClearance = true;
     if (transitionPhase == PHASE_TAKEOFF_CONTROLLED_ASCENT &&
@@ -4391,7 +5051,9 @@ static int altitudeThrottle(float dt) {
   // COAST chi la ngoai suy tu Vz cu, khong phai phep do: khong tich phan tren
   // du lieu do, giu nguyen I de khi sensor quay lai khong co buoc ga.
   const bool measured = altitudeNow.source != ALT_SOURCE_COAST;
-  if (measured &&
+  const bool takeoffTransient = mode == FS_TAKEOFF &&
+                                velocityError <= -TAKEOFF_I_MAX_VERR_MPS;
+  if (measured && !takeoffTransient &&
       ((!saturated && !ownHigh && !ownLow) || (ownHigh && velocityError < 0.0f) ||
        (ownLow && velocityError > 0.0f) ||
        (saturated && altitudeIntegral * velocityError < 0.0f))) {
@@ -4419,7 +5081,7 @@ static int altitudeThrottle(float dt) {
         altitudeNow.altitudeM < TAKEOFF_SUPPORT_ALT_M &&
         phaseElapsedS < TAKEOFF_SUPPORT_TIME_S) {
       desiredThrottle = fmaxf(desiredThrottle,
-                              (float)HOVER_THROTTLE - TAKEOFF_SUPPORT_MARGIN_US);
+                              takeoffLiftThrottleUs - TAKEOFF_SUPPORT_MARGIN_US);
     }
   }
   desiredThrottle = constrain(desiredThrottle, (float)MOTOR_MIN_US,
@@ -4494,9 +5156,19 @@ static void runFlightControl(float dt) {
   // tat correction XY nhung van chay attitude PID de giu than level.
   const bool touchdownPhase = landingModeActive() &&
                               transitionPhase == PHASE_LAND_TOUCHDOWN_DETECTION;
-  updatePositionHold(dt, groundTransition || touchdownPhase,
+  // flowAidFault: flow va IMU mau thuan, giu vi tri theo flow co the day sai chieu.
+  updatePositionHold(dt, groundTransition || touchdownPhase || flowAidFault,
                      positionBasePitch, positionBaseRoll,
                      positionAuthority, positionTotalLimit);
+  updateAttitudeTrimObserver(dt, groundTransition || touchdownPhase);
+  {
+    // Bu lech goc MPU: tren san/touchdown khong bu, luc handover tang dan.
+    const float trimScale = (groundTransition || touchdownPhase) ? 0.0f : positionAuthority;
+    pitchSetpoint = constrain(pitchSetpoint - trimScale * attTrimPitchDeg,
+                              -ATT_TRIM_SETPOINT_LIMIT_DEG, ATT_TRIM_SETPOINT_LIMIT_DEG);
+    rollSetpoint = constrain(rollSetpoint - trimScale * attTrimRollDeg,
+                             -ATT_TRIM_SETPOINT_LIMIT_DEG, ATT_TRIM_SETPOINT_LIMIT_DEG);
+  }
   const float iGate = (groundTransition || attitudeTransfer || touchdownPhase) ? 0.0f : 1.0f;
 
   lastP = cascaded_compute(&pitchAxis, pitchSetpoint, pitch, pitchRate, dt,
@@ -4524,7 +5196,7 @@ static void runFlightControl(float dt) {
   // Kp/Kd (gay rung) de chua mot tai gan nhu hang dinh.
   const float pMix = lastP * MIX_PITCH_SIGN + cgPitchCompensation((float)throttleCmd);
   const float rMix = lastR * MIX_ROLL_SIGN + cgRollCompensation((float)throttleCmd);
-  const float yMix = lastY * MIX_YAW_SIGN;
+  const float yMix = lastY * MIX_YAW_SIGN + yawTorqueCompensation((float)throttleCmd);
   if (groundTransition) {
     motorMixGroundLimited((float)throttleCmd, pMix, rMix, yMix, &m1, &m2, &m3, &m4);
   } else if (attitudeTransfer) {
@@ -4582,6 +5254,7 @@ static void controlTick(uint32_t nowUs) {
                     : 1.0f;
     altitudeGyroPitchDps = isfinite(pitchRate) ? pitchRate : 0.0f;
     altitudeGyroRollDps = isfinite(rollRate) ? rollRate : 0.0f;
+    altitudeGyroYawDps = isfinite(yawRate) ? yawRate : 0.0f;
     if (isfinite(pitch) && isfinite(roll)) {
       const float cp = fmaxf(FLOW_TILT_COS_MIN, cosf(pitch * DEG_TO_RAD));
       const float cr = fmaxf(FLOW_TILT_COS_MIN, cosf(roll * DEG_TO_RAD));
@@ -4595,14 +5268,19 @@ static void controlTick(uint32_t nowUs) {
   // Odometry chay doc lap flight mode de moc ngang la vi tri calib, khong phai
   // frame flow dau tien sau khi da roi dat.
   updateHorizontalOdometry(dt);
+  updateFlowSignTest(dt);
 
   updateAltitudeSafety(dt);
+  if (mode != FS_DISARMED && motorPreviewLocked) motorPreviewReset();
 
   if (mode == FS_TRIPPED) {
     runTripRamp(dt);
   } else if (mode == FS_DISARMED) {
     escWriteAll(IDLE_THROTTLE, IDLE_THROTTLE, IDLE_THROTTLE, IDLE_THROTTLE);
     lastP = lastR = lastY = 0.0f;
+    // Thu motor bang tay: chi tinh de hien thi, ESC giu IDLE_THROTTLE o tren.
+    if (imuOk) updateMotorPreview(dt);
+    else motorPreviewReset();
     if (imuOk) updateAutoArm(dt);
   } else if (mode == FS_ARMED_IDLE) {
     runArmedIdle(dt);
@@ -4688,3 +5366,4 @@ void loop() {
     controlTick(nowUs);
   }
 }
+

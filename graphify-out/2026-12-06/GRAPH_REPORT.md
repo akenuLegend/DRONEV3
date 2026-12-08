@@ -1,18 +1,18 @@
 # Graph Report - drovev3  (2026-12-06)
 
 ## Corpus Check
-- 132 files · ~241,706 words
+- 133 files · ~242,375 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 41 file(s) not represented in the graph (top: (none) 4, .drl 4, .brd 3)
-- WARNING: 41 of 178 files seen (23%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 41 of 179 files seen (23%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 2184 nodes · 4082 edges · 115 communities (106 shown, 9 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 407 edges (avg confidence: 0.85)
+- 2191 nodes · 4049 edges · 123 communities (107 shown, 16 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 398 edges (avg confidence: 0.85)
 - Token cost: 827,868 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3b04ca61`
+- Built from commit: `3defbacc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,15 +28,15 @@
 - Tuning Lab JS checks
 - Vector
 - Drone audit: evidence and diagnosis
-- v3/tools/export.py
+- v3/tools/pcbgen.py
 - Fritzing wiring nets
 - controlTick
 - cascaded_compute
 - serial_log.py
-- Chapter 9: Attitude control, motor allocation and modes
+- Back-calculation anti-windup
 - Requirements and technical review manual v1.1
 - Vector
-- wifi.ino
+- Chapter 3: Feedback, PID and command limits
 - parameters.ino
 - Tuning workbench Python
 - Lab IMU driver and calibration
@@ -56,9 +56,9 @@
 - Takeoff/landing phase control
 - Nạp firmware, nạp qua WiFi (OTA) và ghi log
 - v4/tools/layout.py
-- ota.ino
+- wifi.ino
 - Workbench selfcheck tools
-- v3/tools/layout.py
+- v3/tools/export.py
 - mpuEnableDrdy
 - Design cross-review (Survey B)
 - control.ino
@@ -71,47 +71,42 @@
 - Lab utilities
 - 09_rate_case.py
 - MavlinkFastTelemetrySlot
-- camera.ino
+- Figure
 - beginBmp388
 - Kiến trúc flight controller
 - requestExternalMode
 - estimate.ino
 - MTF01P Micolink parser
-- v3/tools/pcbgen.py
+- v3/tools/layout.py
 - Lab tuning guide
 - FlowCalAxis
 - Tuning Lab independent simulation review
 - v4/tools/pcbgen.py
 - drc
-- layout.py
+- STAB attitude and rate cascade
 - MTF range and flow acceptance
 - controlTick
 - 03 Firmware and first flight
-- Chapter 7: Sensors, units and reliability
+- Chapter 11: Horizontal hold and drift limits
 - PARAMETERS.md
 - 3. Những lần sau: nạp drone qua WiFi
-- Chapter 10: Holding bottom clearance 80-100 cm
 - log.ino
-- pcbgen.py
+- v2/tools/pcbgen.py
 - Mạch drone ESP32-S3 v4: 1 lớp, 80 x 80 mm
 - Micolink parser states
 - Chapter 5: Assembly, wiring and bench checks
 - Lab reinforcement learning
-- Mạch drone ESP32-S3 v3: 2 lớp, 80 x 80 mm
-- setup
+- Mạch carrier 1 lớp cho drone ESP32-S3
 - v4/tools/export.py
 - Board
-- 01_05_make_figures.py
-- gerbers
-- flow.ino
-- vector.h
-- extract_fritzing_nets.py
-- Mạch carrier 1 lớp cho drone ESP32
+- pathlib
+- Chapter 6: Tools, firmware and timing
+- Mạch drone ESP32-S3 v3: 2 lớp, 80 x 80 mm
 - mavlink.ino
 - Gerber
-- export.py
+- v2/tools/export.py
 - CommandCode
-- Board
+- v2/tools/layout.py
 - Manual Python requirements
 - d_pt_seg
 - Chapter 11: Horizontal hold and drift limits
@@ -123,7 +118,7 @@
 - loop_watchdog.ino
 - Pad
 - 10_13_make_figures.py
-- LowPassFilter
+- updateAutoFlightControl
 - updatePositionControlSplit
 - MavlinkFlightModeInfo
 - RxMessage
@@ -131,6 +126,19 @@
 - render
 - Hole
 - render_toner
+- Board
+- PerformanceStage
+- drc
+- Gerber
+- Gerber
+- Pad
+- _chamfer_pts
+- gerbers
+- GyroCalibrationState
+- rect_gap
+- Hole
+- translate
+- Wire
 
 ## God Nodes (most connected - your core abstractions)
 1. `` - 174 edges
@@ -145,10 +153,10 @@
 10. `Quaternion` - 26 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `ESC PWM 200 Hz 16-bit, 1000-2000 us, hover 1200 us` --semantically_similar_to--> `Brushed motor LEDC PWM 10 kHz 10-bit, 10% armed idle`  [INFERRED] [semantically similar]
-  main/PIN_MAPPING.md → firmware_lab/docs/reference/firmware.md
 - `MPU6050 on I2C-0 GPIO32/33 at 0x68` --semantically_similar_to--> `MPU9250 IMU module over I2C`  [INFERRED] [semantically similar]
   main/PIN_MAPPING.md → firmware_lab/docs/guide/03-hardware.en.md
+- `ESC PWM 200 Hz 16-bit, 1000-2000 us, hover 1200 us` --semantically_similar_to--> `Brushed motor LEDC PWM 10 kHz 10-bit, 10% armed idle`  [INFERRED] [semantically similar]
+  main/PIN_MAPPING.md → firmware_lab/docs/reference/firmware.md
 - `Non-blocking Micolink frame parser` --semantically_similar_to--> `TF-0850 19-byte packet gating and bounded flow velocity correction`  [INFERRED] [semantically similar]
   main/PIN_MAPPING.md → firmware_lab/docs/reference/firmware.md
 - `ESP32 strapping and restricted GPIOs` --semantically_similar_to--> `VBAT_SW 100k/100k divider to GPIO1/A0`  [INFERRED] [semantically similar]
@@ -171,7 +179,7 @@
 - **Staged hardware validation pipeline A to I** — drone_alt_hold_1m_docs_test_plan_stage_a, drone_alt_hold_1m_docs_test_plan_stage_b, drone_alt_hold_1m_docs_test_plan_stage_c, drone_alt_hold_1m_docs_test_plan_stage_d, drone_alt_hold_1m_docs_test_plan_stage_e, drone_alt_hold_1m_docs_test_plan_stage_f, drone_alt_hold_1m_docs_test_plan_stage_g, drone_alt_hold_1m_docs_test_plan_stage_h, drone_alt_hold_1m_docs_test_plan_stage_i [EXTRACTED 1.00]
 - **ToF altitude hold pipeline: gated range, hover feed-forward with voltage compensation, PID and landing** — firmware_lab_docs_reference_firmware_tf0850_estimation, firmware_lab_docs_reference_firmware_voltage_compensation, firmware_lab_docs_reference_firmware_altitude_params, firmware_lab_docs_reference_source_build_alt_hold_mode, firmware_lab_docs_reference_firmware_auto_takeoff_landing [INFERRED 0.85]
 
-## Communities (115 total, 9 thin omitted)
+## Communities (123 total, 16 thin omitted)
 
 ### Community 0 - "drone_espnow_final.ino"
 Cohesion: 0.06
@@ -186,8 +194,8 @@ Cohesion: 0.02
 Nodes (99): AltitudeEstimator, baroAligned, baroCount, baroEma, baroHistory, baroNext, baroOffset, baroTime (+91 more)
 
 ### Community 3 - "reference_core.py"
-Cohesion: 0.06
-Nodes (42): Host reference code run (7 PASS groups), Chapter 8: State estimation from fresh samples, Alpha-beta height observer at CG, Flow to CG velocity pipeline, Quaternion complementary filter AHRS, allocate(), AlphaBeta, angles_to_accel() (+34 more)
+Cohesion: 0.07
+Nodes (36): Host reference code run (7 PASS groups), Quaternion complementary filter AHRS, allocate(), AlphaBeta, angles_to_accel(), arm_frame(), attitude_step(), aw_step() (+28 more)
 
 ### Community 4 - "sender_1m.ino"
 Cohesion: 0.16
@@ -217,9 +225,9 @@ Nodes (5): Quaternion, w, x, y, z
 Cohesion: 0.07
 Nodes (44): A02 XY origin reset at calibration, liftoff and first hold, A03 gyro bias split between AHRS and rate loop, A06 height datum relative to groundRangeM, A07 flow scale uses filtered range and drain-time age, A09 yaw transform sign mismatch (conditional on mounting), A10 repeated fusion correction on the same measurement, A11 calibration validity without stillness/variance gates, A12 dt clamp, polling without DRDY, insufficient log rates (+36 more)
 
-### Community 11 - "v3/tools/export.py"
-Cohesion: 0.11
-Nodes (18): _designrules_xml(), eagle_brd(), eagle_sch(), _f(), _g(), Gerber, gerbers(), _is_smd() (+10 more)
+### Community 11 - "v3/tools/pcbgen.py"
+Cohesion: 0.05
+Nodes (30): angle_check(), Board, capsule_geom(), _ccw(), _chamfer_pts(), chamfer_tracks(), end_r(), copper_items() (+22 more)
 
 ### Community 12 - "Fritzing wiring nets"
 Cohesion: 0.21
@@ -237,9 +245,9 @@ Nodes (16): beginTouchdownDetection(), cascaded_compute(), cascaded_init(), casc
 Cohesion: 0.22
 Nodes (5): Logger, main(), open_port(), reader(), stamp()
 
-### Community 16 - "Chapter 9: Attitude control, motor allocation and modes"
-Cohesion: 0.16
-Nodes (24): CG, torque and mixer signs from geometry, Chapter 3: Feedback, PID and command limits, Back-calculation anti-windup, Cascade control structure, Derivative on measurement, Negative feedback error e = x_sp - x, PT1/EMA low-pass filter alpha = 1 - exp(-dt/tau), Rate PID storing I as command contribution [µs] (+16 more)
+### Community 16 - "Back-calculation anti-windup"
+Cohesion: 0.21
+Nodes (14): CG, torque and mixer signs from geometry, Back-calculation anti-windup, Power system measured under load, Motor map M1 FL CW GPIO26, M2 FR CCW GPIO13, M3 BR CW GPIO14, M4 BL CCW GPIO27, Collective and XY acceleration feedback proxy (az_fb, A_eff), Inverse of final motor output for anti-windup, FLU X mixer and inverse from geometry, Multi-rate residual accumulation (250 Hz into 50 Hz) (+6 more)
 
 ### Community 17 - "Requirements and technical review manual v1.1"
 Cohesion: 0.10
@@ -247,23 +255,23 @@ Nodes (25): Appendices: glossary, sources, maintenance, Evidence source map to o
 
 ### Community 18 - "Vector"
 Cohesion: 0.16
-Nodes (5): validateAccelCalibration(), Vector, x, y, z
+Nodes (4): Vector, x, y, z
 
-### Community 19 - "wifi.ino"
-Cohesion: 0.15
-Nodes (12): setupOtaHttpServer(), updateOtaBootValidation(), acceptWiFiPeer(), configWiFi(), printWiFiInfo(), receiveWiFi(), sendWiFi(), setupWiFi() (+4 more)
+### Community 19 - "Chapter 3: Feedback, PID and command limits"
+Cohesion: 0.36
+Nodes (9): Chapter 3: Feedback, PID and command limits, Cascade control structure, Derivative on measurement, Negative feedback error e = x_sp - x, PT1/EMA low-pass filter alpha = 1 - exp(-dt/tau), Rate PID storing I as command contribution [µs], Total tilt cap (5 degrees proposed), Velocity PI loop with I in m/s² (+1 more)
 
 ### Community 20 - "parameters.ino"
-Cohesion: 0.15
-Nodes (18): doCommand(), sendPendingMavlinkParameter(), findParameterIndex(), getParameter(), getParameterName(), Parameter, cache, integer (+10 more)
+Cohesion: 0.13
+Nodes (19): doCommand(), getGyroCalibrationStateName(), printGyroCalibrationStatus(), printIMUInfo(), sendPendingMavlinkParameter(), findParameterIndex(), getParameter(), getParameterName() (+11 more)
 
 ### Community 21 - "Tuning workbench Python"
-Cohesion: 0.15
-Nodes (14): linear_fit(), main(), matrix_fit(), mv(), rms(), rows(), save_svg(), solve() (+6 more)
+Cohesion: 0.14
+Nodes (15): cross(), linear_fit(), main(), matrix_fit(), mv(), rms(), rows(), save_svg() (+7 more)
 
 ### Community 22 - "Lab IMU driver and calibration"
-Cohesion: 0.18
-Nodes (20): acquireIMUSample(), calibrateAccel(), calibrateGyroOnce(), calibrationStdDev(), collectAccelCalibrationPose(), configureIMU(), getGyroCalibrationStateName(), GyroCalibrationState (+12 more)
+Cohesion: 0.28
+Nodes (14): acquireIMUSample(), calibrateAccel(), calibrateGyroOnce(), calibrationStdDev(), collectAccelCalibrationPose(), configureIMU(), printIMUCalibration(), readIMU() (+6 more)
 
 ### Community 23 - "Tuning Lab model and A/B workflow"
 Cohesion: 0.19
@@ -274,28 +282,28 @@ Cohesion: 0.23
 Nodes (14): Abort, rollback and retest procedure, Completion evidence matrix, Repeatable verification and flight-tuning test plan, Run identity and required record, Roles, test environment and safety prerequisites, Stage A static, model, schema and build gate, Stage B props-off startup, command and sensor bench, Stage C props-off fault injection and communications (+6 more)
 
 ### Community 25 - "Lab TF-0850 flow driver"
-Cohesion: 0.20
-Nodes (10): OpticalFlowRawData, dataValid, flowX, flowY, integrationTime, moduleVersion, packetSequence, timestamp (+2 more)
+Cohesion: 0.12
+Nodes (17): checkOpticalFlowHealth(), OpticalFlowRawData, dataValid, flowX, flowY, integrationTime, moduleVersion, packetSequence (+9 more)
 
 ### Community 26 - "Third-party notices"
 Cohesion: 0.09
-Nodes (22): SBUS, Android and ROS 2 control options, 01 Project overview, Open32Drone micro quadrotor, Open32Drone system overview, Documentation and updates (English index), Changelog, Contributing, Pull request and issue guidelines (+14 more)
+Nodes (21): SBUS, Android and ROS 2 control options, 01 Project overview, Open32Drone micro quadrotor, Open32Drone system overview, Documentation and updates (English index), Changelog, Contributing, Pull request and issue guidelines (+13 more)
 
 ### Community 27 - "Chapter 6: Tools, firmware and timing"
-Cohesion: 0.11
-Nodes (23): t_sample / t_receive / t_publish and sample age, Chapter 6: Tools, firmware and timing, Reproducible Arduino CLI toolchain, Consistent state snapshot (mutex / double buffer / sequence check), Firmware module data contracts, UART log byte budget (115200 → 11.52 kB/s), Proposed loop rate schedule (IMU 1 kHz, rate 250 Hz, outer 50 Hz), Navigation reorder queue with 10 ms watermark (+15 more)
+Cohesion: 0.21
+Nodes (10): Chapter 9: Attitude control, motor allocation and modes, Angle P loop near level, Atomic KILL latch bypassing the normal queue, Mode state machine BOOT/DISARMED → PREARM → ARMED_IDLE → TAKEOFF → ALT_HOLD/LOCAL_HOLD → LAND → TOUCHDOWN, FAULT_LATCH, Rate P/D tuning case A-D, Integrator preload on mode transition, Gate sequence G0-G12 from bench to repeated acceptance, Layered troubleshooting chain raw → calibrated → estimate → request → final → reference (+2 more)
 
 ### Community 28 - "Pin mapping and sensors"
-Cohesion: 0.21
-Nodes (11): esc.txt numeric list 4, 2, 1, 3, Unlabelled ordering 4-2-1-3, BMP388 barometer on I2C-1 GPIO21/22 (0x76/0x77), cali.ino escPin1..4 order 13, 26, 27, 14 differs from flight firmware, ESP32 Pin Mapping - Drone Flight Controller v1.4, ESC motor pins M1 FL GPIO26, M2 FR GPIO13, M3 BR GPIO14, M4 BL GPIO27, ESC PWM 200 Hz 16-bit, 1000-2000 us, hover 1200 us, ESP-NOW/Wi-Fi replaces NRF24L01 (+3 more)
+Cohesion: 0.13
+Nodes (17): VBAT_SW 100k/100k divider to GPIO1/A0, CORVON TF-0850 optical-flow/ToF module (UART), Automatic optical-flow ground bias from 30 stationary samples, Brushed motor LEDC PWM 10 kHz 10-bit, 10% armed idle, TF-0850 19-byte packet gating and bounded flow velocity correction, esc.txt numeric list 4, 2, 1, 3, Unlabelled ordering 4-2-1-3, BMP388 barometer on I2C-1 GPIO21/22 (0x76/0x77) (+9 more)
 
 ### Community 29 - "Lab firmware reference"
-Cohesion: 0.09
-Nodes (29): Loop-rate diagnosis with time and perf, Low-battery LED warning on GPIO21 (3.10 V / 3.20 V hysteresis), TF-0850 blind zone below 20 mm, Offboard 0.50 s watchdog captures current position, MAVLink Arduino 2.0.25, Altitude and automatic takeoff parameter defaults, Attitude estimator from accelerometer and gyro (no magnetometer), Automatic takeoff and landing with touchdown detection (+21 more)
+Cohesion: 0.10
+Nodes (27): Loop-rate diagnosis with time and perf, Low-battery LED warning on GPIO21 (3.10 V / 3.20 V hysteresis), TF-0850 blind zone below 20 mm, Offboard 0.50 s watchdog captures current position, MAVLink Arduino 2.0.25, Altitude and automatic takeoff parameter defaults, Attitude estimator from accelerometer and gyro (no magnetometer), Automatic takeoff and landing with touchdown detection (+19 more)
 
 ### Community 30 - "loop"
-Cohesion: 0.11
-Nodes (24): loop(), PerformanceStage, PERF_CLI, PERF_CONTROL, PERF_ESTIMATE, PERF_HOUSEKEEPING, PERF_IMU, PERF_INPUTS (+16 more)
+Cohesion: 0.16
+Nodes (18): estimateHeight(), loop(), motorsActive(), syncParameters(), beginPerformanceCycle(), computeLoopRate(), controlLoopEvery(), endPerformanceCycle() (+10 more)
 
 ### Community 31 - "Lab safety and failsafe"
 Cohesion: 0.26
@@ -318,28 +326,28 @@ Cohesion: 0.16
 Nodes (18): Calibration origin and multi-height normalization, Configuration signature 0xA41F1101, Control data flow from MTF01P and BMP388 to the ESCs, drone_alt_hold_1m README, Encrypted ESP-NOW 12-byte control packet, Main failsafe paths table, Optical flow axis mapping (FLOW_SWAP_XY, FLOW_X_SIGN, FLOW_Y_SIGN), Hardware and pin mapping (+10 more)
 
 ### Community 36 - "Takeoff/landing phase control"
-Cohesion: 0.27
-Nodes (12): altitudeThrottle(), beginLandingMotorRamp(), captureLandingRampStart(), landingModeActive(), landingNearGround(), setTransitionPhase(), startLanding(), touchdownMotorCommand() (+4 more)
+Cohesion: 0.22
+Nodes (14): altitudeThrottle(), beginLandingMotorRamp(), captureLandingRampStart(), landingModeActive(), landingNearGround(), moveToward(), setTransitionPhase(), startLanding() (+6 more)
 
 ### Community 37 - "Nạp firmware, nạp qua WiFi (OTA) và ghi log"
 Cohesion: 0.15
 Nodes (12): 1. Chuẩn bị, 2.1. Nạp sender, 2.2. Nạp drone, 2.3. Tìm cổng COM, 2. Lần đầu: nạp qua cáp USB, 4. Khi nào vẫn phải dùng cáp USB, 5.1. Chạy script, 5.2. Gõ lệnh (+4 more)
 
 ### Community 38 - "v4/tools/layout.py"
-Cohesion: 0.22
-Nodes (9): bottom_parts(), build(), _rect(), route(), silkscreen(), _smd2(), top_parts(), YM() (+1 more)
-
-### Community 39 - "ota.ino"
-Cohesion: 0.24
-Nodes (8): hexDigit(), otaPartitionName(), otaSafetyFailure(), otaStatusHandler(), otaUpdateHandler(), printOtaInfo(), readExpectedSha256(), sendOtaJson()
-
-### Community 40 - "Workbench selfcheck tools"
-Cohesion: 0.14
-Nodes (4): close(), main(), run(), write()
-
-### Community 41 - "v3/tools/layout.py"
 Cohesion: 0.21
 Nodes (9): bottom_parts(), build(), _rect(), route(), silkscreen(), _smd2(), top_parts(), YM() (+1 more)
+
+### Community 39 - "wifi.ino"
+Cohesion: 0.06
+Nodes (35): cameraIndexHandler(), cameraStreamHandler(), cameraUnavailable(), claimCameraStream(), releaseCameraStream(), setupCamera(), setupCameraStream(), startCameraHttpServer() (+27 more)
+
+### Community 40 - "Workbench selfcheck tools"
+Cohesion: 0.16
+Nodes (4): close(), main(), run(), write()
+
+### Community 41 - "v3/tools/export.py"
+Cohesion: 0.15
+Nodes (16): _designrules_xml(), eagle_brd(), eagle_sch(), _f(), gerbers(), _is_smd(), _layers_xml(), netlist_csv() (+8 more)
 
 ### Community 42 - "mpuEnableDrdy"
 Cohesion: 0.67
@@ -350,36 +358,36 @@ Cohesion: 0.13
 Nodes (20): A01 false flow-loss abort before liftoff, A04 mixer collective sacrifice without residual, A05 touchdown keeps attitude/mixer authority, ANCHORED_HOLD extension, Failsafe event table, Health versus eligibility separation, KILL atomic latched emergency path, Mode state machine BOOT to TOUCHDOWN (+12 more)
 
 ### Community 44 - "control.ino"
-Cohesion: 0.08
-Nodes (22): ActuatorOwner, ACTUATOR_AUTONOMOUS, ACTUATOR_FAILSAFE, ACTUATOR_NONE, ACTUATOR_OFFBOARD_ATTITUDE, ACTUATOR_OFFBOARD_LOCAL, ACTUATOR_PILOT, AutoFlightPhase (+14 more)
+Cohesion: 0.06
+Nodes (26): ActuatorOwner, ACTUATOR_AUTONOMOUS, ACTUATOR_FAILSAFE, ACTUATOR_NONE, ACTUATOR_OFFBOARD_ATTITUDE, ACTUATOR_OFFBOARD_LOCAL, ACTUATOR_PILOT, AutoFlightPhase (+18 more)
 
 ### Community 45 - "Lab RC input"
 Cohesion: 0.18
-Nodes (18): Flight-controller architecture: estimate, target, motors, pause(), getModeName(), interpretControls(), calibrateRC(), calibrateRCChannel(), normalizeRC(), printRCCalibration() (+10 more)
+Nodes (17): handleInput(), pause(), print(), mavlinkPrint(), calibrateRC(), calibrateRCChannel(), normalizeRC(), printRCCalibration() (+9 more)
 
 ### Community 46 - "Manual log selfcheck examples"
 Cohesion: 0.13
 Nodes (13): rejected(), write(), analyze(), finite(), load_csv(), longest_flag_span(), main(), metrics() (+5 more)
 
 ### Community 47 - "Chapter 2: Forces, frames and motion"
-Cohesion: 0.27
-Nodes (8): Chapter 2: Forces, frames and motion, FLU right-handed body frame at CG, IMU mounting matrix R_BS, Rotation matrix R_WB = Rz(psi)·Ry(theta)·Rx(phi), Accelerometer specific force, Trapezoidal odometry integration on fresh samples, World frame W fixed at ARM heading, ARM yaw left-transform q_WB = q_z(-psi_arm)⊗q_EB
+Cohesion: 0.12
+Nodes (21): Chapter 2: Forces, frames and motion, FLU right-handed body frame at CG, Range, h_sensor, z_CG and h_bottom datums, IMU mounting matrix R_BS, Lever arm velocity omega × r, Rotation matrix R_WB = Rz(psi)·Ry(theta)·Rx(phi), Accelerometer specific force, Trapezoidal odometry integration on fresh samples (+13 more)
 
 ### Community 48 - "runFlightControl"
-Cohesion: 0.15
-Nodes (16): angleBoost(), applyHorizontalSetpoint(), cgCompensationScale(), cgPitchCompensation(), cgRollCompensation(), motor_mix(), motorMixGroundLimited(), motorMixTakeoffTransfer() (+8 more)
+Cohesion: 0.18
+Nodes (14): angleBoost(), applyHorizontalSetpoint(), cgCompensationScale(), cgPitchCompensation(), cgRollCompensation(), motor_mix(), motorMixGroundLimited(), motorMixTakeoffTransfer() (+6 more)
 
 ### Community 49 - "Lab hardware guide"
-Cohesion: 0.14
-Nodes (17): VBAT_SW 100k/100k divider to GPIO1/A0, 5 V / 1 A boost module, 02 Start building (hardware guide), IMU 3V3/5V0 supply solder jumper, 8520 brushed motor with 60 mm propeller, MPU9250 IMU module over I2C, Power-source jumper cap (USB or battery), Per-aircraft shopping list (+9 more)
+Cohesion: 0.16
+Nodes (15): 5 V / 1 A boost module, 02 Start building (hardware guide), IMU 3V3/5V0 supply solder jumper, 8520 brushed motor with 60 mm propeller, Motor numbering M0 rear-left, M1 rear-right, M2 front-right, M3 front-left, MPU9250 IMU module over I2C, Power-source jumper cap (USB or battery), Per-aircraft shopping list (+7 more)
 
 ### Community 50 - "PID"
 Cohesion: 0.12
 Nodes (11): PID, d, derivative, dtMax, i, integral, lpf, p (+3 more)
 
 ### Community 51 - "Lab utilities"
-Cohesion: 0.12
-Nodes (11): configureVoltageInput(), readVoltage(), resetVoltageMeasurement(), setupPower(), Delay, delay, start, Rate (+3 more)
+Cohesion: 0.13
+Nodes (7): Delay, delay, start, Rate, last, rate, splitString()
 
 ### Community 52 - "09_rate_case.py"
 Cohesion: 0.29
@@ -388,10 +396,6 @@ Nodes (4): metrics(), rms(), simulate(), svg()
 ### Community 53 - "MavlinkFastTelemetrySlot"
 Cohesion: 0.12
 Nodes (16): MavlinkFastTelemetrySlot, MAV_FAST_ACTUATORS, MAV_FAST_ATTITUDE, MAV_FAST_DISTANCE, MAV_FAST_IMU, MAV_FAST_LOCAL_POSITION, MAV_FAST_RC, MAV_FAST_SLOT_COUNT (+8 more)
-
-### Community 54 - "camera.ino"
-Cohesion: 0.29
-Nodes (7): cameraIndexHandler(), cameraStreamHandler(), cameraUnavailable(), claimCameraStream(), releaseCameraStream(), setupCameraStream(), startCameraHttpServer()
 
 ### Community 55 - "beginBmp388"
 Cohesion: 0.29
@@ -402,20 +406,20 @@ Cohesion: 0.08
 Nodes (26): 10. Failsafe, 11. Telemetry và log, 1. Luồng dữ liệu tổng quát, 2. Thực thi, core và chia sẻ dữ liệu, 3. Ước lượng tư thế, 4. Điều khiển tư thế, 5. Mixer và ESC, 6. Ước lượng độ cao (+18 more)
 
 ### Community 57 - "requestExternalMode"
-Cohesion: 0.17
-Nodes (27): beginAutomaticLanding(), beginAutomaticTakeoff(), cancelAutomaticFlight(), completeAutomaticLanding(), handOverAssistedTakeoff(), startAutomaticLanding(), startAutomaticTakeoff(), startPilotAssistedTakeoff() (+19 more)
+Cohesion: 0.31
+Nodes (13): requestExternalMode(), activateStagedOffboardControl(), applyStagedOffboardSetpoint(), clearOffboardLocalControl(), clearOffboardSetpointStaging(), offboardLocalSensorsReady(), offboardSetpointPending(), offboardSetpointStreamReady() (+5 more)
 
 ### Community 58 - "estimate.ino"
-Cohesion: 0.27
-Nodes (9): applyAcc(), applyGyro(), estimate(), estimateHeight(), estimateHorizontalVelocity(), median3(), worldVelocityEstimate(), motorsActive() (+1 more)
+Cohesion: 0.26
+Nodes (7): applyAcc(), applyGyro(), estimate(), estimateHorizontalVelocity(), median3(), worldVelocityEstimate(), operator *()
 
 ### Community 59 - "MTF01P Micolink parser"
 Cohesion: 0.15
 Nodes (13): MtfParser, badCrc, good, haveSensorTime, index, lastByteUs, lastSensorMs, length (+5 more)
 
-### Community 60 - "v3/tools/pcbgen.py"
-Cohesion: 0.05
-Nodes (30): angle_check(), Board, capsule_geom(), _ccw(), _chamfer_pts(), chamfer_tracks(), end_r(), copper_items() (+22 more)
+### Community 60 - "v3/tools/layout.py"
+Cohesion: 0.21
+Nodes (9): bottom_parts(), build(), _rect(), route(), silkscreen(), _smd2(), top_parts(), YM() (+1 more)
 
 ### Community 61 - "Lab tuning guide"
 Cohesion: 0.17
@@ -430,16 +434,16 @@ Cohesion: 0.18
 Nodes (13): PWM 200 Hz 16-bit output and stop, ESC LEDC 200 Hz output and cali 50 Hz autosweep, Tuning Lab independent simulation review, R02 bottom velocity slew kept separately, R03 frequency-aware PWM quantization tolerance, R08 pulse at stop gives zero thrust, Meaningful regression checks to retain, Tuning Lab v1.1 model and teaching review (+5 more)
 
 ### Community 64 - "v4/tools/pcbgen.py"
-Cohesion: 0.21
+Cohesion: 0.19
 Nodes (6): _ccw(), d_seg_seg(), item_dist(), rect_gap(), spacing_check(), Via
 
 ### Community 65 - "drc"
 Cohesion: 0.21
 Nodes (9): capsule_geom(), copper_items(), drc(), find(), union(), Item, make_pour(), min_clearances() (+1 more)
 
-### Community 66 - "layout.py"
-Cohesion: 0.13
-Nodes (9): build(), route(), silkscreen(), XI(), header(), Hole, Pad, Part (+1 more)
+### Community 66 - "STAB attitude and rate cascade"
+Cohesion: 0.47
+Nodes (4): STAB attitude and rate cascade, controlAttitude(), controlRates(), controlTorque()
 
 ### Community 67 - "MTF range and flow acceptance"
 Cohesion: 0.25
@@ -450,12 +454,12 @@ Cohesion: 0.15
 Nodes (23): accelWeight(), airborne(), altitudeRead(), AltitudeSnapshot, armConditionsMet(), checkAttitudeError(), controlTick(), disarmNow() (+15 more)
 
 ### Community 69 - "03 Firmware and first flight"
-Cohesion: 0.13
-Nodes (19): Motor numbering M0 rear-left, M1 rear-right, M2 front-right, M3 front-left, Six-face accelerometer calibration (ca), Android first flight with position-hold takeoff, 03 Firmware and first flight, Motor test commands mrl/mrr/mfr/mfl, Router STA mode with 8 s AP fallback, SBUS three-position switch STAB/ALT_HOLD/POS_HOLD, SBUS arm, assisted takeoff, landing and emergency-stop stick gestures (+11 more)
+Cohesion: 0.14
+Nodes (18): Six-face accelerometer calibration (ca), Android first flight with position-hold takeoff, 03 Firmware and first flight, Router STA mode with 8 s AP fallback, SBUS three-position switch STAB/ALT_HOLD/POS_HOLD, SBUS arm, assisted takeoff, landing and emergency-stop stick gestures, Sensor check commands sys/imu/flow/pw, Espressif web flasher (full.bin at 0x0) (+10 more)
 
-### Community 70 - "Chapter 7: Sensors, units and reliability"
-Cohesion: 0.29
-Nodes (8): Chapter 7: Sensors, units and reliability, Baro offset alignment to range z_CG, Barometric relative height h = -(R·T/g)·ln(P/P0), MPU6050 scale (65.5 LSB/dps, 8192 LSB/g) and six-face calibration, MicoAir Micolink decoder documentation, Micolink 0x51 frame parser (27-byte frame, sum8), Range and flow quality gates, S_flow and K_rot flow calibration
+### Community 70 - "Chapter 11: Horizontal hold and drift limits"
+Cohesion: 0.12
+Nodes (23): Chapter 7: Sensors, units and reliability, Baro offset alignment to range z_CG, Barometric relative height h = -(R·T/g)·ln(P/P0), MPU6050 scale (65.5 LSB/dps, 8192 LSB/g) and six-face calibration, MicoAir Micolink decoder documentation, Micolink 0x51 frame parser (27-byte frame, sum8), Range and flow quality gates, Chapter 11: Horizontal hold and drift limits (+15 more)
 
 ### Community 71 - "PARAMETERS.md"
 Cohesion: 0.33
@@ -465,77 +469,65 @@ Nodes (4): Bắt đầu từ đâu, DRONEV3, Lưu ý, Thư mục
 Cohesion: 0.40
 Nodes (5): 3.1. Điều kiện, 3.2. Các bước, 3.3. Lần đầu nạp OTA trên Windows: tường lửa, 3.4. Nạp OTA không cần Arduino IDE, 3. Những lần sau: nạp drone qua WiFi
 
-### Community 73 - "Chapter 10: Holding bottom clearance 80-100 cm"
-Cohesion: 0.27
-Nodes (8): Range, h_sensor, z_CG and h_bottom datums, Lever arm velocity omega × r, Range primary, baro fallback with frozen offset, Failsafe policy and initial thresholds, Chapter 10: Holding bottom clearance 80-100 cm, Height cascade: bottom height P → bottom velocity sp → CG velocity PI → az_CG → collective, Height source fault behaviours, Rotation about optical origin vs about CG
-
 ### Community 74 - "log.ino"
-Cohesion: 0.24
-Nodes (9): copyLogDataBytes(), logData(), logDataSizeBytes(), LogEntry, name, value, prepareLogData(), printLogData() (+1 more)
+Cohesion: 0.16
+Nodes (15): copyLogDataBytes(), logData(), logDataSizeBytes(), LogEntry, name, value, prepareLogData(), printLogData() (+7 more)
 
-### Community 75 - "pcbgen.py"
-Cohesion: 0.12
-Nodes (14): Sinh lại file, _ccw(), _chamfer_pts(), chamfer_tracks(), copper_items(), d_pt_seg(), d_seg_seg(), drc() (+6 more)
+### Community 75 - "v2/tools/pcbgen.py"
+Cohesion: 0.20
+Nodes (5): _ccw(), net_color(), render(), segs_intersect(), width_check()
 
 ### Community 76 - "Mạch drone ESP32-S3 v4: 1 lớp, 80 x 80 mm"
-Cohesion: 0.20
-Nodes (10): Chân đổi so với v3, Chưa kiểm chứng, Kiểm tra trước khi cấp nguồn, Kích thước, lỗ vít và hướng drone, Làm mạch bằng ủi mực, Mạch drone ESP32-S3 v4: 1 lớp, 80 x 80 mm, OLED cắm xoay 180 độ, Sinh lại file (+2 more)
+Cohesion: 0.18
+Nodes (11): Chân đổi so với v3, Chưa kiểm chứng, Kiểm tra trước khi cấp nguồn, Kích thước, lỗ vít và hướng drone, Làm mạch bằng ủi mực, Module hạ áp MP1584EN, Mạch drone ESP32-S3 v4: 1 lớp, 80 x 80 mm, OLED cắm xoay 180 độ (+3 more)
 
 ### Community 77 - "Micolink parser states"
 Cohesion: 0.22
 Nodes (9): State, CHECKSUM, DEV, HEAD, LEN, MSG, PAYLOAD, SEQ (+1 more)
 
 ### Community 78 - "Chapter 5: Assembly, wiring and bench checks"
-Cohesion: 0.13
-Nodes (16): Power system measured under load, Chapter 5: Assembly, wiring and bench checks, Battery voltage divider on GPIO34 ADC1, BOM identification table, Conditional power diagram VBAT → PDB/ESC, buck/BEC 5 V, 3V3 regulator, LEDC duty formula duty = round(pulse·2^bits·freq/1e6), Mode state machine BOOT/DISARMED → PREARM → ARMED_IDLE → TAKEOFF → ALT_HOLD/LOCAL_HOLD → LAND → TOUCHDOWN, FAULT_LATCH, Integrator preload on mode transition (+8 more)
+Cohesion: 0.22
+Nodes (11): Chapter 5: Assembly, wiring and bench checks, Battery voltage divider on GPIO34 ADC1, BOM identification table, Conditional power diagram VBAT → PDB/ESC, buck/BEC 5 V, 3V3 regulator, LEDC duty formula duty = round(pulse·2^bits·freq/1e6), Chapter 12: Build, log reading and acceptance, Tuning workbench CSV kinds: height, thrust, xy, Measurement and acceptance forms (+3 more)
 
 ### Community 79 - "Lab reinforcement learning"
 Cohesion: 0.33
 Nodes (8): 06 Reinforcement learning, Randomized thrust gain, mass, inertia, voltage and response time, Geometric PD base controller, simulation/course/hover_lab.py CPU PPO exercise, Isaac Sim native_isaac.py demonstration, PPO residual policy (35-dim observation, +/-4 m/s2 output), Steps toward a real-aircraft policy, URDF/USD rigid-body model with four rotor joints
 
-### Community 80 - "Mạch drone ESP32-S3 v3: 2 lớp, 80 x 80 mm"
+### Community 80 - "Mạch carrier 1 lớp cho drone ESP32-S3"
 Cohesion: 0.14
-Nodes (14): Bảng đấu nối, Bố cục và hướng drone, Chưa kiểm chứng, Kiểm tra trước khi cấp nguồn, Kích thước và lỗ vít, Lắp ráp, Lớp đồng, Mạch drone ESP32-S3 v3: 2 lớp, 80 x 80 mm (+6 more)
-
-### Community 81 - "setup"
-Cohesion: 0.24
-Nodes (9): setupCamera(), setup(), lowVoltageWarningActive(), setLED(), setupLED(), updateLED(), setupControlLoopWatchdog(), setupOtaBootValidation() (+1 more)
+Nodes (14): Bảng rào (header), Chưa kiểm chứng, Kiểm tra trước khi cấp nguồn, Lưu ý cơ khí, Lắp ráp, Mạch carrier 1 lớp cho drone ESP32-S3, Mở trong Altium Designer 21, Rào cái của ESP32-S3 được cắt thành đoạn (+6 more)
 
 ### Community 82 - "v4/tools/export.py"
-Cohesion: 0.13
-Nodes (16): _designrules_xml(), eagle_brd(), eagle_sch(), _f(), gerbers(), _is_smd(), _layers_xml(), netlist_csv() (+8 more)
+Cohesion: 0.17
+Nodes (14): _designrules_xml(), eagle_brd(), eagle_sch(), _f(), gerbers(), _is_smd(), _layers_xml(), _packages_xml() (+6 more)
 
-### Community 84 - "01_05_make_figures.py"
-Cohesion: 0.15
-Nodes (3): box(), text(), Figure
+### Community 84 - "pathlib"
+Cohesion: 0.12
+Nodes (4): box(), text(), find(), union()
 
-### Community 85 - "gerbers"
-Cohesion: 0.24
-Nodes (4): _g(), Gerber, gerbers(), _text_polys()
+### Community 85 - "Chapter 6: Tools, firmware and timing"
+Cohesion: 0.21
+Nodes (12): t_sample / t_receive / t_publish and sample age, Chapter 6: Tools, firmware and timing, Reproducible Arduino CLI toolchain, Consistent state snapshot (mutex / double buffer / sequence check), Firmware module data contracts, UART log byte budget (115200 → 11.52 kB/s), Proposed loop rate schedule (IMU 1 kHz, rate 250 Hz, outer 50 Hz), Navigation reorder queue with 10 ms watermark (+4 more)
 
-### Community 86 - "flow.ino"
-Cohesion: 0.28
-Nodes (7): checkOpticalFlowHealth(), ParserState, RECEIVE_DATA, WAIT_HEADER, processOpticalFlowPacket(), readOpticalFlow(), setupOpticalFlow()
-
-### Community 87 - "vector.h"
-Cohesion: 0.25
-Nodes (4): handleInput(), print(), mavlinkPrint(), operator *()
-
-### Community 89 - "Mạch carrier 1 lớp cho drone ESP32"
-Cohesion: 0.14
-Nodes (13): Bảng rào (header), Chưa kiểm chứng, Kiểm tra trước khi cấp nguồn, Lưu ý cơ khí, Lắp ráp, Mạch carrier 1 lớp cho drone ESP32-S3, Mở trong Altium Designer 21, Rào cái của ESP32-S3 được cắt thành đoạn (+5 more)
+### Community 89 - "Mạch drone ESP32-S3 v3: 2 lớp, 80 x 80 mm"
+Cohesion: 0.11
+Nodes (15): Bảng đấu nối, Bố cục và hướng drone, Chưa kiểm chứng, Kiểm tra trước khi cấp nguồn, Kích thước và lỗ vít, Lắp ráp, Lớp đồng, Mạch drone ESP32-S3 v3: 2 lớp, 80 x 80 mm (+7 more)
 
 ### Community 90 - "mavlink.ino"
 Cohesion: 0.19
 Nodes (23): claimMavlinkOffboardControl(), copyMavlinkParameterId(), handleMavlink(), mavlinkAccelMg(), mavlinkBaseMode(), mavlinkStandardModeFor(), mavlinkTargetsThisAutopilot(), processMavlink() (+15 more)
 
-### Community 93 - "export.py"
+### Community 93 - "v2/tools/export.py"
 Cohesion: 0.32
 Nodes (10): _designrules_xml(), eagle_brd(), eagle_sch(), _f(), _is_smd(), _layers_xml(), _packages_xml(), _pin_name() (+2 more)
 
 ### Community 94 - "CommandCode"
 Cohesion: 0.20
 Nodes (10): CommandCode, CMD_ARM, CMD_DISARM, CMD_HEARTBEAT, CMD_KILL, CMD_LAND, CMD_OLED_LIVE, CMD_OTA (+2 more)
+
+### Community 95 - "v2/tools/layout.py"
+Cohesion: 0.25
+Nodes (4): build(), route(), silkscreen(), XI()
 
 ### Community 96 - "Manual Python requirements"
 Cohesion: 0.50
@@ -546,36 +538,36 @@ Cohesion: 0.31
 Nodes (7): angle_check(), _chamfer_pts(), chamfer_tracks(), end_r(), d_pt_seg(), _node_points(), _turn_deg()
 
 ### Community 98 - "Chapter 11: Horizontal hold and drift limits"
-Cohesion: 0.15
-Nodes (17): Chapter 1: Understanding the task, Bottom clearance setpoint range 0.80-1.00 m (0.90 m integration), Observability of absolute position and yaw, Attitude hold vs altitude hold vs position hold, Position drift from velocity bias e_p ≈ b_v·t, Drift bound diagnostic sigma_p² and B_p, Odometry origin captured once at ARM, Chapter 11: Horizontal hold and drift limits (+9 more)
+Cohesion: 0.29
+Nodes (9): Chapter 1: Understanding the task, Bottom clearance setpoint range 0.80-1.00 m (0.90 m integration), Observability of absolute position and yaw, Attitude hold vs altitude hold vs position hold, Position drift from velocity bias e_p ≈ b_v·t, Drift bound diagnostic sigma_p² and B_p, Local hold duration from drift budget, Acceptance criteria: height RMS ≤0.05 m, p95 ≤0.10 m; XY radius RMS ≤0.10 m, p95 ≤0.20 m (+1 more)
 
 ### Community 100 - "ControlPacket"
 Cohesion: 0.22
 Nodes (9): ControlPacket, command, crc, hoverUs, magic, reserved, sequence, targetCm (+1 more)
 
 ### Community 101 - "altitudeHoverFeedForward"
-Cohesion: 0.22
-Nodes (13): STAB attitude and rate cascade, altitudeHoverFeedForward(), altitudeHoverFeedForwardTarget(), altitudeVoltageCompensationEnabled(), getHoldAltitude(), updateAltitudeHoldControl(), updateAltitudeHoverFeedForward(), autoAltitudeActive() (+5 more)
+Cohesion: 0.33
+Nodes (8): altitudeHoverFeedForward(), altitudeHoverFeedForwardTarget(), altitudeVoltageCompensationEnabled(), getHoldAltitude(), updateAltitudeHoldControl(), updateAltitudeHoverFeedForward(), autoAltitudeActive(), autoLandingFlareCutActive()
 
 ### Community 102 - "Lịch sử bay thử, lỗi và các lần sửa"
 Cohesion: 0.33
 Nodes (5): 1. Năm lần bay thử, 2. Danh sách vấn đề F-01 đến F-12, 3. Kết quả audit A01 đến A12, 4. Nhật ký cấu hình, Lịch sử bay thử, lỗi và các lần sửa
 
 ### Community 103 - "sys"
-Cohesion: 0.12
-Nodes (8): netlist_csv(), main(), angle_check(), net_color(), rect_gap(), render(), spacing_check(), width_check()
+Cohesion: 0.15
+Nodes (4): netlist_csv(), main(), netlist_csv(), main()
 
 ### Community 104 - "loop_watchdog.ino"
-Cohesion: 0.25
-Nodes (3): armControlLoopWatchdog(), completeControlLoopWatchdog(), disarmControlLoopWatchdog()
+Cohesion: 0.22
+Nodes (4): armControlLoopWatchdog(), completeControlLoopWatchdog(), disarmControlLoopWatchdog(), setupControlLoopWatchdog()
 
 ### Community 106 - "10_13_make_figures.py"
 Cohesion: 0.43
 Nodes (4): box(), label(), plot(), save()
 
-### Community 107 - "LowPassFilter"
-Cohesion: 0.29
-Nodes (4): LowPassFilter, alpha, initialized, output
+### Community 107 - "updateAutoFlightControl"
+Cohesion: 0.20
+Nodes (19): Flight-controller architecture: estimate, target, motors, beginAutomaticLanding(), beginAutomaticTakeoff(), cancelAutomaticFlight(), completeAutomaticLanding(), handOverAssistedTakeoff(), startAutomaticLanding(), startAutomaticTakeoff() (+11 more)
 
 ### Community 108 - "updatePositionControlSplit"
 Cohesion: 0.57
@@ -597,28 +589,48 @@ Nodes (6): getDutyCycle(), motorPwmHealthy(), sendMotors(), setupMotors(), stopM
 Cohesion: 0.40
 Nodes (3): net_color(), _poly_patches(), render()
 
+### Community 116 - "PerformanceStage"
+Cohesion: 0.22
+Nodes (9): PerformanceStage, PERF_CLI, PERF_CONTROL, PERF_ESTIMATE, PERF_HOUSEKEEPING, PERF_IMU, PERF_INPUTS, PERF_MAVLINK (+1 more)
+
+### Community 117 - "drc"
+Cohesion: 0.27
+Nodes (8): angle_check(), copper_items(), d_pt_seg(), d_seg_seg(), drc(), dist(), find(), union()
+
+### Community 121 - "Pad"
+Cohesion: 0.25
+Nodes (3): header(), Pad, Part
+
+### Community 123 - "_chamfer_pts"
+Cohesion: 0.33
+Nodes (3): _chamfer_pts(), chamfer_tracks(), _turn_deg()
+
+### Community 126 - "GyroCalibrationState"
+Cohesion: 0.50
+Nodes (4): GyroCalibrationState, GYRO_CAL_COLLECTING, GYRO_CAL_COMPLETE, GYRO_CAL_WAITING
+
 ## Ambiguous Edges - Review These
 - `Unlabelled ordering 4-2-1-3` → `ESC motor pins M1 FL GPIO26, M2 FR GPIO13, M3 BR GPIO14, M4 BL GPIO27`  [AMBIGUOUS]
   main/esc.txt · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **415 isolated node(s):** `delay`, `rate`, `accW`, `altitudeCorrectionUs`, `altitudeGapMaxUs` (+410 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 779 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **415 isolated node(s):** `FS_DISARMED`, `FS_ARMED_IDLE`, `FS_TAKEOFF`, `FS_ALT_HOLD`, `FS_LANDING` (+410 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 788 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `` connect `Odometry, ESC driver, ESP-NOW tasks` to `drone_espnow_final.ino`, `Chapter 11: Horizontal hold and drift limits`, `Altitude estimator internals`, `controlTick`, `Takeoff/landing phase control`, `MTF range and flow acceptance`, `sender_1m.ino`, `loop_watchdog.ino`, `mpuEnableDrdy`, `controlTick`, `cascaded_compute`, `Manual log selfcheck examples`, `runFlightControl`, `Requirements and technical review manual v1.1`, `wifi.ino`, `beginBmp388`, `Kiến trúc flight controller`, `MTF01P Micolink parser`?**
-  _High betweenness centrality (0.343) - this node is a cross-community bridge._
+- **Why does `` connect `Odometry, ESC driver, ESP-NOW tasks` to `drone_espnow_final.ino`, `Altitude estimator internals`, `MTF range and flow acceptance`, `controlTick`, `Takeoff/landing phase control`, `sender_1m.ino`, `wifi.ino`, `loop_watchdog.ino`, `MTF01P Micolink parser`, `mpuEnableDrdy`, `controlTick`, `cascaded_compute`, `Manual log selfcheck examples`, `runFlightControl`, `Requirements and technical review manual v1.1`, `beginBmp388`, `Kiến trúc flight controller`, `Chapter 6: Tools, firmware and timing`?**
+  _High betweenness centrality (0.348) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TelemPacket` (e.g. with `11. Telemetry và log` and `4. Khi nào vẫn phải dùng cáp USB`) actually correct?**
   _`TelemPacket` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `delay`, `rate`, `accW` to the rest of the system?**
+- **What connects `FS_DISARMED`, `FS_ARMED_IDLE`, `FS_TAKEOFF` to the rest of the system?**
   _415 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `drone_espnow_final.ino` be split into smaller, more focused modules?**
-  _Cohesion score 0.057813911472448055 - nodes in this community are weakly interconnected._
-- **Why does `AltitudeEstimator` connect `Altitude estimator internals` to `MTF range and flow acceptance`, `Odometry, ESC driver, ESP-NOW tasks`, `beginBmp388`, `Kiến trúc flight controller`, `MTF01P Micolink parser`, `.poll`, `FlowCalAxis`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
+  _Cohesion score 0.05671466353217749 - nodes in this community are weakly interconnected._
+- **Why does `Unified design v1.0 (frozen)` connect `Unified design v1.0` to `Manual hardware selection`, `Chapter 11: Horizontal hold and drift limits`, `Chapter 11: Horizontal hold and drift limits`, `Manual reviews and releases`, `Drone audit: evidence and diagnosis`, `Design cross-review (Survey B)`, `Fritzing wiring nets`, `Chapter 5: Assembly, wiring and bench checks`, `Chapter 2: Forces, frames and motion`, `Requirements and technical review manual v1.1`, `Chapter 3: Feedback, PID and command limits`, `Tuning Lab independent simulation review`?**
+  _High betweenness centrality (0.115) - this node is a cross-community bridge._
 - **Should `Telemetry packet v5 fields` be split into smaller, more focused modules?**
   _Cohesion score 0.024390243902439025 - nodes in this community are weakly interconnected._
 

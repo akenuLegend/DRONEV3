@@ -81,6 +81,7 @@ UART của ESP32-S3-DevKitC-1 dùng CP2102N hoặc CH343 tùy lô hàng. Nếu c
 "USB JTAG/serial debug unit", bạn đang cắm cổng ghi USB. Cổng ghi
 "Standard Serial over Bluetooth link" là Bluetooth, không phải ESP32.
 
+
 ## 3. Những lần sau: nạp drone qua WiFi
 
 ### 3.1. Điều kiện
@@ -183,7 +184,7 @@ Gõ lệnh rồi Enter, giống Serial Monitor:
 |---|---|
 | `0` | In telemetry mới nhất |
 | `1` | ARM |
-| `2` | Cất cánh, giữ 1,00 m và vị trí |
+| `2` | Cất cánh, giữ 0,50 m và vị trí |
 | `3` | Hạ cánh |
 | `4` | DISARM khi ở ARMED_IDLE hoặc đã ở đất |
 | `5 1450` | Đổi ga hover khi DISARMED |

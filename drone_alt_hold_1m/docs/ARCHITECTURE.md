@@ -5,7 +5,7 @@ trong [PARAMETERS.md](PARAMETERS.md). Ở đây chỉ ghi tên, để tài liệ
 khỏi code khi đổi tham số.
 
 Mục tiêu điều khiển là giữ khoảng cách đáy drone tới mặt đất bằng
-`ALT_TARGET_M` (1,00 m) và giữ vị trí ngang tại mốc lấy sau khi rời đất.
+`ALT_TARGET_M` (0,50 m) và giữ vị trí ngang tại mốc lấy sau khi rời đất.
 
 ## 1. Luồng dữ liệu tổng quát
 
@@ -31,7 +31,7 @@ MTF01P flow ─> lọc, chuẩn hóa theo h, bù quay (gyro trễ) ─> v_forwar
 | `controlTick()` | 1 | `CONTROL_HZ` | Ước lượng tư thế, điều khiển, mixer, ghi ESC |
 | `altitudeTask` | `ALT_TASK_CORE` | 1 tick RTOS | Parse MTF01P, đọc BMP388, hợp nhất độ cao và flow |
 | `espnowTask` | `ESPNOW_TASK_CORE` | Theo gói | Kiểm tra gói lệnh, ghi mailbox |
-| `telemTask` | `TELEM_TASK_CORE` | `TELEM_HZ` | Gửi telemetry v5 về sender |
+| `telemTask` | `TELEM_TASK_CORE` | `TELEM_HZ` | Gửi telemetry v7 về sender |
 | `oledTask` | `OLED_TASK_CORE` | `OLED_MS` | Vẽ OLED. Trang thường chỉ khi không bay. Khi `oledLive` bật thì vẽ cả lúc bay, và BMP388 mất mẫu trong lúc OLED giữ bus |
 | `otaTask` | `OTA_TASK_CORE` | 10 ms | Chỉ tạo sau lệnh `CMD_OTA`. Bật WiFi `OTA_AP_SSID`, chạy `ArduinoOTA` |
 | `ctrl_wdt` (esp_timer) | 0 | 10 ms | Watchdog vòng điều khiển, xem mục 10 |
@@ -55,6 +55,8 @@ Cuối tick, vòng điều khiển báo cho watchdog rằng tick đã xong.
 
 - Lúc khởi động, `calibrateImu()` lấy mẫu theo lô `CAL_BATCH`. Hai lô liên tiếp phải khớp trong `CAL_CONVERGE_DPS` và `CAL_ACC_MOVE_G`, tối đa `CAL_MAX_BATCH` lô. Kết quả là bias gyro, offset nằm ngang và độ lớn trọng lực tham chiếu.
 - Madgwick dùng accel với trọng số giảm dần khi độ lớn accel lệch khỏi 1 g, theo hai ngưỡng `ACC_DEV_FULL` và `ACC_DEV_ZERO`.
+- Khi bay, accel đo lực đẩy cộng gia tốc thẳng, không đo được trọng lực. Drone nghiêng và tăng tốc ngang thì accel vẫn vuông góc với mặt cánh, nên Madgwick kéo góc ước lượng về 0 trong khi góc thật còn nghiêng. Từ `0xA41F1218`, khi `FLOW_AIDED_ATT_ENABLE` bật, sau khi rời đất, từ `POS_HOLD_MIN_ALT_M` và khi flow, range còn mới, firmware tính góc đo = góc từ accel − atan(gia tốc ngang từ flow / g). Gia tốc ngang là đạo hàm vận tốc flow lọc theo `FLOW_AID_DERIV_TAU_S`, cộng thành phần quay yaw. Accel và góc ước lượng qua hai tầng lọc `FLOW_AID_MATCH_TAU_S` để có cùng độ trễ với chuỗi flow. Sai số (góc đo − góc ước lượng), kẹp trong `FLOW_AID_ERR_LIMIT_DEG`, nhân `FLOW_AID_GAIN_PER_S` rồi cộng vào gyro chỉ cho Madgwick; rate PID vẫn dùng gyro gốc. Trong lúc này bước accel của Madgwick tắt. Mẫu có gia tốc vượt `FLOW_AID_MAX_ACCEL_MPS2` thì bỏ qua và giữ góc theo gyro.
+- Sai số vượt `FLOW_AID_FAULT_ERR_DEG` liên tục `FLOW_AID_FAULT_S` (chỉ đếm sau `FLOW_AID_FAULT_ARM_S` kể từ lúc bật) nghĩa là flow và IMU mâu thuẫn, thường do dấu `FLOW_X_SIGN`/`FLOW_Y_SIGN` sai. Firmware tắt hỗ trợ góc và giữ vị trí, chuyển FAILSAFE hạ cánh với lý do `flow/IMU mau thuan`, chốt tới khi DISARM. Chốt này chỉ là lớp dự phòng: mô phỏng với dấu flow sai cho thấy nó bật khi drone đã lệch 1,2 đến 2 m. Bài B2 bước 4 mới là cách kiểm dấu.
 - Bias gyro online của Madgwick chỉ được học khi DISARMED, drone đứng yên và accel tin cậy. Bias này bị kẹp trong ±`GYRO_ONLINE_BIAS_MAX_DPS`.
 - Cùng một gyro đã trừ cả bias khởi động lẫn bias online được dùng cho Madgwick, rate PID và tích phân yaw.
 - Rate qua bộ lọc PT2 `GYRO_LPF_HZ` và `GYRO_YAW_LPF_HZ`. `MPU_MOUNT_Y_FORWARD` chọn hướng lắp chip.
@@ -155,7 +157,7 @@ Chuỗi điều khiển:
 1. Sai số độ cao qua deadband `ALT_POS_DEADBAND_M`, nhân `ALT_POS_KP` ra Vz mong muốn. Vz bị kẹp trong `ALT_VEL_MAX_UP_MPS` / `ALT_VEL_MAX_DOWN_MPS` và đổi tốc độ không quá `ALT_VEL_ACCEL_UP_MPS2` / `ALT_VEL_ACCEL_DOWN_MPS2`.
    - Khi cất cánh và còn thấp hơn mục tiêu, Vz mong muốn không âm.
    - Khi hạ gần đất, Vz mong muốn không thấp hơn `-ALT_LAND_NEAR_MAX_DOWN_MPS`.
-2. Vòng PI vận tốc dùng `ALT_VEL_KP_US_PER_MPS` và `ALT_VEL_KI_US_PER_M`, khâu I kẹp trong `ALT_I_LIMIT_US`. Khâu I dừng trong ba trường hợp: mixer bão hòa ga, slew ga đang giới hạn, hoặc nguồn độ cao là `COAST`. Ngoại lệ là khi tích phân giúp thoát bão hòa.
+2. Vòng PI vận tốc dùng `ALT_VEL_KP_US_PER_MPS` và `ALT_VEL_KI_US_PER_M`, khâu I kẹp trong `ALT_I_LIMIT_US`. Khâu I dừng trong ba trường hợp: mixer bão hòa ga, slew ga đang giới hạn, hoặc nguồn độ cao là `COAST`. Ngoại lệ là khi tích phân giúp thoát bão hòa. Trong TAKEOFF, khâu I không tích khi sai số vận tốc từ −`TAKEOFF_I_MAX_VERR_MPS` trở xuống, tức drone lên nhanh hơn lệnh do đà rời đất. Chiều dương vẫn tích, để drone thấp hơn đích và lên chậm hơn lệnh tự tăng ga.
 3. Ga = `HOVER_THROTTLE` + hiệu chỉnh. Hiệu chỉnh bị kẹp trong `ALT_CORRECTION_UP_US` / `ALT_CORRECTION_DOWN_US`.
    - Ngay sau khi rời đất, dưới `TAKEOFF_SUPPORT_ALT_M` và trong `TAKEOFF_SUPPORT_TIME_S`, ga không được thấp hơn hover − `TAKEOFF_SUPPORT_MARGIN_US`.
    - Khi hạ cánh, ga không vượt hover + `LAND_THROTTLE_HEADROOM_US` (gần đất là `LAND_NEAR_THROTTLE_HEADROOM_US`), và không vượt `LAND_THROTTLE_MAX_US`.
@@ -207,6 +209,23 @@ hợp nhất.
 Vận tốc flow được xoay theo độ lệch yaw so với hướng tham chiếu, rồi tích phân
 mỗi tick điều khiển. Bán kính bị kẹp ở `POS_HOLD_ESTIMATE_LIMIT_M`.
 
+Yaw dương là quay ngược kim đồng hồ nhìn từ trên. Chip MPU nằm Z hướng lên, nên
+`yawRate` lấy thẳng từ gyro Z. Drone quay trái góc ψ so với hướng tham chiếu thì:
+
+```text
+F_moc =  cos ψ · F_than + sin ψ · R_than
+R_moc = −sin ψ · F_than + cos ψ · R_than
+```
+
+Vòng giữ vị trí dùng phép xoay ngược lại để đổi vận tốc mong muốn từ trục mốc về
+trục thân. Trước `0xA41F1219`, dấu sin bị ngược ở cả hai chỗ. Khi đó sai số xoay
+bằng 2ψ, và mô phỏng cho thấy với ψ từ 20° trở lên drone không về được mốc.
+
+MTF01P nằm ở đầu drone, trước tâm bốn motor một đoạn `FLOW_SENSOR_FORWARD_M`. Khi
+drone quay yaw với tốc độ ω, mắt flow trượt ngang ω·d dù tâm drone đứng yên. Xử
+lý flow cộng lại ω·d vào trục right, với ω lấy từ cùng bộ đệm rate trễ
+`FLOW_GYRO_DELAY_MS`.
+
 Mốc (0,0) được đặt ở ba thời điểm:
 
 1. Khi calibration độ cao xong. Pre-arm cần mốc này.
@@ -215,6 +234,23 @@ Mốc (0,0) được đặt ở ba thời điểm:
 
 Vì vậy, vị trí drone giữ là vị trí ngang lúc hold khóa lần đầu, khi drone đã cao
 hơn `POS_HOLD_MIN_ALT_M`.
+
+### Thử motor bằng tay
+
+Khi DISARMED, drone được cầm cao hơn `FLOW_TEST_LIFT_ALT_M` và đứng yên
+`MOTOR_PREVIEW_LOCK_S` (vận tốc dưới `MOTOR_PREVIEW_STILL_MPS`, rate dưới
+`MOTOR_PREVIEW_STILL_DPS`), `updateMotorPreview` chốt mốc vị trí, độ cao và yaw.
+Sau đó mỗi tick nó tính:
+
+1. Lệnh nghiêng giữ vị trí bằng cùng hàm `positionVelocityError` và
+   `positionFlowConfidence` với vòng bay, không có khâu I và slew.
+2. PID góc và yaw trên bản sao của `pitchAxis`, `rollAxis`, `yawRatePid`, khâu I
+   khóa. Trạng thái PID của vòng bay không đổi.
+3. Ga giữ cao bằng luật P của `altitudeThrottle` quanh độ cao mốc.
+4. Bốn motor qua `motor_mix`, `mixLimit` của vòng bay được trả lại sau đó.
+
+Kết quả chỉ đi ra OLED và telemetry. ESC vẫn nhận `IDLE_THROTTLE` trong nhánh
+DISARMED.
 
 ### Vòng giữ vị trí
 
@@ -298,18 +334,19 @@ về 1000 us ngay. Chỉ reset board mới mở khóa TRIPPED.
 
 Lưu ý về thời gian hạ cánh, tính theo tốc độ setpoint mặc định:
 
-- Từ 1,00 m, setpoint xuống tới `ALT_LANDED_M` sau khoảng 15 s.
+- Từ 0,50 m, setpoint xuống tới `ALT_LANDED_M` sau khoảng 9 s, vì dưới `LAND_NEAR_GROUND_M` setpoint chỉ giảm theo `ALT_LAND_NEAR_SLEW_MPS`.
 - Từ trần `ALT_MAX_M`, setpoint cần khoảng 22,5 s. Cộng thêm thời gian touchdown, tổng thời gian sát `LAND_TIMEOUT_S`.
 
 ## 11. Telemetry và log
 
-Telemetry v5 (`TelemPacket`, 248 byte) gửi về sender với tần số `TELEM_HZ`. Gói
+Telemetry v7 (`TelemPacket`, 249 byte) gửi về sender với tần số `TELEM_HZ`. Gói
 chứa:
 
 - Tư thế, rate, output và khâu I của PID, bias, rung, clip.
 - Bốn motor, ga, hover.
 - Độ cao hợp nhất, độ cao range, độ cao baro, setpoint, Vz, nguồn, strength.
 - Flow, vị trí, góc hiệu chỉnh vị trí, quality.
+- Từ v7: sai lệch giữa góc đo bằng accel trừ gia tốc ngang từ flow và góc ước lượng (`aidPR`, đơn vị 0,1°), và phần trăm chu kỳ có flow hỗ trợ góc trong cửa sổ (`aid`). Giá trị 255 (sender in `LOI`) nghĩa là hỗ trợ đã tắt vì flow và IMU mâu thuẫn.
 - Chẩn đoán timing: chu kỳ điều khiển và số overrun, tần số MTF/BMP, các khe lớn nhất, backlog UART, lỗi CRC, lỗi đọc. Từ `0xA41F1206`, các giá trị lớn nhất (chu kỳ điều khiển, khe MTF, thời gian đọc BMP, thời gian chờ bus AUX, khe của `altitudeTask`, backlog UART) là max trong cửa sổ 1 s vừa xong. Các bộ đếm vẫn tăng dần từ lúc boot.
 - `configSignature`.
 

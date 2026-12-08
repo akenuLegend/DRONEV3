@@ -18,7 +18,7 @@
 #define CMD_MAGIC 0xC3
 #define CMD_VER 1
 #define TELEM_MAGIC 0xD1
-#define TELEM_VER 5
+#define TELEM_VER 7
 #define HEARTBEAT_MS 200UL
 #define ACTION_REPEAT_MS 1200UL
 #define LINK_TIMEOUT_MS 3000UL
@@ -62,7 +62,7 @@ struct __attribute__((packed)) TelemPacket {
   int16_t m1, m2, m3, m4;
   int16_t throttle, hover, hoverTarget;
   uint16_t clip, rx, bad, lost;
-  char reason[20];
+  char reason[19];   // v7: 19, goi 249 byte (ESP-NOW can < 250)
   float altitudeM, verticalSpeedMps, altitudeSetpointM;
   float rangeAltitudeM, baroAltitudeM;
   int16_t altitudeCorrectionUs;
@@ -72,7 +72,8 @@ struct __attribute__((packed)) TelemPacket {
   float positionForwardM, positionRightM;
   float positionPitchDeg, positionRollDeg;
   uint16_t flowAgeMs;
-  uint8_t flowQuality, flowReserved;
+  uint8_t flowQuality;
+  int8_t flowAidPitchDeci;
   float altitudeVelocitySetpointMps, altitudeIntegralUs;
   uint32_t configSignature;
   uint16_t controlDtUs, controlDtMaxUs, controlOverruns;
@@ -80,15 +81,21 @@ struct __attribute__((packed)) TelemPacket {
   uint16_t bmpRateHz10, bmpReadMaxUs, auxWaitMaxUs;
   uint16_t altitudeGapMaxUs, uartBacklogMax;
   uint16_t mtfBadCrc, mtfStale, bmpReadFail, auxLockMiss;
+  int8_t flowAidRollDeci;
+  uint8_t flowAidPct;
 };
-static_assert(sizeof(TelemPacket) == 248, "TelemPacket khong khop drone");
-static_assert(sizeof(TelemPacket) <= 250, "ESP-NOW telemetry vuot 250 byte");
+static_assert(sizeof(TelemPacket) == 249, "TelemPacket khong khop drone");
+static_assert(sizeof(TelemPacket) < ESP_NOW_MAX_DATA_LEN, "ESP-NOW: goi phai nho hon 250 byte");
 
 struct RxMessage { uint8_t len; uint8_t data[250]; };
 static QueueHandle_t rxQueue = NULL;
 static volatile bool sendPending = false;
 static volatile uint32_t txOk = 0, txFail = 0, rxDrop = 0;
+// Goi tu drone bi loai: sai do dai hoac sai magic/ver. In khi chua co telemetry.
+static uint32_t rxPackets = 0, rxBadLen = 0, rxBadVer = 0;
+static uint8_t  rxLastLen = 0, rxLastVer = 0;
 static uint32_t lastSendMs = 0, lastTelemMs = 0, lastPrintMs = 0;
+static uint32_t lastPrintedTelemMs = 0;  // latest.ms cua goi da in
 static uint32_t sendPendingSinceMs = 0;
 static bool sendPendingWarned = false;
 static uint32_t lastNoTelemReportMs = 0;
@@ -206,7 +213,7 @@ static void printHelp() {
   Serial.println("\nSo | Lenh chu     | Tac dung");
   Serial.println(" 0  | STATUS       | in telemetry moi nhat");
   Serial.println(" 1  | ARM          | kiem tra pre-arm 2s, vao ARMED_IDLE");
-  Serial.println(" 2  | TAKEOFF      | ramp tu ga hien tai, xac nhan roi dat, giu 1.00m");
+  Serial.println(" 2  | TAKEOFF      | ramp tu ga hien tai, xac nhan roi dat, giu 0.50m");
   Serial.println(" 3  | LAND         | ha canh co dieu khien");
   Serial.println(" 4  | DISARM       | chi khi ARMED_IDLE/da o dat");
   Serial.println(" 5 n| HOVER n      | dat hover 1050..1750us khi DISARMED");
@@ -216,7 +223,7 @@ static void printHelp() {
   Serial.println(" ?  | HELP         | in bang nay");
 }
 
-static void printStatus() {
+static void printStatus(bool withDiag = true) {
   if (!haveTelem) { Serial.println("[STATUS] Chua co telemetry tu drone."); return; }
   if ((uint32_t)(millis() - lastTelemMs) > LINK_TIMEOUT_MS) {
     Serial.printf("[STATUS] TELEMETRY STALE %.1fs - khong dung cac so lieu cu de ra lenh.\n",
@@ -232,16 +239,17 @@ static void printStatus() {
   const float positionRadiusM = hypotf(latest.positionForwardM, latest.positionRightM);
   char line[768];
   snprintf(line, sizeof(line),
-           "[t=%lums %s/%s] z=%+.3fm sp=%.3fm vz=%+.3fm/s src=%s corr=%+dus | "
+           "[t=%lums %s/%s] z=%+.3fm sp=%.3fm vz=%+.3fm/s src=%s corr=%+dus I=%+.1fus vsp=%+.3f | "
            "P=%+.1f R=%+.1f Y=%+.1f Yr=%+.1f T=%d H=%d M=%d/%d/%d/%d | "
            "uPRY=%+.0f/%+.0f/%+.0f | rangeAge=%ums "
            "baroAge=%ums str=%u | FLOW=%s HOLD=%s q=%u age=%ums "
            "vFR=%+.2f/%+.2f posFR=%+.2f/%+.2f r=%.2fm "
-           "tiltPR=%+.1f/%+.1f | %s\n",
+           "tiltPR=%+.1f/%+.1f aidPR=%+.1f/%+.1f | %s\n",
            (unsigned long)latest.ms,
            modeName(latest.mode), phaseName(latest.transitionPhase),
            latest.altitudeM, latest.altitudeSetpointM,
            latest.verticalSpeedMps, source, latest.altitudeCorrectionUs,
+           latest.altitudeIntegralUs, latest.altitudeVelocitySetpointMps,
            latest.pitch, latest.roll, latest.yaw, latest.yawRate,
            latest.throttle, latest.hover,
            latest.m1, latest.m2, latest.m3, latest.m4,
@@ -253,13 +261,21 @@ static void printStatus() {
            latest.positionForwardM, latest.positionRightM,
            positionRadiusM,
            latest.positionPitchDeg, latest.positionRollDeg,
+           latest.flowAidPitchDeci * 0.1f, latest.flowAidRollDeci * 0.1f,
            latest.reason);
   Serial.print(line);
+  if (!withDiag) return;
+
+  // aid: % chu ky drone sua goc bang flow; 255 = da tat vi flow va IMU mau thuan.
+  char aidText[8];
+  if (latest.flowAidPct == 255) snprintf(aidText, sizeof(aidText), "LOI");
+  else snprintf(aidText, sizeof(aidText), "%u%%", (unsigned)latest.flowAidPct);
 
   snprintf(line, sizeof(line),
            "  cfg=%08lX loop=%uHz dt=%u/%uus ov=%u | ALTCTL vsp=%+.3f I=%+.1fus | "
            "MTF=%.1fHz gap<=%uus bad/stale=%u/%u backlog=%u | "
-           "BMP=%.1fHz read<=%uus aux<=%uus miss/fail=%u/%u altGap<=%uus\n",
+           "BMP=%.1fHz read<=%uus aux<=%uus miss/fail=%u/%u altGap<=%uus | "
+           "IMU vib=%.2f/%.2f/%.2fg accW=%.2f clip=%u aid=%s\n",
            (unsigned long)latest.configSignature, latest.loopHz,
            latest.controlDtUs, latest.controlDtMaxUs, latest.controlOverruns,
            latest.altitudeVelocitySetpointMps, latest.altitudeIntegralUs,
@@ -267,7 +283,9 @@ static void printStatus() {
            latest.mtfBadCrc, latest.mtfStale, latest.uartBacklogMax,
            latest.bmpRateHz10 * 0.1f, latest.bmpReadMaxUs,
            latest.auxWaitMaxUs, latest.auxLockMiss, latest.bmpReadFail,
-           latest.altitudeGapMaxUs);
+           latest.altitudeGapMaxUs,
+           latest.vibX, latest.vibY, latest.vibZ, latest.accW, (unsigned)latest.clip,
+           aidText);
   Serial.print(line);
 }
 
@@ -290,7 +308,10 @@ static void processLine() {
   else if (!strcmp(inputLine, "2")) strcpy(inputLine, "TAKEOFF");
   else if (!strcmp(inputLine, "3")) strcpy(inputLine, "LAND");
   else if (!strcmp(inputLine, "4")) strcpy(inputLine, "DISARM");
-  else if (!strcmp(inputLine, "9")) strcpy(inputLine, "KILL YES");
+  // Luc hoang loan nguoi dung hay go "99" hoac "999": moi dong chi gom ky tu 9
+  // deu la KILL. Log bay 2026-12-08 08:44 co "99" bi tu choi giua luc nguy hiem.
+  else if (inputLine[0] == '9' && strspn(inputLine, "9") == strlen(inputLine))
+    strcpy(inputLine, "KILL YES");
   else if (!strcmp(inputLine, "8 OTA YES")) strcpy(inputLine, "OTA YES");
   else if (!strcmp(inputLine, "7")) strcpy(inputLine, "OLED LIVE");
 
@@ -311,7 +332,7 @@ static void processLine() {
         latest.rangeAgeMs > 250 || latest.baroAgeMs > 250 ||
         (latest.flags & 0x20U) == 0)
       Serial.println("[TX] TAKEOFF bi chan: can ARMED_IDLE + MTF/BMP/flow san sang.");
-    else { emitSessionLine("[TX] TAKEOFF -> 1.00m"); queueAction(CMD_TAKEOFF); }
+    else { emitSessionLine("[TX] TAKEOFF -> 0.50m"); queueAction(CMD_TAKEOFF); }
   } else if (!strcmp(inputLine, "LAND")) {
     emitSessionLine("[TX] LAND"); queueAction(CMD_LAND);
   } else if (!strcmp(inputLine, "DISARM")) {
@@ -356,9 +377,12 @@ static void serviceSerial() {
 static void serviceTelemetry() {
   RxMessage m;
   while (xQueueReceive(rxQueue, &m, 0) == pdTRUE) {
-    if (m.len != sizeof(TelemPacket)) continue;
+    rxPackets++;
+    rxLastLen = m.len;
+    if (m.len >= 2) rxLastVer = m.data[1];
+    if (m.len != sizeof(TelemPacket)) { rxBadLen++; continue; }
     TelemPacket p; memcpy(&p, m.data, sizeof(p));
-    if (p.magic != TELEM_MAGIC || p.ver != TELEM_VER) continue;
+    if (p.magic != TELEM_MAGIC || p.ver != TELEM_VER) { rxBadVer++; continue; }
     p.reason[sizeof(p.reason) - 1] = '\0'; latest = p;
     haveTelem = true; lastTelemMs = millis();
   }
@@ -400,7 +424,16 @@ void loop() {
     repeatCommand = CMD_HEARTBEAT;
     if ((uint32_t)(now - lastSendMs) >= HEARTBEAT_MS) sendControl(CMD_HEARTBEAT, nextSequence++);
   }
-  if (haveTelem && (uint32_t)(now - lastPrintMs) >= 500UL) {
+  // DISARMED: 2 dong/s nhu cu. Khi drone khong DISARMED va telemetry con moi:
+  // in moi goi moi (10 Hz) de thay duoc pha roi dat; dong chan doan cfg van 2/s.
+  // 10 x ~500 + 2 x ~250 ky tu/s, duoi gioi han ~11 500 ky tu/s cua 115200 baud.
+  const bool flying = telemetryFresh() && latest.mode != 0;
+  if (flying && latest.ms != lastPrintedTelemMs) {
+    lastPrintedTelemMs = latest.ms;
+    const bool diag = (uint32_t)(now - lastPrintMs) >= 500UL;
+    if (diag) lastPrintMs = now;
+    printStatus(diag);
+  } else if (!flying && haveTelem && (uint32_t)(now - lastPrintMs) >= 500UL) {
     lastPrintMs = now; printStatus();
   }
   if (haveTelem && (uint32_t)(now - lastTelemMs) > LINK_TIMEOUT_MS &&
@@ -411,6 +444,11 @@ void loop() {
   if (!haveTelem && now > LINK_TIMEOUT_MS &&
       (uint32_t)(now - lastNoTelemReportMs) > LINK_TIMEOUT_MS) {
     lastNoTelemReportMs = now;
-    Serial.println("[LINK] CHUA CO TELEMETRY; kiem tra MAC, key, channel va nguon drone.");
+    Serial.printf("[LINK] CHUA CO TELEMETRY: nhan %lu goi, sai do dai %lu (goi cuoi %u byte, can %u), "
+                  "sai ver %lu (goi cuoi v%u, can v%u), lenh gui ok/loi %lu/%lu. "
+                  "0 goi: kiem tra MAC, key, channel, nguon drone.\n",
+                  (unsigned long)rxPackets, (unsigned long)rxBadLen, (unsigned)rxLastLen,
+                  (unsigned)sizeof(TelemPacket), (unsigned long)rxBadVer, (unsigned)rxLastVer,
+                  (unsigned)TELEM_VER, (unsigned long)txOk, (unsigned long)txFail);
   }
 }

@@ -16,3 +16,6 @@ docs/drone_manual/tuning_lab/.git.bak/
 
 # Cau hinh rieng tung may cua Claude Code
 .claude/settings.local.json
+
+# Ket qua build arduino-cli o goc repo, sinh lai bang arduino-cli
+/build/

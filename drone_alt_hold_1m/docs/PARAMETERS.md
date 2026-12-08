@@ -1,4 +1,4 @@
-# Bảng tham số, cấu hình `0xA41F1208`
+# Bảng tham số, cấu hình `0xA41F1220`
 
 File này do `tools/gen_params.py` sinh từ phần cấu hình của
 `drone_alt_hold_1m.ino`. Không sửa bằng tay. Sau khi đổi hằng số trong code,
@@ -102,9 +102,9 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `TELEM_TASK_CORE` | `0` |  |  |
 | `TELEM_TASK_STACK` | `3072` |  |  |
 | `TELEM_MAGIC` | `0xD1` |  |  |
-| `TELEM_VER` | `5` |  |  |
+| `TELEM_VER` | `7` |  |  |
 | `TELEM_SERIAL` | `0` |  |  |
-| `FLIGHT_CONFIG_SIGNATURE` | `0xA41F1208` |  |  |
+| `FLIGHT_CONFIG_SIGNATURE` | `0xA41F1220` |  |  |
 
 ## Nhịp vòng lặp
 
@@ -149,11 +149,11 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | Tên | Giá trị | Đơn vị | Ghi chú trong code |
 |---|---|---|---|
 | `MTF_SENSOR_TO_DRONE_BOTTOM_M` | `0.12` | m |  |
-| `ALT_TARGET_M` | `1` | m |  |
-| `ALT_SETPOINT_SLEW_MPS` | `0.3` | m/s | Tang 0.15->0.30 de duoi kip toc do lift thuc te |
+| `ALT_TARGET_M` | `0.5` | m |  |
+| `ALT_SETPOINT_SLEW_MPS` | `0.15` | m/s |  |
 | `TAKEOFF_GROUND_TRANSITION_US` | `1380` | us |  |
 | `TAKEOFF_SPOOL_RAMP_US_PER_S` | `200` | us/s |  |
-| `TAKEOFF_RAMP_US_PER_S` | `90` | us/s |  |
+| `TAKEOFF_RAMP_US_PER_S` | `50` | us/s |  |
 | `TAKEOFF_LIFTOFF_M` | `0.06` | m |  |
 | `TAKEOFF_LIFTOFF_VZ_MPS` | `0.1` | m/s |  |
 | `TAKEOFF_LIFTOFF_CONFIRM_S` | `0.15` | s |  |
@@ -164,19 +164,22 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `TAKEOFF_SUPPORT_ALT_M` | `0.3` | m |  |
 | `TAKEOFF_SUPPORT_TIME_S` | `1.5` | s |  |
 | `TAKEOFF_SUPPORT_MARGIN_US` | `5` | us |  |
+| `TAKEOFF_BREAKAWAY_US` | `30` | us |  |
+| `TAKEOFF_RAMP_HOLD_VZ_MPS` | `0.15` | m/s |  |
 | `TAKEOFF_GROUND_MAX_TILT_DEG` | `8` | deg |  |
 | `TAKEOFF_GROUND_ABORT_ANGLE_DEG` | `12` | deg |  |
 | `TAKEOFF_GROUND_ABORT_RATE_DPS` | `45` | deg/s |  |
 | `TAKEOFF_GROUND_ABORT_CONFIRM_S` | `0.1` | s |  |
 | `TAKEOFF_LEVEL_SLEW_DEG_PER_S` | `3` | deg/s |  |
 | `TAKEOFF_GROUND_MOTOR_DELTA_US` | `50` | us |  |
+| `TAKEOFF_GROUND_YAW_MAX_US` | `40` | us |  |
 | `TAKEOFF_ATTITUDE_TRANSFER_S` | `0.3` | s |  |
 | `ALT_LAND_SLEW_MPS` | `0.08` | m/s |  |
 | `ALT_LAND_NEAR_SLEW_MPS` | `0.04` | m/s |  |
 | `ALT_LAND_NEAR_MAX_DOWN_MPS` | `0.06` | m/s |  |
 | `LAND_NEAR_GROUND_M` | `0.4` | m |  |
-| `ALT_THROTTLE_UP_US_PER_S` | `350` | us/s |  |
-| `ALT_THROTTLE_DOWN_US_PER_S` | `350` | us/s |  |
+| `ALT_THROTTLE_UP_US_PER_S` | `600` | us/s | 350 -> 600 (0xA41F1212) |
+| `ALT_THROTTLE_DOWN_US_PER_S` | `600` | us/s |  |
 | `LAND_THROTTLE_UP_US_PER_S` | `250` | us/s |  |
 | `LAND_FALL_ARREST_UP_US_PER_S` | `250` | us/s |  |
 | `LAND_FALL_ARREST_VZ_MPS` | `-0.18` | m/s |  |
@@ -187,20 +190,22 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `LAND_NEAR_THROTTLE_HEADROOM_US` | `20` | us |  |
 | `LAND_THROTTLE_MAX_US` | `1530` | us |  |
 | `BLIND_THROTTLE_DOWN_US_PER_S` | `25` | us/s |  |
-| `ALT_POS_KP` | `0.5` |  | Giam 0.70->0.50 de do gat do cao |
+| `ALT_POS_KP` | `0.7` |  | 1.30 -> 0.70 (0xA41F1220) |
 | `ALT_POS_DEADBAND_M` | `0.015` | m |  |
 | `ALT_VEL_DEADBAND_MPS` | `0.025` | m/s |  |
-| `ALT_VEL_MAX_UP_MPS` | `0.22` | m/s |  |
-| `ALT_VEL_MAX_DOWN_MPS` | `0.15` | m/s | Giam lai tu 0.25 de tranh lao xuong qua nhanh |
-| `ALT_VEL_ACCEL_UP_MPS2` | `0.3` | m/s² |  |
-| `ALT_VEL_ACCEL_DOWN_MPS2` | `0.35` | m/s² |  |
-| `ALT_VEL_KP_US_PER_MPS` | `50` | us/(m/s) | Giam tu 80->50 de giam yo-yo |
-| `ALT_VEL_KI_US_PER_M` | `40` | us/m | Giam tu 80->40 tranh I-term windup gay overshoot |
+| `ALT_VEL_MAX_UP_MPS` | `0.3` | m/s | 0.22 -> 0.30 (0xA41F1212) |
+| `ALT_VEL_MAX_DOWN_MPS` | `0.1` | m/s | Giam lai tu 0.25 de tranh lao xuong qua nhanh |
+| `ALT_VEL_ACCEL_UP_MPS2` | `0.6` | m/s² | 0.30 -> 0.60 (0xA41F1212) |
+| `ALT_VEL_ACCEL_DOWN_MPS2` | `0.6` | m/s² |  |
+| `ALT_VEL_KP_US_PER_MPS` | `70` | us/(m/s) | 100 -> 70 (0xA41F1220) |
+| `ALT_VEL_KI_US_PER_M` | `40` | us/m | 80 -> 40 (0xA41F1220) |
 | `ALT_I_LIMIT_US` | `120` | us | Tang 50->120 cho I-term du vung hoat dong |
 | `ALT_CORRECTION_UP_US` | `100` | us | Tang 70->100 de keo drone len dut khoat |
-| `ALT_CORRECTION_DOWN_US` | `100` | us | Tang 70->100 de ham drone rơi |
+| `ALT_CORRECTION_DOWN_US` | `60` | us |  |
+| `TAKEOFF_I_MAX_VERR_MPS` | `0.15` | m/s |  |
+| `TOUCHDOWN_START_BELOW_HOVER_US` | `40` | us |  |
 | `ALT_HOLD_TOLERANCE_M` | `0.08` | m |  |
-| `ALT_MAX_M` | `1.6` | m |  |
+| `ALT_MAX_M` | `1` | m |  |
 | `ALT_LANDED_M` | `0.1` | m |  |
 | `ALT_LANDED_VZ_MPS` | `0.25` | m/s |  |
 | `ALT_LANDED_CONFIRM_S` | `0.4` | s |  |
@@ -230,6 +235,7 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `ALT_SOURCE_COAST` | `4` |  |  |
 | `RANGE_VELOCITY_SAMPLES` | `7` |  |  |
 | `RANGE_FILTER_TAU_S` | `0.06` | s |  |
+| `RANGE_MIN_STRENGTH` | `60` |  |  |
 | `RANGE_VELOCITY_TAU_S` | `0.1` | s |  |
 | `FUSION_BARO_HEIGHT_WEIGHT` | `0.1` |  |  |
 | `FUSION_BARO_VEL_WEIGHT` | `0.05` |  |  |
@@ -243,15 +249,15 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 
 | Tên | Giá trị | Đơn vị | Ghi chú trong code |
 |---|---|---|---|
-| `FLOW_SWAP_XY` | `0` |  |  |
-| `FLOW_X_SIGN` | `-1` |  |  |
-| `FLOW_Y_SIGN` | `+1` |  |  |
+| `FLOW_SWAP_XY` | `1` |  |  |
+| `FLOW_X_SIGN` | `+1` |  |  |
+| `FLOW_Y_SIGN` | `-1` |  |  |
 | `FLOW_GOOD_STATUS` | `0x01` |  |  |
 | `FLOW_MIN_QUALITY` | `40` |  |  |
 | `FLOW_KEEP_QUALITY` | `30` |  |  |
 | `FLOW_MIN_HEIGHT_MM` | `50` | mm |  |
 | `FLOW_FRESH_MS` | `250` | ms |  |
-| `FLOW_FILTER_TAU_S` | `0.12` | s |  |
+| `FLOW_FILTER_TAU_S` | `0.08` | s |  |
 | `FLOW_REFERENCE_HEIGHT_M` | `1` | m |  |
 | `FLOW_CM_S_TO_M_S` | `0.01` | s |  |
 | `FLOW_DEADBAND_MPS` | `0.01` | m/s |  |
@@ -262,12 +268,29 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `FLOW_BIAS_TRACK_TAU_S` | `3` | s |  |
 | `FLOW_BIAS_TRACK_MAX_ALT_M` | `0.03` | m |  |
 
+## Trang OLED thu dau flow (TEST_PLAN B2 buoc 4)
+
+| Tên | Giá trị | Đơn vị | Ghi chú trong code |
+|---|---|---|---|
+| `FLOW_TEST_LIFT_ALT_M` | `0.15` | m |  |
+| `FLOW_TEST_RESET_ALT_M` | `0.06` | m |  |
+| `FLOW_TEST_SHOW_MIN_M` | `0.05` | m | nho hon: chua ket luan chieu |
+
+## Thu motor bang tay (motor KHONG quay)
+
+| Tên | Giá trị | Đơn vị | Ghi chú trong code |
+|---|---|---|---|
+| `MOTOR_PREVIEW_LOCK_S` | `1` | s |  |
+| `MOTOR_PREVIEW_STILL_MPS` | `0.08` | m/s | /v flow/, /vz/ duoi muc nay la yen |
+| `MOTOR_PREVIEW_STILL_DPS` | `15` | deg/s | rate pitch/roll/yaw duoi muc nay la yen |
+
 ## Bù quay cho optical flow
 
 | Tên | Giá trị | Đơn vị | Ghi chú trong code |
 |---|---|---|---|
 | `FLOW_GYRO_GAIN_FWD` | `1` |  | ghep pitchRate -> forward |
 | `FLOW_GYRO_GAIN_RIGHT` | `-1` |  | ghep rollRate  -> right |
+| `FLOW_SENSOR_FORWARD_M` | `0.06` | m |  |
 | `FLOW_TILT_COS_MIN` | `0.866` |  |  |
 | `FLOW_GYRO_DELAY_MS` | `40` | ms | tre flow so voi gyro |
 | `FLOW_CAL_ENABLE` | `1` |  |  |
@@ -287,20 +310,49 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `YAW_DRIFT_MAX_DPS` | `0.5` | deg/s | kep do troi bu |
 | `YAW_DRIFT_STILL_DPS` | `2` | deg/s | nguong coi la dung yen |
 | `POS_HOLD_FLOW_CONFIRM_S` | `0.1` | s |  |
-| `POS_HOLD_KP_PER_S` | `0.4` | 1/s |  |
+| `POS_HOLD_KP_PER_S` | `0.8` | 1/s |  |
 | `POS_HOLD_MAX_VEL_MPS` | `0.35` | m/s |  |
-| `POS_HOLD_VEL_KP_DEG_PER_MPS` | `4.5` | deg/(m/s) |  |
-| `POS_HOLD_VEL_KI_DEG_PER_M` | `0.5` | deg/m |  |
-| `POS_HOLD_I_LIMIT_DEG` | `1.5` | deg |  |
-| `POS_HOLD_MAX_TILT_DEG` | `3.5` | deg |  |
-| `POS_HOLD_TILT_SLEW_DEG_PER_S` | `8` | deg/s |  |
-| `POS_HOLD_MIN_ALT_M` | `0.25` | m |  |
+| `POS_HOLD_VEL_KP_DEG_PER_MPS` | `8` | deg/(m/s) |  |
+| `POS_HOLD_VEL_KI_DEG_PER_M` | `4` | deg/m |  |
+| `POS_HOLD_I_LIMIT_DEG` | `8` | deg |  |
+| `POS_HOLD_MAX_TILT_DEG` | `12` | deg |  |
+| `POS_HOLD_TILT_SLEW_DEG_PER_S` | `30` | deg/s |  |
+| `POS_HOLD_MIN_ALT_M` | `0.12` | m |  |
 | `POS_HOLD_ESTIMATE_LIMIT_M` | `2` | m |  |
 | `POS_HOLD_ABORT_RADIUS_M` | `1.2` | m |  |
 | `POS_HOLD_ABORT_SPEED_MPS` | `0.7` | m/s |  |
 | `POS_HOLD_ABORT_CONFIRM_S` | `0.25` | s |  |
-| `POS_HOLD_PITCH_SIGN` | `+1` |  |  |
+| `POS_HOLD_PITCH_SIGN` | `-1` |  |  |
+
+## Hoc lech goc MPU bang flow (so sanh gia toc)
+
+| Tên | Giá trị | Đơn vị | Ghi chú trong code |
+|---|---|---|---|
+| `ATT_TRIM_LEARN_ENABLE` | `0` |  |  |
+| `ATT_TRIM_OBS_L1_PER_S` | `2.3` | 1/s | keo van toc du doan ve flow |
+| `ATT_TRIM_OBS_L2_DEG_PER_M` | `12` | deg/m | toc do hoc lech, wn ~1.4 rad/s |
+| `ATT_TRIM_MAX_DEG` | `8` | deg |  |
+| `ATT_TRIM_LEARN_MAX_SPEED_MPS` | `0.6` | m/s | nhanh hon: luc can khong con nho |
+| `ATT_TRIM_LEARN_MAX_RATE_DPS` | `30` | deg/s | bu quay flow kem khi xoay nhanh |
+| `ATT_TRIM_INNOVATION_GATE_MPS` | `0.5` | m/s | giat day/nhieu flow: dong bo lai |
+| `GRAVITY_MPS2` | `9.80665` | m/s² |  |
+| `ATT_TRIM_SETPOINT_LIMIT_DEG` | `12` | deg |  |
 | `POS_HOLD_ROLL_SIGN` | `+1` |  |  |
+
+## Goc nghieng co flow ho tro (uoc luong)
+
+| Tên | Giá trị | Đơn vị | Ghi chú trong code |
+|---|---|---|---|
+| `FLOW_AIDED_ATT_ENABLE` | `1` |  |  |
+| `FLOW_AID_DERIV_TAU_S` | `0.1` | s | loc dao ham van toc flow |
+| `FLOW_AID_MATCH_TAU_S` | `0.12` | s | moi tang loc accel/goc uoc luong |
+| `FLOW_AID_GAIN_PER_S` | `1.5` | 1/s | tau ~0.7 s |
+| `FLOW_AID_ERR_LIMIT_DEG` | `10` | deg |  |
+| `FLOW_AID_MAX_ACCEL_MPS2` | `5` | m/s² | lon hon: bo qua mau (flow nhay) |
+| `FLOW_AID_MAX_RATE_DPS` | `120` | deg/s |  |
+| `FLOW_AID_FAULT_ERR_DEG` | `8` | deg |  |
+| `FLOW_AID_FAULT_S` | `0.6` | s |  |
+| `FLOW_AID_FAULT_ARM_S` | `0.8` | s |  |
 | `SAFE_ANGLE_ERR` | `45` |  |  |
 | `SAFE_ANGLE_HOLD_S` | `0.25` | s |  |
 | `ARM_VIB_MAX` | `0.35` |  | g, bien do dinh moi truc |
@@ -328,9 +380,11 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `TRIM_M2` | `0` |  |  |
 | `TRIM_M3` | `0` |  |  |
 | `TRIM_M4` | `0` |  |  |
-| `CG_PITCH_COMP_US_AT_HOVER` | `-8` |  |  |
+| `CG_PITCH_COMP_US_AT_HOVER` | `0` |  |  |
 | `CG_ROLL_COMP_US_AT_HOVER` | `0` |  |  |
 | `CG_COMP_MAX_US` | `30` | us |  |
+| `YAW_TORQUE_COMP_US_AT_HOVER` | `75` |  |  |
+| `YAW_TORQUE_COMP_MAX_US` | `100` | us |  |
 | `PITCH_TRIM_DEG` | `0` | deg |  |
 | `ROLL_TRIM_DEG` | `0` | deg |  |
 | `TRIM_DEG_MAX` | `5` |  |  |
@@ -359,13 +413,13 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 
 | Tên | Giá trị | Đơn vị | Ghi chú trong code |
 |---|---|---|---|
-| `ATT_US_PER_DEG` | `3` | us/deg |  |
+| `ATT_US_PER_DEG` | `5` | us/deg |  |
 | `PITCH_RATE_KP` | `1.5` |  |  |
-| `PITCH_RATE_KI` | `0.4` |  |  |
+| `PITCH_RATE_KI` | `1.2` |  |  |
 | `PITCH_RATE_KD` | `0.04` |  |  |
 | `PITCH_ANGLE_KP` | `ATT_US_PER_DEG / PITCH_RATE_KP` |  |  |
 | `ROLL_RATE_KP` | `1.5` |  |  |
-| `ROLL_RATE_KI` | `0.4` |  |  |
+| `ROLL_RATE_KI` | `1.2` |  |  |
 | `ROLL_RATE_KD` | `0.04` |  |  |
 | `ROLL_ANGLE_KP` | `ATT_US_PER_DEG / ROLL_RATE_KP` |  |  |
 | `YAW_RATE_KP` | `2.5` |  |  |
@@ -376,9 +430,9 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `MAX_YAW_RATE` | `160` |  |  |
 | `ANGLE_ACCEL_MAX` | `200` |  |  |
 | `RATE_OUT_LIMIT` | `120` |  |  |
-| `YAW_RATE_OUT_LIMIT` | `70` |  |  |
-| `RATE_I_LIMIT_PR` | `20` |  |  |
-| `RATE_I_LIMIT_YAW` | `55` |  |  |
+| `YAW_RATE_OUT_LIMIT` | `110` |  |  |
+| `RATE_I_LIMIT_PR` | `60` |  |  |
+| `RATE_I_LIMIT_YAW` | `90` |  |  |
 | `ITERM_RELAX_DEG` | `7` | deg |  |
 | `ITERM_RELAX_RATE` | `ITERM_RELAX_DEG * PITCH_ANGLE_KP` |  |  |
 | `BIAS_LEARN_MAX_RATE` | `30` |  |  |
@@ -406,4 +460,4 @@ phối hợp nằm trong [ARCHITECTURE.md](ARCHITECTURE.md).
 | `CAL_CONVERGE_DPS` | `0.15` | deg/s | hai lo lien tiep phai khop trong nguong nay |
 | `CAL_ACC_MOVE_G` | `0.02` | g | accel doi hon muc nay -> bo lo |
 
-Tổng cộng 278 tham số.
+Tổng cộng 312 tham số.

@@ -42,7 +42,7 @@ Không thử lại với ga cao hơn hay giới hạn rộng hơn. Lưu log, r�
 |---|---|
 | Mã lần chạy | Ngày giờ và số thứ tự |
 | Firmware | Dòng `[BUILD]` lúc khởi động, phải có `cfg=0xA41F1208` |
-| Telemetry | v5, 248 byte, drone và sender nạp cùng đợt |
+| Telemetry | v7, 249 byte, drone và sender nạp cùng đợt |
 | Phần cứng | Khung, motor, ESC, cánh, cảm biến, offset MTF |
 | Năng lượng | Mã pin, điện áp đầu và cuối |
 | Môi trường | Mặt sàn, vân sàn, ánh sáng, gió |
@@ -61,7 +61,7 @@ Chạy sau mỗi lần sửa code, trước khi cắm pin bay.
 2. Đổi `FLIGHT_CONFIG_SIGNATURE`.
 3. Chạy `python tools/gen_params.py` rồi `python tools/gen_params.py --check`.
 4. Build cả hai sketch với `--clean --warnings all`, không có cảnh báo mới. Drone dùng FQBN `esp32:esp32:esp32s3`, sender dùng `esp32:esp32:esp32`.
-5. Nếu đổi `TelemPacket`, sửa `sender_1m.ino` cùng lúc và giữ static assert 248 byte.
+5. Nếu đổi `TelemPacket`, sửa `sender_1m.ino` cùng lúc và giữ static assert 249 byte. Gói ESP-NOW có mã hóa phải nhỏ hơn 250 byte, gói đúng 250 byte không tới được sender.
 
 ## 5. Stage B: bàn thử không cánh
 
@@ -84,8 +84,9 @@ thấy xung INT và đang đếm giờ bằng `micros()`: kiểm tra dây INT c�
 1. Để yên 60 s. Ghi timing, tần số và tuổi mẫu cảm biến, rung.
 2. Nghiêng từng trục một góc đo được. Kiểm tra dấu và độ lớn pitch, roll, rate. Xoay yaw chậm, kiểm tra dấu yaw rate.
 3. Nâng drone tới các độ cao đo bằng thước, kể cả 1,00 m. Ghi độ cao hợp nhất, độ cao range, độ cao baro và Vz.
-4. Dịch drone thẳng về trước rồi sang phải, không xoay. `flowForwardMps` phải dương khi tiến, `flowRightMps` phải dương khi sang phải. Nếu sai, sửa `FLOW_SWAP_XY`, `FLOW_X_SIGN`, `FLOW_Y_SIGN`.
+4. Dịch drone thẳng về trước rồi sang phải, không xoay. `flowForwardMps` phải dương khi tiến, `flowRightMps` phải dương khi sang phải. Nếu sai, sửa `FLOW_SWAP_XY`, `FLOW_X_SIGN`, `FLOW_Y_SIGN`. Lần thử ngày 2026-12-08 trên `0xA41F1218` cho thấy hai trục bị tráo, `0xA41F1219` đã sửa. Khi đẩy, đừng lắc mũi hay nghiêng thân: phần bù quay chỉ trừ đúng khi trục đúng, và lắc mạnh làm số trên OLED nhảy cả hai trục. Từ `0xA41F1218` bước này bắt buộc trước lần bay đầu của mỗi bản firmware mới: `FLOW_AID_*` dùng gia tốc từ flow để sửa góc, nên dấu flow sai làm góc ước lượng bị kéo ngược chiều. Cách làm nhanh: motor không quay, cầm drone ở khung hoặc tay đỡ (không che MTF-01), nhấc cao khoảng 0,4 m trên sàn có vân. OLED chuyển sang trang `THU DAU FLOW`. Đưa về phía mũi (M1, M2) khoảng 0,5 m trong khoảng 2 s, giữ thân nằm ngang: OLED phải hiện `TIEN` khoảng 0,5 m. Đặt xuống cho về 0, nhấc lại và đưa sang phải (M2, M3): OLED phải hiện `PHAI`. Trên dòng sender, số đầu của `vFR` cũng phải dương khi đưa về mũi, số thứ hai dương khi đưa sang phải.
 5. Lặp bước 4 ở nhiều độ cao, mặt sàn và ánh sáng. Ghi strength, quality và độ trôi.
+6. Thử motor bằng tay (từ `0xA41F1219`, motor không quay). Cầm drone ngang ở khoảng 0,4 m, giữ yên 1 s đến khi OLED hiện `THU MOTOR`. Giữ thân ngang, đưa về phía mũi khoảng 0,3 m: dòng đầu phải ghi `TIEN ...->LUI`, M1 và M2 cao hơn M3 và M4. Đưa sang phải: `PHAI ...->TRAI`, M2 và M3 cao hơn M1 và M4. Nâng cao hơn mốc: `GA` âm, cả bốn motor giảm. Hạ thấp hơn mốc: `GA` dương. Xoay mũi sang trái khoảng 20°: `XOAY` dương, M2 và M4 cao hơn M1 và M3. Nghiêng mũi xuống bằng tay: M1 và M2 tăng. Sai bất kỳ dấu nào thì không bay.
 
 Đạt khi: không lẫn trục hay sai dấu, độ cao đo khớp thước trong sai số đặt trước,
 khi đứng yên không có xu hướng trôi. Sai dấu chặn mọi stage có motor.
@@ -205,7 +206,7 @@ Chỉnh theo thứ tự, mỗi build chỉ đổi một tham số:
 
 Dừng ở dao động Vz tăng dần đầu tiên.
 
-## 9. Stage F: cất cánh, giữ 1,00 m và hạ cánh
+## 9. Stage F: cất cánh, giữ 0,50 m và hạ cánh
 
 Chạy trong lưới, mặt đất ngang.
 
@@ -213,7 +214,7 @@ Chạy trong lưới, mặt đất ngang.
 
 - Pha đi đúng thứ tự: SPOOL_UP, GROUND_TRANSITION, CONTROLLED_ASCENT, ALTITUDE_CAPTURE, ALT_HOLD.
 - Setpoint không tăng nhanh hơn `ALT_SETPOINT_SLEW_MPS`. Vz mong muốn nằm trong `ALT_VEL_MAX_UP_MPS` / `ALT_VEL_MAX_DOWN_MPS`.
-- Ở ALT_HOLD, độ cao dao động quanh 1,00 m không tăng dần, và không chạm `ALT_MAX_M`.
+- Ở ALT_HOLD, độ cao dao động quanh `ALT_TARGET_M` không tăng dần, và không chạm `ALT_MAX_M`.
 - Ghi ga rời đất, độ cao và Vz lớn nhất, strength, quality, khâu I. Lặp lại ở các mức pin.
 
 ### F2. Hạ cánh

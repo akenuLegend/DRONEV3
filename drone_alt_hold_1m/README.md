@@ -1,16 +1,16 @@
 # drone_alt_hold_1m
 
 Firmware cho quadcopter X dùng ESP32-S3-DevKitC-1 (44 chân). Drone tự cất cánh, giữ khoảng cách
-**1,00 m** từ đáy drone tới mặt đất và giữ vị trí ngang bằng optical flow. Sau đó
+**0,50 m** từ đáy drone tới mặt đất và giữ vị trí ngang bằng optical flow. Sau đó
 drone hạ cánh có điều khiển khi nhận lệnh hoặc khi gặp sự cố.
 
 | Mục | Giá trị hiện hành |
 |---|---|
-| Cấu hình | `FLIGHT_CONFIG_SIGNATURE = 0xA41F1208` |
+| Cấu hình | `FLIGHT_CONFIG_SIGNATURE = 0xA41F1220` |
 | Vi điều khiển | ESP32-S3-DevKitC-1. Bản ESP32 classic dừng ở `0xA41F1206` |
-| Telemetry | v5, 248 byte (sender phải nạp cùng phiên bản) |
+| Telemetry | v7, 249 byte (sender phải nạp cùng phiên bản) |
 | Độ cao giữ | `ALT_TARGET_M = 1.00` m, đo từ đáy drone |
-| Trần an toàn | `ALT_MAX_M = 1.60` m |
+| Trần an toàn | `ALT_MAX_M = 1.00` m |
 | Nạp firmware | USB lần đầu, sau đó drone nạp được qua WiFi riêng `DroneOTA` (OTA) |
 | Trạng thái thử nghiệm | Mới biên dịch. Chưa chạy bước nào của [TEST_PLAN](docs/TEST_PLAN.md) trên bản này |
 
@@ -105,7 +105,7 @@ rồi chạy `python tools/gen_params.py --check`.
 1. Bật sender trước, rồi bật drone trên mặt phẳng ngang, MTF01P nhìn xuống sàn có vân. Giữ yên khoảng 5 giây cho calibration IMU và độ cao.
 2. Chờ Serial báo `cfg=0xA41F1207`, `[IMU] Doc theo xung INT GPIO42`, `[ALT] CAL OK` và `[POS] Moc calib da khoa`.
 3. Gõ `1` để ARM. Drone kiểm tra pre-arm 2 giây rồi vào ARMED_IDLE, motor quay ở `MOTOR_MIN_US`. Nếu không có lệnh TAKEOFF trong 15 giây, drone tự DISARM.
-4. Gõ `2` để cất cánh. Drone tự lên 1,00 m rồi giữ độ cao và vị trí.
+4. Gõ `2` để cất cánh. Drone tự lên 0,50 m rồi giữ độ cao và vị trí.
 5. Gõ `3` để hạ cánh. Drone hạ chậm, chạm đất, giảm motor rồi DISARM.
 
 Lệnh gõ vào Serial của sender (115200 baud, gửi kèm newline), qua Serial Monitor hoặc `tools/serial_log.py`:
@@ -114,7 +114,7 @@ Lệnh gõ vào Serial của sender (115200 baud, gửi kèm newline), qua Seria
 |---:|---|---|
 | `0` | `STATUS` | In telemetry mới nhất |
 | `1` | `ARM` | Bắt đầu pre-arm 2 giây |
-| `2` | `TAKEOFF` | Cất cánh và giữ 1,00 m cùng vị trí ngang |
+| `2` | `TAKEOFF` | Cất cánh và giữ 0,50 m cùng vị trí ngang |
 | `3` | `LAND` | Hạ cánh có điều khiển |
 | `4` | `DISARM` | Chỉ có hiệu lực ở ARMED_IDLE hoặc khi đã ở đất |
 | `5 1450` | `HOVER 1450` | Đổi ga hover trong RAM, chỉ khi DISARMED, trong khoảng `HOVER_MIN_ALLOWED` đến `HOVER_MAX_ALLOWED` |
@@ -162,6 +162,44 @@ giữ độ cao và hạ cánh. Nó dùng để xem góc và motor khi thử b�
 | `CONTROLLED_ASC H` | Pha cất hoặc hạ cánh. `H` là giữ vị trí đang chạy, `F` là flow tốt |
 | `POS UNSAFE` | Lý do của mode hiện tại, cùng bảng mã `WHY` bên dưới |
 
+Từ `0xA41F1218` có thêm trang thử dấu flow. Trang này tự hiện thay hai trang kia
+khi drone DISARMED và được cầm cao hơn `FLOW_TEST_LIFT_ALT_M`. Nó cộng dồn vận tốc
+flow theo trục thân (không xoay theo yaw) và về 0 khi đặt drone xuống thấp hơn
+`FLOW_TEST_RESET_ALT_M`:
+
+| Dòng | Ý nghĩa |
+|---|---|
+| `THU DAU FLOW  Q:104` | Tên trang và quality flow |
+| `TIEN 0.48m` | Quãng đường theo trục mũi. `TIEN` là về phía mũi (M1, M2), `LUI` là về phía đuôi. `----` khi dưới `FLOW_TEST_SHOW_MIN_M` |
+| `PHAI 0.02m` | Quãng đường theo trục ngang. `PHAI` là về phía M2, M3, `TRAI` là về phía M1, M4 |
+| `v +0.25/+0.01 m/s` | Vận tốc flow tiến/phải lúc này. `X` ở cuối là flow không còn mới |
+
+Đưa drone về phía mũi mà OLED hiện `LUI`, hoặc sang phải mà hiện `TRAI`, nghĩa là
+dấu flow sai. Đừng bay khi dấu flow sai.
+
+Từ `0xA41F1219`, nếu giữ yên drone `MOTOR_PREVIEW_LOCK_S` trên trang thử dấu flow,
+firmware chốt mốc gồm vị trí, độ cao và hướng, rồi chuyển sang trang thử motor.
+Trang này chạy chuỗi điều khiển bay thật: giữ vị trí, PID góc, giữ hướng và mixer.
+Phần giữ cao chỉ có khâu P, cùng hằng số `ALT_*`. Motor không quay, ESC vẫn ở
+`IDLE_THROTTLE`. Sender nhận cùng các giá trị này, kèm lý do `THU MOTOR (ao)`.
+
+| Dòng | Ý nghĩa |
+|---|---|
+| `THU MOTOR ao  Q:104` | Tên trang và quality flow. `ao` là giá trị tính, motor không quay |
+| `TIEN 30cm->LUI  1.9` | Lệch theo trục mũi so với mốc, rồi hướng và góc (độ) mà giữ vị trí muốn nghiêng để kéo về |
+| `PHAI 10cm->TRAI 0.6` | Lệch theo trục ngang và góc nghiêng kéo về |
+| `CAO  12cm->GA  -16` | Cao hơn (`CAO`) hoặc thấp hơn (`THAP`) mốc, và ga cộng thêm so với hover, µs |
+| `XOAY  +0d->Y   +0` | Yaw lệch so với mốc, dương là mũi quay sang trái, và lệnh yaw PID |
+| `M1 1503    M2 1515` | Motor trước trái và trước phải, µs |
+| `M4 1443    M3 1455` | Motor sau trái và sau phải, µs |
+| `P +0.4 R -0.2 G1479` | Pitch, roll hiện tại và ga chung |
+
+Khi drone nằm ngang mà lệch về phía mũi, hai motor trước (M1, M2) phải cao hơn hai
+motor sau để ngóc mũi và lùi về. Lệch sang phải thì M2, M3 cao hơn M1, M4. Cầm
+cao hơn mốc thì `GA` âm, thấp hơn thì `GA` dương. Phải giữ thân gần ngang, vì
+nghiêng tay vài độ đã tạo lệnh PID góc lớn hơn lệnh kéo về vị trí. Đặt drone thấp
+hơn `FLOW_TEST_RESET_ALT_M` thì mốc bị xóa.
+
 Mỗi lần vẽ, OLED giữ bus I2C khoảng 25 ms, nên BMP388 mất khoảng một mẫu 50 Hz
 mỗi lần vẽ. Độ cao vẫn dựa chủ yếu vào MTF01P. Khi chuyển sang bay thật có cánh,
 gõ `7` lúc DISARMED để tắt, hoặc đặt `OLED_LIVE_DEFAULT` về 0.
@@ -193,7 +231,7 @@ Trang thường chỉ cập nhật khi DISARMED hoặc ARMED_IDLE, gồm 5 dòng
 | `GROUND TILT/RATE` | Nghiêng hoặc lắc quá giới hạn khi còn trên đất | Mặt đất, CG, chiều motor |
 | `FALL ON TAKEOFF` | Rơi xuống sau khi đã lên khỏi `TAKEOFF_CLEARANCE_ARM_M` | Ga hover, vòng độ cao |
 | `TAKEOFF TIMEOUT` | Không vào ALT_HOLD trong `TAKEOFF_TIMEOUT_S` | Gain độ cao, chất lượng range |
-| `OVER ALT 1.60M` | Vượt `ALT_MAX_M` | Range MTF, vòng độ cao |
+| `OVER ALT MAX` | Vượt `ALT_MAX_M` | Range MTF, vòng độ cao |
 | `FLIGHT TIMEOUT` | Bay quá `MAX_FLIGHT_S` | Giới hạn phiên thử, không phải lỗi sensor |
 | `NO ALT SENSOR` | Mất cả MTF và BMP khi đang hạ | Hai cảm biến độ cao |
 | `LAND TIMEOUT` | Hạ cánh quá `LAND_TIMEOUT_S` | Range gần đất, motor còn đẩy |
